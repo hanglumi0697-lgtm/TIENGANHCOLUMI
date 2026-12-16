@@ -6,6 +6,7 @@
   <title>TIẾNG ANH CÙNG CÔ LUMI - Học, Thách Đấu & Phát Âm Tiếng Anh THPT</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700;800&display=swap" rel="stylesheet">
   <style>
     body {
@@ -137,12 +138,33 @@
         </div>
 
         <div>
-          <label class="block text-xs font-extrabold text-slate-500 uppercase tracking-wider mb-1">Mật Khẩu</label>
+          <div class="flex items-center justify-between mb-1">
+            <label class="block text-xs font-extrabold text-slate-500 uppercase tracking-wider">Mật Khẩu</label>
+            <button type="button" onclick="toggleForgotPasswordBox(true)" class="text-xs font-extrabold text-indigo-600 hover:underline">
+              Quên mật khẩu?
+            </button>
+          </div>
           <input id="login-password" type="password" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-sky-500 outline-none font-semibold text-sm" />
         </div>
 
         <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white font-extrabold text-sm tracking-wide btn-3d shadow-lg">
           VÀO LỚP HỌC NGAY 🚀
+        </button>
+      </form>
+
+      <form id="form-forgot" onsubmit="handleForgotPassword(event)" class="hidden space-y-4">
+        <div class="p-3.5 rounded-2xl bg-indigo-50 border border-indigo-200 text-xs text-indigo-900 font-semibold leading-relaxed">
+          🔑 Nhập <b>Email</b> em đã dùng để đăng ký. Hệ thống sẽ cấp mật khẩu mới và gửi trực tiếp về hộp thư của em.
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold text-slate-500 uppercase tracking-wider mb-1">Email Đã Đăng Ký *</label>
+          <input id="forgot-email" type="email" required placeholder="VD: minhanh12a1@gmail.com" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-indigo-500 outline-none font-semibold text-sm" />
+        </div>
+        <button id="btn-send-reset" type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-600 hover:to-indigo-700 text-white font-extrabold text-sm tracking-wide btn-3d shadow-lg">
+          📧 GỬI MẬT KHẨU MỚI QUA EMAIL
+        </button>
+        <button type="button" onclick="toggleForgotPasswordBox(false)" class="w-full py-2 text-xs font-extrabold text-slate-500 hover:text-slate-700">
+          ← Quay lại Đăng Nhập
         </button>
       </form>
 
@@ -764,6 +786,9 @@
               <p class="text-sm text-slate-600 font-medium mt-0.5">Theo dõi số lượng học sinh, Mã học sinh, tỷ lệ thuộc từ trên 600 từ vựng và nhập mã báo cáo</p>
             </div>
             <div class="flex flex-wrap gap-2">
+              <button onclick="syncUsersFromCloud(true)" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-xs sm:text-sm btn-3d">
+                🔄 Làm Mới Danh Sách
+              </button>
               <button onclick="openImportStudentCodeModal()" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs sm:text-sm btn-3d">
                 ➕ Nhập Mã Tiến Trình Học Sinh Gửi
               </button>
@@ -887,6 +912,19 @@
       }
     ];
 
+    // ==================== CẤU HÌNH ĐỒNG BỘ CLOUD & GỬI EMAIL ====================
+    // 1. Dán URL Firebase Realtime Database của cô vào đây để tự động đồng bộ học sinh từ mọi thiết bị:
+    const FIREBASE_DB_URL = ''; // VD: 'https://tienganh-columi-default-rtdb.firebaseio.com'
+
+    // 2. Cấu hình EmailJS (miễn phí tại emailjs.com) để gửi mật khẩu tự động qua Email:
+    const EMAILJS_PUBLIC_KEY = '';   // VD: 'user_xxxxxxxxxxxxx'
+    const EMAILJS_SERVICE_ID = '';   // VD: 'service_xxxxxxx'
+    const EMAILJS_TEMPLATE_ID = '';  // VD: 'template_xxxxxxx'
+
+    if (window.emailjs && EMAILJS_PUBLIC_KEY) {
+      emailjs.init(EMAILJS_PUBLIC_KEY);
+    }
+
     const STORAGE_USERS_KEY = 'columi_users_v3';
     const STORAGE_CURRENT_KEY = 'columi_active_user_v3';
     const STORAGE_CUSTOM_DECKS_KEY = 'columi_custom_decks_v3';
@@ -896,6 +934,67 @@
     let currentUser = null;
     let activeTopicId = null;
     let currentGradeFilter = 'all';
+
+    function emailToKey(email) {
+      return email.toLowerCase().trim().replace(/[.#$\[\]\/]/g, '_');
+    }
+
+    async function pushUserToCloud(userObj) {
+      if (!FIREBASE_DB_URL || !userObj || userObj.isGuest || userObj.isAdmin) return;
+      try {
+        const cleanUrl = FIREBASE_DB_URL.replace(/\/$/, '');
+        const key = emailToKey(userObj.email);
+        await fetch(`${cleanUrl}/students/${key}.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(userObj)
+        });
+      } catch (err) {
+        console.warn('Không thể đồng bộ lên Cloud:', err);
+      }
+    }
+
+    async function deleteUserFromCloud(email) {
+      if (!FIREBASE_DB_URL || !email) return;
+      try {
+        const cleanUrl = FIREBASE_DB_URL.replace(/\/$/, '');
+        const key = emailToKey(email);
+        await fetch(`${cleanUrl}/students/${key}.json`, { method: 'DELETE' });
+      } catch (err) {}
+    }
+
+    async function syncUsersFromCloud(showAlert = false) {
+      if (!FIREBASE_DB_URL) {
+        if (typeof renderAdminDashboard === 'function') renderAdminDashboard();
+        if (showAlert) {
+          alert('ℹ️ Đã làm mới danh sách trên thiết bị này!\n(Mẹo: Để tự động nhận danh sách học sinh đăng ký từ điện thoại/máy tính khác, cô hãy dán link Firebase Realtime Database vào biến FIREBASE_DB_URL trong file HTML).');
+        }
+        return;
+      }
+      try {
+        const cleanUrl = FIREBASE_DB_URL.replace(/\/$/, '');
+        const res = await fetch(`${cleanUrl}/students.json`);
+        const cloudData = await res.json();
+        if (cloudData && typeof cloudData === 'object') {
+          const localDB = getUsersDB();
+          Object.values(cloudData).forEach(u => {
+            if (u && u.email) {
+              const em = u.email.toLowerCase();
+              const existing = localDB[em];
+              if (!existing || (u.xp || 0) >= (existing.xp || 0)) {
+                localDB[em] = u;
+              }
+            }
+          });
+          saveUsersDB(localDB);
+        }
+        if (currentUser && currentUser.isAdmin) renderAdminDashboard();
+        if (typeof renderLeaderboard === 'function' && currentUser) renderLeaderboard();
+        if (showAlert) alert('✅ Đã đồng bộ danh sách học sinh mới nhất thành công!');
+      } catch (err) {
+        console.warn('Lỗi tải dữ liệu Cloud:', err);
+      }
+    }
 
     function generateStudentCode(fullName, className) {
       const cleanName = fullName
@@ -943,6 +1042,7 @@
         const db = getUsersDB();
         db[currentUser.email.toLowerCase()] = currentUser;
         saveUsersDB(db);
+        pushUserToCloud(currentUser);
       }
       updateTopBar();
     }
@@ -962,6 +1062,7 @@
 
     function switchAuthTab(tab) {
       document.getElementById('auth-alert').classList.add('hidden');
+      document.getElementById('form-forgot').classList.add('hidden');
       const isReg = tab === 'register';
       document.getElementById('form-register').classList.toggle('hidden', !isReg);
       document.getElementById('form-login').classList.toggle('hidden', isReg);
@@ -973,14 +1074,90 @@
         : 'py-2.5 rounded-xl font-bold text-sm text-slate-500 hover:text-slate-700 transition';
     }
 
+    function toggleForgotPasswordBox(show = true) {
+      document.getElementById('auth-alert').classList.add('hidden');
+      document.getElementById('form-login').classList.toggle('hidden', show);
+      document.getElementById('form-register').classList.add('hidden');
+      document.getElementById('form-forgot').classList.toggle('hidden', !show);
+      if (show) {
+        const typedEmail = document.getElementById('login-email').value.trim();
+        if (typedEmail.includes('@')) {
+          document.getElementById('forgot-email').value = typedEmail;
+        }
+      }
+    }
+
     function showAuthAlert(msg, isError = true) {
       const box = document.getElementById('auth-alert');
-      box.className = `mb-4 p-3.5 rounded-2xl text-sm font-bold flex items-center gap-2 ${isError ? 'bg-amber-50 border border-amber-300 text-amber-900' : 'bg-emerald-50 border border-emerald-300 text-emerald-800'}`;
-      box.innerHTML = `<span>${isError ? '⚠️' : '✅'}</span><span>${msg}</span>`;
+      box.className = `mb-4 p-3.5 rounded-2xl text-sm font-bold flex items-start gap-2 ${isError ? 'bg-amber-50 border border-amber-300 text-amber-900' : 'bg-emerald-50 border border-emerald-300 text-emerald-800'}`;
+      box.innerHTML = `<span class="mt-0.5">${isError ? '⚠️' : '✅'}</span><div class="flex-1">${msg}</div>`;
       box.classList.remove('hidden');
     }
 
-    function handleRegister(e) {
+    async function handleForgotPassword(e) {
+      e.preventDefault();
+      const email = document.getElementById('forgot-email').value.trim().toLowerCase();
+      if (!email) return;
+
+      await syncUsersFromCloud(false);
+      const db = getUsersDB();
+      const user = db[email];
+
+      if (!user) {
+        showAuthAlert('Không tìm thấy tài khoản nào đăng ký với Email này. Em hãy kiểm tra lại chính tả hoặc đăng ký tài khoản mới nhé!');
+        return;
+      }
+
+      const newPass = 'Lumi' + Math.floor(1000 + Math.random() * 9000);
+      user.password = newPass;
+      db[email] = user;
+      saveUsersDB(db);
+      await pushUserToCloud(user);
+
+      const btn = document.getElementById('btn-send-reset');
+      btn.disabled = true;
+      btn.textContent = '⏳ Đang gửi email...';
+
+      if (window.emailjs && EMAILJS_PUBLIC_KEY && EMAILJS_SERVICE_ID && EMAILJS_TEMPLATE_ID) {
+        try {
+          await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+            to_email: email,
+            to_name: user.name,
+            new_password: newPass,
+            student_code: user.studentCode || ''
+          });
+          btn.disabled = false;
+          btn.textContent = '📧 GỬI MẬT KHẨU MỚI QUA EMAIL';
+          toggleForgotPasswordBox(false);
+          document.getElementById('login-email').value = email;
+          showAuthAlert(`Đã gửi mật khẩu mới tới hộp thư <b>${email}</b>! Em hãy kiểm tra Email (cả mục Thư rác/Spam) để đăng nhập nhé.`, false);
+          return;
+        } catch (err) {
+          console.error('EmailJS error:', err);
+        }
+      }
+
+      btn.disabled = false;
+      btn.textContent = '📧 GỬI MẬT KHẨU MỚI QUA EMAIL';
+      const subject = encodeURIComponent('[TIẾNG ANH CÙNG CÔ LUMI] Cấp lại mật khẩu đăng nhập');
+      const body = encodeURIComponent(`Xin chào ${user.name},
+
+Mật khẩu mới của em tại hệ thống TIẾNG ANH CÙNG CÔ LUMI là: ${newPass}
+Mã học sinh: ${user.studentCode}
+
+Chúc em học tốt!`);
+      const mailtoLink = `mailto:${email}?subject=${subject}&body=${body}`;
+
+      toggleForgotPasswordBox(false);
+      document.getElementById('login-email').value = email;
+      showAuthAlert(
+        `Hệ thống đã đặt lại mật khẩu mới cho <b>${user.name}</b> là: <span class="px-2 py-0.5 rounded bg-white border border-emerald-400 font-mono text-indigo-700 select-all">${newPass}</span><br>` +
+        `<a href="${mailtoLink}" class="inline-block mt-2 underline text-indigo-700">👉 Bấm vào đây để mở ứng dụng Email gửi mật khẩu về hộp thư</a>`,
+        false
+      );
+    }
+
+    async function handleRegister(e) {
       e.preventDefault();
       const name = document.getElementById('reg-name').value.trim();
       const grade = document.getElementById('reg-grade').value;
@@ -993,6 +1170,7 @@
         return;
       }
 
+      await syncUsersFromCloud(false);
       const db = getUsersDB();
       if (db[email]) {
         showAuthAlert('Tài khoản này đã đăng ký rồi! Bạn hãy chuyển sang tab "Đăng Nhập" bên cạnh nhé.');
@@ -1026,11 +1204,12 @@
       db[email] = newUser;
       saveUsersDB(db);
       currentUser = newUser;
+      await pushUserToCloud(newUser);
       saveCurrentUser();
       enterApp();
     }
 
-    function handleLogin(e) {
+    async function handleLogin(e) {
       e.preventDefault();
       const email = document.getElementById('login-email').value.trim().toLowerCase();
       const password = document.getElementById('login-password').value;
@@ -1055,13 +1234,14 @@
         return;
       }
 
+      await syncUsersFromCloud(false);
       const db = getUsersDB();
       if (!db[email]) {
         showAuthAlert('Không tìm thấy tài khoản này. Bạn hãy bấm "Đăng Ký Học Sinh" trước nhé!');
         return;
       }
       if (db[email].password !== password) {
-        showAuthAlert('Mật khẩu chưa đúng. Vui lòng kiểm tra lại!');
+        showAuthAlert('Mật khẩu chưa đúng. Vui lòng kiểm tra lại hoặc bấm "Quên mật khẩu?"!');
         return;
       }
 
@@ -1115,6 +1295,7 @@
 
       if (isAdmin) {
         switchMainTab('admin');
+        syncUsersFromCloud(false);
       } else {
         switchMainTab('missions');
       }
@@ -2360,6 +2541,7 @@
       const db = getUsersDB();
       delete db[email];
       saveUsersDB(db);
+      deleteUserFromCloud(email);
       renderAdminDashboard();
     }
 
@@ -2422,8 +2604,23 @@
       XLSX.writeFile(wb, 'Thong_Ke_Tieng_Anh_Co_Lumi.xlsx');
     }
 
+    // Tự động cập nhật bảng Admin ngay lập tức khi có tab khác đăng ký học sinh mới
+    window.addEventListener('storage', (e) => {
+      if (e.key === STORAGE_USERS_KEY && currentUser && currentUser.isAdmin) {
+        renderAdminDashboard();
+      }
+    });
+
+    // Tự động đồng bộ danh sách học sinh mỗi 15 giây khi Admin đang mở trang thống kê
+    setInterval(() => {
+      if (currentUser && currentUser.isAdmin && !document.getElementById('section-admin').classList.contains('hidden')) {
+        syncUsersFromCloud(false);
+      }
+    }, 15000);
+
     window.addEventListener('DOMContentLoaded', () => {
       initAvatarPicker();
+      syncUsersFromCloud(false);
       const saved = localStorage.getItem(STORAGE_CURRENT_KEY);
       if (saved) {
         try {
