@@ -260,11 +260,31 @@
             <h2 class="text-xl font-extrabold text-slate-800">Nhiệm Vụ Chinh Phục 30 Unit Global Success</h2>
             <p class="text-sm text-slate-500 font-medium">Mỗi khối 10 Unit • Mỗi Unit 20 từ vựng trọng tâm kèm phiên âm & ví dụ</p>
           </div>
-          <div class="flex flex-wrap gap-2">
-            <button onclick="setGradeFilter('all')" id="gf-all" class="gf-btn px-3.5 py-2 rounded-xl font-extrabold text-xs sm:text-sm bg-sky-600 text-white shadow">Tất cả (30 Unit)</button>
-            <button onclick="setGradeFilter('10')" id="gf-10" class="gf-btn px-3.5 py-2 rounded-xl font-extrabold text-xs sm:text-sm bg-white text-slate-600 border border-slate-200 hover:bg-sky-50">Khối 10 (10 Unit)</button>
-            <button onclick="setGradeFilter('11')" id="gf-11" class="gf-btn px-3.5 py-2 rounded-xl font-extrabold text-xs sm:text-sm bg-white text-slate-600 border border-slate-200 hover:bg-sky-50">Khối 11 (10 Unit)</button>
-            <button onclick="setGradeFilter('12')" id="gf-12" class="gf-btn px-3.5 py-2 rounded-xl font-extrabold text-xs sm:text-sm bg-white text-slate-600 border border-slate-200 hover:bg-sky-50">Khối 12 (10 Unit)</button>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 w-full mt-2">
+            <button onclick="setGradeFilter('10')" id="gf-10" class="gf-btn text-left p-4 rounded-2xl border-2 border-sky-400 bg-gradient-to-br from-sky-500 to-cyan-500 text-white shadow-lg transition hover:scale-[1.02]">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full bg-white/25 text-[11px] font-extrabold">GÓI 1 • KHỐI 10</span>
+                <span class="text-2xl">🌱</span>
+              </div>
+              <div class="text-lg font-extrabold mt-2">Global Success 10</div>
+              <div class="text-xs font-semibold text-white/90 mt-0.5">10 Unit • 200 từ vựng trọng tâm</div>
+            </button>
+            <button onclick="setGradeFilter('11')" id="gf-11" class="gf-btn text-left p-4 rounded-2xl border-2 border-slate-200 bg-white text-slate-700 hover:border-indigo-300 shadow-sm transition hover:scale-[1.02]">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[11px] font-extrabold">GÓI 2 • KHỐI 11</span>
+                <span class="text-2xl">🚀</span>
+              </div>
+              <div class="text-lg font-extrabold mt-2">Global Success 11</div>
+              <div class="text-xs font-semibold text-slate-500 mt-0.5">10 Unit • 200 từ vựng trọng tâm</div>
+            </button>
+            <button onclick="setGradeFilter('12')" id="gf-12" class="gf-btn text-left p-4 rounded-2xl border-2 border-slate-200 bg-white text-slate-700 hover:border-rose-300 shadow-sm transition hover:scale-[1.02]">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-700 text-[11px] font-extrabold">GÓI 3 • KHỐI 12</span>
+                <span class="text-2xl">🏆</span>
+              </div>
+              <div class="text-lg font-extrabold mt-2">Global Success 12</div>
+              <div class="text-xs font-semibold text-slate-500 mt-0.5">10 Unit • 200 từ vựng trọng tâm</div>
+            </button>
           </div>
         </div>
 
@@ -933,7 +953,7 @@
     let topicsList = [...DEFAULT_TOPICS];
     let currentUser = null;
     let activeTopicId = null;
-    let currentGradeFilter = 'all';
+    let currentGradeFilter = '10';
 
     function emailToKey(email) {
       return email.toLowerCase().trim().replace(/[.#$\[\]\/]/g, '_');
@@ -1287,6 +1307,8 @@ Chúc em học tốt!`);
 
       updateTopBar();
       renderMissionTopics();
+      if (typeof renderAdminDashboard === 'function') renderAdminDashboard();
+      syncUsersFromCloud(false);
       initPronunciationTab();
       populateMemoryTopics();
       initChallengeTab();
