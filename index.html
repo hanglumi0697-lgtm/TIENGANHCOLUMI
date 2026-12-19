@@ -950,6 +950,27 @@
     <!-- ================= MODAL: BÀI TẬP NGỮ PHÁP (3 BÀI TẬP x 5 CÂU = 15 CÂU) ================= -->
     <div id="modal-grammar-practice" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
         <div class="bg-white rounded-3xl shadow-2xl max-w-4xl w-full max-h-[92vh] flex flex-col border border-indigo-100 overflow-hidden">
+            <div class="p-4 sm:p-5 bg-gradient-to-r from-indigo-600 via-purple-600 to-fuchsia-600 text-white flex justify-between items-center gap-3">
+                <div>
+                    <span id="gp-modal-grade-badge" class="px-2 py-0.5 rounded-lg bg-white/20 text-[10px] font-extrabold">Khối 12</span>
+                    <h3 id="gp-modal-title" class="text-lg sm:text-xl font-extrabold mt-1">📝 Luyện tập ngữ pháp</h3>
+                </div>
+                <button onclick="closeGrammarPractice()" class="w-9 h-9 rounded-xl bg-white/20 hover:bg-white/30 flex items-center justify-center text-xl font-bold">&times;</button>
+            </div>
+            <div class="p-4 sm:p-6 overflow-y-auto flex-1 space-y-5 bg-slate-50/60">
+                <div id="gp-modal-summary" class="p-4 rounded-2xl bg-indigo-50/80 border border-indigo-100 text-xs sm:text-sm space-y-1 text-slate-700"></div>
+                <div id="gp-modal-exercises" class="space-y-6"></div>
+            </div>
+            <div class="p-4 border-t border-slate-200 bg-white flex flex-wrap justify-between items-center gap-3">
+                <div id="gp-modal-score" class="text-sm font-extrabold text-slate-700">Tổng điểm: Chưa chấm / 15</div>
+                <div class="flex gap-2">
+                    <button onclick="resetGrammarPracticeInputs()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-600 font-bold text-xs">🔄 Làm lại</button>
+                    <button onclick="gradeGrammarPractice()" class="px-5 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-extrabold text-xs shadow-md">✅ Kiểm tra đáp án</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- ================= MODAL: TẠO ROOM CHAT / NHẮN BẠN MỚI ================= -->
     <div id="modal-new-chat" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full p-6 space-y-4 border border-indigo-100">
@@ -1287,38 +1308,6 @@
             const inp = document.getElementById('login-avatar-input');
             if (inp) inp.value = '';
             renderAvatarPreview(null);
-        }
-        function openAuthModal() {
-            document.getElementById('login-name').value = currentUser.name;
-            document.getElementById('login-email').value = currentUser.email;
-            document.getElementById('login-grade').value = currentUser.grade;
-            tempAvatarDataUrl = currentUser.avatar || null;
-            renderAvatarPreview(tempAvatarDataUrl);
-            document.getElementById('modal-auth').classList.remove('hidden');
-        }
-        function closeAuthModal() { document.getElementById('modal-auth').classList.add('hidden'); }
-        function switchAuthView(v) {
-            document.getElementById('auth-view-login').classList.toggle('hidden', v !== 'login');
-            document.getElementById('auth-view-forgot').classList.toggle('hidden', v !== 'forgot');
-            document.getElementById('auth-tab-login').className = v === 'login' ? 'flex-1 py-1.5 rounded-lg bg-white text-indigo-700 shadow-sm' : 'flex-1 py-1.5 rounded-lg text-slate-600';
-            document.getElementById('auth-tab-forgot').className = v === 'forgot' ? 'flex-1 py-1.5 rounded-lg bg-white text-indigo-700 shadow-sm' : 'flex-1 py-1.5 rounded-lg text-slate-600';
-        }
-        function saveCurrentUser() {
-            const finalAvatar = tempAvatarDataUrl === '' ? null : (tempAvatarDataUrl || currentUser.avatar || null);
-            currentUser = {
-                name: document.getElementById('login-name').value.trim() || 'Học sinh Lumi',
-                email: document.getElementById('login-email').value.trim() || 'student@lumi.edu.vn',
-                grade: document.getElementById('login-grade').value,
-                avatar: finalAvatar
-            };
-            localStorage.setItem('lumi_current_user', JSON.stringify(currentUser));
-            localStorage.setItem('lumi_selected_grade', currentUser.grade);
-            window._missionGradeFilter = currentUser.grade;
-            updateHeaderUserUI();
-            closeAuthModal();
-            renderUnitMissionsDashboard();
-            updateAssignmentBadges();
-            showToast(`Đã lưu hồ sơ: ${currentUser.name} (Khối ${currentUser.grade})!`);
         }
         function openAuthModal() {
             document.getElementById('login-name').value = currentUser.name;
@@ -2645,3 +2634,6 @@
             renderGrammarHub();
             updateVoiceStatusUI();
         });
+    </script>
+</body>
+</html>
