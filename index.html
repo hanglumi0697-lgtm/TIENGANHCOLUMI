@@ -2099,6 +2099,131 @@
                     ]
                 },
                 {
+                    id: 'dm_f_minhanh',
+                    type: 'dm',
+                    name: 'Minh Anh',
+                    avatar: '🌸',
+                    subtitle: 'Khối 12 • 12A1',
+                    unread: 0,
+                    messages: [
+                        { id: 'dm1', sender: 'Minh Anh', senderRole: 'student', text: 'Chào bạn! Hôm nay cùng ôn từ vựng Unit 1 nhé!', ts: now - 2700000 }
+                    ]
+                }
+            ];
+        }
+
+        function getChatThreads() {
+            try {
+                const raw = localStorage.getItem(CHAT_STORAGE_KEY);
+                const parsed = raw ? JSON.parse(raw) : null;
+                return Array.isArray(parsed) && parsed.length ? parsed : getDefaultChatThreads();
+            } catch (e) {
+                return getDefaultChatThreads();
+            }
+        }
+
+        function saveChatThreads(threads) {
+            localStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(threads));
+            updateChatUnreadBadge();
+        }
+
+        function updateChatUnreadBadge() {
+            const total = getChatThreads().reduce((sum, t) => sum + (Number(t.unread) || 0), 0);
+            const badge = document.getElementById('badge-unread-messages');
+            if (badge) {
+                badge.textContent = total;
+                badge.classList.toggle('hidden', total === 0);
+            }
+        }
+
+        function gradeMissionMeaningQuiz(total) {
+            let correct = 0;
+            for (let i = 0; i < total; i++) {
+                const checked = document.querySelector(`input[name="mq_${i}"]:checked`);
+                if (checked && checked.value === checked.getAttribute('data-correct')) correct++;
+            }
+            const st = getUnitMissionState(activeMissionUnitId);
+            st.meaning = true;
+            saveUnitMissionState(activeMissionUnitId, st);
+            showToast(`🎯 Đúng ${correct}/${total} câu! Hoàn thành Chọn nghĩa (+25%).`);
+        }
+
+        function gradeMissionFillQuiz(total) {
+            let correct = 0;
+            for (let i = 0; i < total; i++) {
+                const inp = document.getElementById(`fq_${i}`);
+                const res = document.getElementById(`fq-res-${i}`);
+                if (!inp) continue;
+                const ans = (inp.getAttribute('data-answer') || '').toLowerCase();
+                const isOk = inp.value.trim().toLowerCase() === ans;
+                if (isOk) correct++;
+                if (res) {
+                    res.textContent = isOk ? '✅ Chính xác!' : `❌ Đáp án: ${ans}`;
+                    res.className = `text-xs font-bold ${isOk ? 'text-emerald-600' : 'text-rose-500'}`;
+                }
+            }
+            const st = getUnitMissionState(activeMissionUnitId);
+            st.fill = true;
+            saveUnitMissionState(activeMissionUnitId, st);
+            showToast(`🎯 Đúng ${correct}/${total} câu! Hoàn thành Điền từ (+25%).`);
+        }
+
+        function switchQuizMode(mode) {
+            window._quizMode = mode;
+            ['flashcard', 'listen', 'context'].forEach(m => {
+                const btn = document.getElementById(`qmode-${m}`);
+                if (!btn) return;
+                btn.className = m === mode
+                    ? 'px-4 py-2 rounded-xl text-xs font-extrabold bg-indigo-600 text-white shadow-sm'
+                    : 'px-4 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-indigo-50';
+            });
+            const box = document.getElementById('quiz-mode-container');
+            if (!box) return;
+            const w = SAMPLE_WORDS[0];
+            if (mode === 'flashcard') {
+                box.innerHTML = `<div class="max-w-md mx-auto">
+                    <div class="flashcard cursor-pointer h-52" onclick="this.classList.toggle('flipped')">
+                        <div class="flashcard-inner relative w-full h-full">
+                            <div class="flashcard-front absolute inset-0 rounded-3xl bg-gradient-to-br from-indigo-50 to-purple-50 border-2 border-indigo-200 flex flex-col items-center justify-center p-6 shadow-md">
+                                <div class="text-2xl font-black text-indigo-800">${w.word}</div>
+                                <div class="text-sm font-mono text-indigo-500 mt-1">${w.phonetic}</div>
+                                <p class="text-xs text-slate-500 mt-4">👆 Chạm để lật xem nghĩa</p>
+                            </div>
+                            <div class="flashcard-back absolute inset-0 rounded-3xl bg-gradient-to-br from-emerald-50 to-teal-50 border-2 border-emerald-200 flex flex-col items-center justify-center p-6 shadow-md text-center">
+                                <div class="text-xl font-black text-emerald-700">${w.meaning}</div>
+                                <p class="text-xs italic text-slate-600 mt-2">"${w.example}"</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>`;
+            } else if (mode === 'listen') {
+                box.innerHTML = `<div class="max-w-md mx-auto p-5 rounded-2xl bg-indigo-50 border border-indigo-100 text-center space-y-3">
+                    <button onclick="speakEnglish('${w.word}')" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-extrabold shadow-sm">🔊 Nghe từ mẫu (${w.phonetic})</button>
+                    <input type="text" id="listen-quiz-inp" placeholder="Gõ lại từ bạn nghe được..." class="w-full px-4 py-2.5 rounded-xl border border-indigo-200 bg-white text-sm outline-none">
+                    <button onclick="showToast(document.getElementById('listen-quiz-inp').value.trim().toLowerCase()==='${w.word}'?'✅ Chính xác!':'❌ Đáp án đúng: ${w.word}')" class="w-full py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">Kiểm tra</button>
+                </div>`;
+            } else {
+                box.innerHTML = `<div class="max-w-md mx-auto p-5 rounded-2xl bg-purple-50 border border-purple-100 space-y-3">
+                    <p class="text-sm font-semibold text-slate-700">${w.example.replace(new RegExp(w.word, 'i'), '______')}</p>
+                    <p class="text-xs text-purple-700 font-bold">Gợi ý nghĩa: ${w.meaning}</p>
+                    <input type="text" id="ctx-quiz-inp" placeholder="Điền từ còn thiếu..." class="w-full px-4 py-2.5 rounded-xl border border-purple-200 bg-white text-sm outline-none">
+                    <button onclick="showToast(document.getElementById('ctx-quiz-inp').value.trim().toLowerCase()==='${w.word}'?'✅ Chính xác!':'❌ Đáp án đúng: ${w.word}')" class="w-full py-2.5 rounded-xl bg-purple-600 text-white text-xs font-extrabold">Kiểm tra</button>
+                </div>`;
+            }
+        }
+
+        function renderSpeakingTab() {
+            const grid = document.getElementById('speaking-words-grid');
+            if (!grid) return;
+            const q = (document.getElementById('speaking-search-input')?.value || '').trim().toLowerCase();
+            const list = SAMPLE_WORDS.filter(w => !q || `${w.word} ${w.meaning} ${w.phonetic}`.toLowerCase().includes(q));
+            grid.innerHTML = list.map(w => `
+                <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-2.5">
+                    <div>
+                        <div class="font-extrabold text-base text-slate-800">${w.word} <span class="text-xs font-mono text-indigo-500">${w.phonetic}</span></div>
+                        <div class="text-xs font-semibold text-emerald-700">${w.meaning}</div>
+                        <p class="text-[11px] text-slate-500 italic mt-1">${w.example}</p>
+                    </div>
                     <div class="flex gap-2">
                         <button onclick="speakEnglish('${w.word}', 'en-US')" class="flex-1 py-2 rounded-xl bg-indigo-100 text-indigo-700 text-xs font-bold">🇺🇸 US</button>
                         <button onclick="speakEnglish('${w.word}', 'en-GB')" class="flex-1 py-2 rounded-xl bg-purple-100 text-purple-700 text-xs font-bold">🇬🇧 UK</button>
