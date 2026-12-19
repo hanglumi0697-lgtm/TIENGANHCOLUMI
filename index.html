@@ -2770,6 +2770,100 @@
                 showAuthGate();
             }
         });
+
+        // ============================================================
+        // 14. TÀI KHOẢN ADMIN ẨN & PHÂN QUYỀN (TÍCH HỢP CHUNG 1 FILE)
+        // ============================================================
+        const LUMI_ADMIN_CONFIG = {
+            name: 'Cô Lumi (Admin)',
+            email: 'admin@lumi.edu.vn',
+            password: 'LumiAdmin@2026', // Bạn có thể đổi mật khẩu tại đây
+            grade: '12',
+            role: 'admin',
+            avatar: null
+        };
+
+        function isAdminUser(user) {
+            return !!(user && (
+                user.role === 'admin' ||
+                String(user.email || '').toLowerCase() === LUMI_ADMIN_CONFIG.email.toLowerCase()
+            ));
+        }
+
+        function applyRolePermissions() {
+            const adminTabBtn = document.getElementById('tab-admin');
+            const adminSection = document.getElementById('content-admin');
+            const roleLabel = document.getElementById('header-user-role');
+            const isAdmin = isAdminUser(currentUser);
+
+            if (adminTabBtn) adminTabBtn.classList.toggle('hidden', !isAdmin);
+            if (!isAdmin && adminSection && !adminSection.classList.contains('hidden')) {
+                adminSection.classList.add('hidden');
+                if (typeof switchTab === 'function') switchTab('missions');
+            }
+            if (roleLabel && currentUser) {
+                roleLabel.textContent = isAdmin ? 'Quản trị viên (Admin)' : `Khối ${currentUser.grade}`;
+            }
+        }
+
+        const _origShowMainApp = window.showMainApp;
+        window.showMainApp = function () {
+            if (typeof _origShowMainApp === 'function') _origShowMainApp();
+            applyRolePermissions();
+        };
+
+        window.handleGateLogin = function (event) {
+            event.preventDefault();
+            const email = document.getElementById('gate-login-email').value.trim().toLowerCase();
+            const password = document.getElementById('gate-login-password').value;
+            const remember = document.getElementById('gate-login-remember').checked;
+
+            let loggedUser = null;
+            if (email === LUMI_ADMIN_CONFIG.email.toLowerCase() && password === LUMI_ADMIN_CONFIG.password) {
+                loggedUser = { ...LUMI_ADMIN_CONFIG };
+            } else {
+                const acc = getSavedAccounts().find(a => a.email === email && a.password === password);
+                if (!acc) {
+                    return showToast('❌ Sai email hoặc mật khẩu! Nếu chưa có tài khoản, hãy bấm tab Đăng ký.');
+                }
+                loggedUser = { name: acc.name, email: acc.email, grade: acc.grade, avatar: acc.avatar || null, role: 'student' };
+            }
+
+            currentUser = loggedUser;
+            localStorage.setItem('lumi_remember_login', remember ? '1' : '0');
+            if (remember) {
+                localStorage.setItem('lumi_current_user', JSON.stringify(currentUser));
+                sessionStorage.removeItem('lumi_current_user');
+            } else {
+                sessionStorage.setItem('lumi_current_user', JSON.stringify(currentUser));
+                localStorage.removeItem('lumi_current_user');
+            }
+            localStorage.setItem('lumi_selected_grade', currentUser.grade);
+            showToast(isAdminUser(currentUser) ? '👑 Đăng nhập quyền Admin thành công!' : `👋 Chào mừng ${currentUser.name} quay trở lại!`);
+            showMainApp();
+        };
+
+        const _origHandleGateRegister = window.handleGateRegister;
+        window.handleGateRegister = function (event) {
+            const email = document.getElementById('gate-reg-email').value.trim().toLowerCase();
+            if (email === LUMI_ADMIN_CONFIG.email.toLowerCase()) {
+                event.preventDefault();
+                return showToast('Email này đã được sử dụng! Vui lòng chọn email khác.');
+            }
+            if (typeof _origHandleGateRegister === 'function') _origHandleGateRegister(event);
+        };
+
+        const _origSwitchTab = window.switchTab;
+        window.switchTab = function (tabId) {
+            if (tabId === 'admin' && !isAdminUser(currentUser)) {
+                return showToast('⛔ Bạn không có quyền truy cập mục Quản Trị Admin.');
+            }
+            if (typeof _origSwitchTab === 'function') _origSwitchTab(tabId);
+        };
+
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(applyRolePermissions, 50);
+        });
     </script>
 </body>
 </html>
