@@ -91,6 +91,7 @@
         .flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
         .flashcard-front, .flashcard-back { backface-visibility: hidden; }
         .flashcard-back { transform: rotateY(180deg); }
+        .hidden { display: none !important; }
     </style>
 </head>
 <body class="antialiased overflow-x-hidden">
@@ -1226,6 +1227,7 @@
             email: 'student@lumi.edu.vn',
             grade: localStorage.getItem('lumi_selected_grade') || '12'
         };
+        window.currentUser = currentUser;
         let assignmentsData = JSON.parse(localStorage.getItem('lumi_assignments_v1') || '[]');
         let submissionsData = JSON.parse(localStorage.getItem('lumi_submissions_v1') || '[]');
         let builderQuestions = [];
@@ -2842,12 +2844,19 @@
         // 13. KHỞI TẠO HỆ THỐNG
         // ============================================================
         window.addEventListener('DOMContentLoaded', () => {
-            const savedUser = JSON.parse(localStorage.getItem('lumi_current_user') || sessionStorage.getItem('lumi_current_user') || 'null');
-            if (savedUser && savedUser.email) {
-                currentUser = savedUser;
-                showMainApp();
-            } else {
-                currentUser = null;
+            try {
+                const savedUser = JSON.parse(localStorage.getItem('lumi_current_user') || sessionStorage.getItem('lumi_current_user') || 'null');
+                if (savedUser && savedUser.email) {
+                    currentUser = savedUser;
+                    window.currentUser = savedUser;
+                    showMainApp();
+                } else {
+                    currentUser = null;
+                    window.currentUser = null;
+                    showAuthGate();
+                }
+            } catch (e) {
+                console.error('Lỗi khởi tạo:', e);
                 showAuthGate();
             }
         });
@@ -3234,20 +3243,21 @@ Em cảm ơn cô ạ!`);
       // Đẩy hồ sơ + tiến độ 30 Unit + Ngữ pháp lên Firestore
       async function pushCurrentUserProgressToFB() {
         const user = auth.currentUser;
-        if (!user || !currentUser || !currentUser.email) return;
+        const cur = window.currentUser;
+        if (!user || !cur || !cur.email) return;
         try {
           const mStore = (typeof getAllMissionsStore === 'function') ? getAllMissionsStore() : {};
           const gStore = (typeof getGrammarProgressStore === 'function') ? getGrammarProgressStore() : {};
-          const myMissions = mStore[currentUser.email] || {};
-          const myGrammar = gStore[currentUser.email] || {};
+          const myMissions = mStore[cur.email] || {};
+          const myGrammar = gStore[cur.email] || {};
           const avgUnit = computeAvgUnitFromMissionMap(myMissions);
 
           await setDoc(doc(db, 'users', user.uid), {
-            name: currentUser.name || user.email.split('@')[0],
-            email: currentUser.email.toLowerCase(),
-            grade: String(currentUser.grade || '12'),
-            role: isAdminUser(currentUser) ? 'admin' : 'student',
-            avatar: currentUser.avatar || null,
+            name: cur.name || user.email.split('@')[0],
+            email: cur.email.toLowerCase(),
+            grade: String(cur.grade || '12'),
+            role: (typeof isAdminUser === 'function' && isAdminUser(cur)) ? 'admin' : 'student',
+            avatar: cur.avatar || null,
             unitProgress: myMissions,
             avgUnitPercent: avgUnit,
             grammarProgress: myGrammar,
