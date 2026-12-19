@@ -148,14 +148,14 @@
                 <div>
                     <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Mật khẩu</label>
                     <div class="relative">
-                        <input type="password" id="gate-reg-password" required minlength="4" placeholder="Tối thiểu 4 ký tự..." class="w-full pl-4 pr-11 py-2.5 rounded-xl border border-slate-200 text-sm bg-white outline-none focus:ring-2 focus:ring-indigo-400">
+                        <input type="password" id="gate-reg-password" required minlength="6" placeholder="Tối thiểu 6 ký tự..." class="w-full pl-4 pr-11 py-2.5 rounded-xl border border-slate-200 text-sm bg-white outline-none focus:ring-2 focus:ring-indigo-400">
                         <button type="button" onclick="togglePasswordVisibility('gate-reg-password', this)" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-indigo-600 text-base px-1" title="Hiện/Ẩn mật khẩu">👁️</button>
                     </div>
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Nhập lại mật khẩu</label>
                     <div class="relative">
-                        <input type="password" id="gate-reg-password-confirm" required minlength="4" placeholder="Nhập lại mật khẩu..." class="w-full pl-4 pr-11 py-2.5 rounded-xl border border-slate-200 text-sm bg-white outline-none focus:ring-2 focus:ring-indigo-400">
+                        <input type="password" id="gate-reg-password-confirm" required minlength="6" placeholder="Nhập lại mật khẩu..." class="w-full pl-4 pr-11 py-2.5 rounded-xl border border-slate-200 text-sm bg-white outline-none focus:ring-2 focus:ring-indigo-400">
                         <button type="button" onclick="togglePasswordVisibility('gate-reg-password-confirm', this)" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-indigo-600 text-base px-1" title="Hiện/Ẩn mật khẩu">👁️</button>
                     </div>
                 </div>
@@ -3172,5 +3172,145 @@ Em cảm ơn cô ạ!`);
             window.location.href = `mailto:${LUMI_ADMIN_CONFIG.email}?subject=${subject}&body=${body}`;
         }
     </script>
+
+    <!-- ================= TÍCH HỢP FIREBASE (LUMI-36381) ================= -->
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+      import {
+        getAuth,
+        createUserWithEmailAndPassword,
+        signInWithEmailAndPassword,
+        sendPasswordResetEmail,
+        signOut
+      } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+      import {
+        getFirestore,
+        doc,
+        setDoc,
+        getDoc
+      } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+      const firebaseConfig = {
+        apiKey: "AIzaSyBiLwVDaABwBBm-Czg-f5U0EJU86pFahSo",
+        authDomain: "lumi-36381.firebaseapp.com",
+        projectId: "lumi-36381",
+        storageBucket: "lumi-36381.firebasestorage.app",
+        messagingSenderId: "140758637939",
+        appId: "1:140758637939:web:eb5d8f1dc8398f5fe13906",
+        measurementId: "G-VLZ3P679BF"
+      };
+
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+      const db = getFirestore(app);
+      window.LUMI_FB = { auth, db, signOut };
+
+      const ADMIN_EMAIL = (typeof LUMI_ADMIN_CONFIG !== 'undefined'
+        ? LUMI_ADMIN_CONFIG.email
+        : 'admin@lumi.edu.vn').toLowerCase();
+
+      // 1. ĐĂNG KÝ TÀI KHOẢN (LƯU LÊN FIREBASE)
+      window.handleGateRegister = async function (event) {
+        event.preventDefault();
+        const name = document.getElementById('gate-reg-name').value.trim();
+        const email = document.getElementById('gate-reg-email').value.trim().toLowerCase();
+        const password = document.getElementById('gate-reg-password').value;
+        const confirmPassword = document.getElementById('gate-reg-password-confirm')?.value || '';
+        const grade = document.getElementById('gate-reg-grade').value;
+
+        if (password.length < 6) {
+          return showToast('❌ Mật khẩu Firebase phải từ 6 ký tự trở lên!');
+        }
+        if (confirmPassword && password !== confirmPassword) {
+          return showToast('❌ Mật khẩu nhập lại không khớp!');
+        }
+
+        try {
+          const cred = await createUserWithEmailAndPassword(auth, email, password);
+          const role = (email === ADMIN_EMAIL) ? 'admin' : 'student';
+          const userData = {
+            name,
+            email,
+            grade,
+            role,
+            avatar: null,
+            createdAt: new Date().toISOString()
+          };
+
+          await setDoc(doc(db, 'users', cred.user.uid), userData);
+
+          window.currentUser = userData;
+          if (typeof currentUser !== 'undefined') currentUser = userData;
+          localStorage.setItem('lumi_current_user', JSON.stringify(userData));
+          localStorage.setItem('lumi_remember_login', '1');
+          localStorage.setItem('lumi_selected_grade', grade);
+
+          showToast(`🎉 Đăng ký thành công! Chào mừng ${name}!`);
+          if (typeof showMainApp === 'function') showMainApp();
+        } catch (err) {
+          if (err.code === 'auth/email-already-in-use') {
+            showToast('❌ Email này đã được đăng ký rồi!');
+          } else {
+            showToast('❌ Lỗi đăng ký: ' + err.message);
+          }
+        }
+      };
+
+      // 2. ĐĂNG NHẬP (DÙNG CHUNG MỌI TRÌNH DUYỆT & THIẾT BỊ)
+      window.handleGateLogin = async function (event) {
+        event.preventDefault();
+        const email = document.getElementById('gate-login-email').value.trim().toLowerCase();
+        const password = document.getElementById('gate-login-password').value;
+        const remember = document.getElementById('gate-login-remember')?.checked ?? true;
+
+        try {
+          const cred = await signInWithEmailAndPassword(auth, email, password);
+          const snap = await getDoc(doc(db, 'users', cred.user.uid));
+          const isAdm = (email === ADMIN_EMAIL);
+
+          const userData = snap.exists()
+            ? snap.data()
+            : {
+                name: isAdm ? 'Cô Lumi (Admin)' : email.split('@')[0],
+                email,
+                grade: '12',
+                role: isAdm ? 'admin' : 'student',
+                avatar: null
+              };
+
+          window.currentUser = userData;
+          if (typeof currentUser !== 'undefined') currentUser = userData;
+          localStorage.setItem('lumi_remember_login', remember ? '1' : '0');
+          if (remember) {
+            localStorage.setItem('lumi_current_user', JSON.stringify(userData));
+            sessionStorage.removeItem('lumi_current_user');
+          } else {
+            sessionStorage.setItem('lumi_current_user', JSON.stringify(userData));
+            localStorage.removeItem('lumi_current_user');
+          }
+          localStorage.setItem('lumi_selected_grade', userData.grade || '12');
+
+          showToast(isAdm ? '👑 Đăng nhập quyền Admin thành công!' : `👋 Chào mừng ${userData.name}!`);
+          if (typeof showMainApp === 'function') showMainApp();
+        } catch (err) {
+          showToast('❌ Sai email hoặc mật khẩu!');
+        }
+      };
+
+      // 3. QUÊN MẬT KHẨU (GỬI EMAIL ĐẶT LẠI TỰ ĐỘNG)
+      window.sendForgotRequestToAdmin = async function () {
+        const email = (document.getElementById('gate-forgot-email')?.value || '').trim().toLowerCase();
+        if (!email) return showToast('Vui lòng nhập email tài khoản của bạn!');
+
+        try {
+          await sendPasswordResetEmail(auth, email);
+          if (typeof closeGateForgotModal === 'function') closeGateForgotModal();
+          showToast('✅ Đã gửi link đặt lại mật khẩu vào email ' + email + '!');
+        } catch (err) {
+          showToast('❌ Không gửi được email: ' + err.message);
+        }
+      };
+    </script>
+
 </body>
 </html>
