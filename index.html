@@ -200,6 +200,9 @@
                         <button onclick="openAuthModal()" class="ml-1 px-2.5 py-1 bg-white hover:bg-indigo-100 text-indigo-700 text-[11px] font-bold rounded-lg border border-indigo-200 transition-all">
                             Hồ sơ
                         </button>
+                        <button onclick="logoutCurrentUser()" title="Đăng xuất" class="px-2.5 py-1 bg-rose-50 hover:bg-rose-100 text-rose-600 text-[11px] font-bold rounded-lg border border-rose-200 transition-all">
+                            Đăng xuất
+                        </button>
                     </div>
                 </div>
             </div>
@@ -823,9 +826,18 @@
                         <option value="12" selected>Khối 12</option>
                     </select>
                 </div>
-                <div class="flex justify-end gap-2 pt-2">
-                    <button onclick="closeAuthModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-600 font-bold text-xs">Đóng</button>
-                    <button onclick="saveCurrentUser()" class="px-5 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold text-xs shadow-md">Lưu & Vào Học</button>
+                <label class="flex items-center gap-2 text-xs font-semibold text-slate-600 cursor-pointer select-none pt-1">
+                    <input type="checkbox" id="login-remember" checked class="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500">
+                    <span>Ghi nhớ đăng nhập trên thiết bị này</span>
+                </label>
+                <div class="flex flex-wrap justify-between items-center gap-2 pt-2">
+                    <button type="button" onclick="logoutCurrentUser()" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-xs border border-rose-200">
+                        🚪 Đăng xuất
+                    </button>
+                    <div class="flex gap-2">
+                        <button onclick="closeAuthModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-600 font-bold text-xs">Đóng</button>
+                        <button onclick="saveCurrentUser()" class="px-5 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold text-xs shadow-md">Lưu &amp; Vào Học</button>
+                    </div>
                 </div>
             </div>
 
@@ -1002,7 +1014,7 @@
         // ============================================================
         // 2. TRẠNG THÁI & LƯU TRỮ
         // ============================================================
-        let currentUser = JSON.parse(localStorage.getItem('lumi_current_user') || 'null') || {
+        let currentUser = JSON.parse(localStorage.getItem('lumi_current_user') || sessionStorage.getItem('lumi_current_user') || 'null') || {
             name: 'Học sinh Lumi',
             email: 'student@lumi.edu.vn',
             grade: localStorage.getItem('lumi_selected_grade') || '12'
@@ -1269,6 +1281,10 @@
             document.getElementById('login-name').value = currentUser.name;
             document.getElementById('login-email').value = currentUser.email;
             document.getElementById('login-grade').value = currentUser.grade;
+            const remEl = document.getElementById('login-remember');
+            if (remEl) remEl.checked = localStorage.getItem('lumi_remember_login') !== '0';
+            tempAvatarDataUrl = currentUser.avatar || null;
+            renderAvatarPreview(tempAvatarDataUrl);
             document.getElementById('modal-auth').classList.remove('hidden');
         }
         function closeAuthModal() { document.getElementById('modal-auth').classList.add('hidden'); }
@@ -1279,19 +1295,46 @@
             document.getElementById('auth-tab-forgot').className = v === 'forgot' ? 'flex-1 py-1.5 rounded-lg bg-white text-indigo-700 shadow-sm' : 'flex-1 py-1.5 rounded-lg text-slate-600';
         }
         function saveCurrentUser() {
+            const finalAvatar = tempAvatarDataUrl === '' ? null : (tempAvatarDataUrl || currentUser.avatar || null);
+            const remember = document.getElementById('login-remember')?.checked !== false;
             currentUser = {
                 name: document.getElementById('login-name').value.trim() || 'Học sinh Lumi',
                 email: document.getElementById('login-email').value.trim() || 'student@lumi.edu.vn',
-                grade: document.getElementById('login-grade').value
+                grade: document.getElementById('login-grade').value,
+                avatar: finalAvatar
             };
-            localStorage.setItem('lumi_current_user', JSON.stringify(currentUser));
+            localStorage.setItem('lumi_remember_login', remember ? '1' : '0');
+            if (remember) {
+                localStorage.setItem('lumi_current_user', JSON.stringify(currentUser));
+                sessionStorage.removeItem('lumi_current_user');
+            } else {
+                sessionStorage.setItem('lumi_current_user', JSON.stringify(currentUser));
+                localStorage.removeItem('lumi_current_user');
+            }
             localStorage.setItem('lumi_selected_grade', currentUser.grade);
             window._missionGradeFilter = currentUser.grade;
             updateHeaderUserUI();
             closeAuthModal();
             renderUnitMissionsDashboard();
             updateAssignmentBadges();
-            showToast(`Xin chào ${currentUser.name} (Khối ${currentUser.grade})!`);
+            showToast(`Đã lưu hồ sơ: ${currentUser.name} (Khối ${currentUser.grade})${remember ? ' • Đã ghi nhớ đăng nhập' : ''}!`);
+        }
+        function logoutCurrentUser() {
+            localStorage.removeItem('lumi_current_user');
+            sessionStorage.removeItem('lumi_current_user');
+            localStorage.setItem('lumi_remember_login', '0');
+            currentUser = {
+                name: 'Học sinh Lumi',
+                email: 'student@lumi.edu.vn',
+                grade: '12',
+                avatar: null
+            };
+            tempAvatarDataUrl = null;
+            updateHeaderUserUI();
+            renderUnitMissionsDashboard();
+            updateAssignmentBadges();
+            showToast('👋 Đã đăng xuất thành công!');
+            openAuthModal();
         }
         function sendForgotPassword() {
             const em = document.getElementById('forgot-email').value.trim();
