@@ -200,9 +200,6 @@
                         <button onclick="openAuthModal()" class="ml-1 px-2.5 py-1 bg-white hover:bg-indigo-100 text-indigo-700 text-[11px] font-bold rounded-lg border border-indigo-200 transition-all">
                             Hồ sơ
                         </button>
-                        <button onclick="logoutCurrentUser()" title="Đăng xuất" class="px-2.5 py-1 bg-rose-50 hover:bg-rose-100 text-rose-600 text-[11px] font-bold rounded-lg border border-rose-200 transition-all">
-                            Đăng xuất
-                        </button>
                     </div>
                 </div>
             </div>
@@ -545,6 +542,9 @@
                         <p class="text-xs sm:text-sm text-slate-600 mt-1">Nhắn tin riêng cho Cô Lumi, trò chuyện với bạn bè hoặc thảo luận trong Room Chat chung.</p>
                     </div>
                     <div class="flex flex-wrap gap-2">
+                        <button onclick="openFriendsModal()" class="px-3.5 py-2 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-800 text-xs font-extrabold transition-all">
+                            🤝 Kết bạn (<span id="friends-count-badge">0</span>)
+                        </button>
                         <button onclick="openNewChatModal('room')" class="px-3.5 py-2 rounded-xl bg-purple-100 hover:bg-purple-200 text-purple-800 text-xs font-extrabold transition-all">
                             ➕ Tạo Room Chat
                         </button>
@@ -971,6 +971,49 @@
             <div class="flex justify-end gap-2 pt-2">
                 <button onclick="closeNewChatModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-600 font-bold text-xs">Hủy</button>
                 <button onclick="confirmCreateChatThread()" class="px-5 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold text-xs shadow-md">Tạo &amp; Mở Chat</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL: KẾT BẠN & DANH SÁCH BẠN BÈ ================= -->
+    <div id="modal-friends" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-lg w-full max-h-[88vh] flex flex-col border border-emerald-100 overflow-hidden">
+            <div class="p-4 sm:p-5 bg-gradient-to-r from-emerald-500 to-teal-600 text-white flex justify-between items-center">
+                <div>
+                    <h3 class="text-lg font-extrabold">🤝 Kết Bạn &amp; Danh Bạ Bạn Bè</h3>
+                    <p class="text-[11px] text-emerald-50">Kết bạn để nhắn tin riêng &amp; cùng nhau ôn thi dễ dàng hơn.</p>
+                </div>
+                <button onclick="closeFriendsModal()" class="w-8 h-8 rounded-xl bg-white/20 hover:bg-white/30 flex items-center justify-center text-lg font-bold">&times;</button>
+            </div>
+
+            <div class="p-4 space-y-4 overflow-y-auto flex-1">
+                <!-- Thêm bạn mới nhanh -->
+                <div class="p-3.5 rounded-2xl bg-emerald-50/80 border border-emerald-100 space-y-2.5">
+                    <div class="text-xs font-extrabold text-emerald-900">➕ Thêm bạn mới bằng Tên / Lớp / Email</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <input type="text" id="add-friend-name" placeholder="Tên bạn (VD: Bảo Trâm)" class="px-3 py-2 rounded-xl border border-emerald-200 bg-white text-xs outline-none focus:ring-2 focus:ring-emerald-400">
+                        <input type="text" id="add-friend-info" placeholder="Lớp / Email (VD: 12A2)" class="px-3 py-2 rounded-xl border border-emerald-200 bg-white text-xs outline-none focus:ring-2 focus:ring-emerald-400">
+                    </div>
+                    <button onclick="addCustomFriend()" class="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm transition-all">
+                        Gửi lời mời &amp; Kết bạn ngay
+                    </button>
+                </div>
+
+                <!-- Danh sách đã kết bạn -->
+                <div>
+                    <div class="text-xs font-extrabold text-slate-700 mb-2">✅ Bạn bè của tôi (<span id="friends-modal-my-count">0</span>)</div>
+                    <div id="friends-my-list" class="space-y-2"></div>
+                </div>
+
+                <!-- Gợi ý bạn cùng lớp -->
+                <div>
+                    <div class="text-xs font-extrabold text-slate-700 mb-2">✨ Gợi ý bạn học cùng trường</div>
+                    <div id="friends-suggestions-list" class="space-y-2"></div>
+                </div>
+            </div>
+
+            <div class="p-3 border-t border-slate-100 bg-slate-50 flex justify-end">
+                <button onclick="closeFriendsModal()" class="px-5 py-2 rounded-xl bg-slate-800 text-white font-bold text-xs">Đóng</button>
             </div>
         </div>
     </div>
@@ -1482,98 +1525,47 @@
             const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
             const res = document.getElementById(`speak-res-${idx}`);
             const st = getUnitMissionState(activeMissionUnitId);
-            if (!SR) { const s = new Set(st.spokenWords || []); s.add(idx); st.spokenWords = [...s]; if (st.spokenWords.length >= 3) st.speak = true; saveUnitMissionState(activeMissionUnitId, st); if (res) res.textContent = '✅ Đã ghi nhận'; return; }
-            const rec = new SR(); rec.lang = preferredAccent; if (res) res.textContent = '🎙️ Đang nghe...';
-            rec.onresult = (e) => { const s = new Set(st.spokenWords || []); s.add(idx); st.spokenWords = [...s]; if (st.spokenWords.length >= 3) st.speak = true; saveUnitMissionState(activeMissionUnitId, st); if (res) res.textContent = `✅ Đã nghe: "${e.results[0][0].transcript}"`; };
-            rec.start();
-        }
-        function gradeMissionMeaningQuiz(total) {
-            let ok = 0;
-            for (let i = 0; i < total; i++) { const c = document.querySelector(`input[name="mq_${i}"]:checked`); if (c && c.value === c.dataset.correct) ok++; }
-            completeMissionStep('meaning', `🎯 Đúng ${ok}/${total} câu! (+25% Chọn nghĩa)`);
-        }
-        function gradeMissionFillQuiz(total) {
-            let ok = 0;
-            for (let i = 0; i < total; i++) {
-                const inp = document.getElementById(`fq_${i}`), res = document.getElementById(`fq-res-${i}`);
-                if (!inp) continue;
-                const m = inp.value.trim().toLowerCase() === inp.dataset.answer;
-                if (m) ok++;
-                if (res) { res.textContent = m ? '✅ Chính xác!' : `❌ Đáp án: ${inp.dataset.answer}`; res.className = `text-xs font-bold ${m?'text-emerald-600':'text-rose-500'}`; }
+            if (!SR) {
+                const s = new Set(st.spokenWords || []);
+                s.add(idx);
+                st.spokenWords = [...s];
+                if (st.spokenWords.length >= 3) st.speak = true;
+                saveUnitMissionState(activeMissionUnitId, st);
+                if (res) res.textContent = '⚠️ Trình duyệt không hỗ trợ Mic (khuyên dùng Chrome/Edge)';
+                showToast('Trình duyệt chưa hỗ trợ SpeechRecognition. Khuyên dùng Google Chrome hoặc Edge.');
+                return;
             }
-            completeMissionStep('fill', `✍️ Đúng ${ok}/${total} câu! (+25% Điền từ)`);
-        }
-
-        // ============================================================
-        // 7. TAB LUYỆN PHÁT ÂM & TAB KIỂM TRA GHI NHỚ (3 CHẾ ĐỘ)
-        // ============================================================
-        function renderSpeakingTab() {
-            const grid = document.getElementById('speaking-words-grid');
-            if (!grid) return;
-            const q = (document.getElementById('speaking-search-input')?.value || '').trim().toLowerCase();
-            grid.innerHTML = SAMPLE_WORDS.filter(w => !q || `${w.word} ${w.meaning} ${w.phonetic}`.toLowerCase().includes(q)).map(w => `
-                <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm flex flex-col justify-between gap-3">
-                    <div>
-                        <div class="font-extrabold text-slate-800 text-base">${w.word} <span class="text-xs font-mono text-indigo-500">${w.phonetic}</span></div>
-                        <div class="text-xs font-semibold text-emerald-700">${w.meaning}</div>
-                        <p class="text-xs text-slate-500 italic mt-1">${w.example}</p>
-                    </div>
-                    <div class="flex gap-2">
-                        <button onclick="speakEnglish('${w.word}', 'en-US')" class="flex-1 py-2 rounded-xl bg-indigo-100 text-indigo-700 text-xs font-bold">🇺🇸 US</button>
-                        <button onclick="speakEnglish('${w.word}', 'en-GB')" class="flex-1 py-2 rounded-xl bg-purple-100 text-purple-700 text-xs font-bold">🇬🇧 UK</button>
-                    </div>
-                </div>`).join('');
-        }
-
-        let fcIdx = 0;
-        function switchQuizMode(mode) {
-            window._quizMode = mode;
-            ['flashcard', 'listen', 'context'].forEach(m => {
-                const b = document.getElementById(`qmode-${m}`);
-                if (b) b.className = m === mode ? 'px-4 py-2 rounded-xl text-xs font-extrabold bg-indigo-600 text-white shadow-sm' : 'px-4 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-indigo-50';
-            });
-            const box = document.getElementById('quiz-mode-container');
-            const w = SAMPLE_WORDS[fcIdx % SAMPLE_WORDS.length];
-            if (mode === 'flashcard') {
-                box.innerHTML = `<div class="max-w-md mx-auto text-center space-y-4">
-                    <div onclick="this.classList.toggle('flipped')" class="flashcard cursor-pointer h-48 perspective">
-                        <div class="flashcard-inner relative w-full h-full">
-                            <div class="flashcard-front absolute inset-0 rounded-3xl bg-gradient-to-br from-indigo-600 to-purple-600 text-white flex flex-col items-center justify-center p-6 shadow-xl">
-                                <div class="text-3xl font-black">${w.word}</div>
-                                <div class="text-sm text-indigo-100 font-mono mt-1">${w.phonetic}</div>
-                                <div class="text-[11px] mt-4 bg-white/20 px-3 py-1 rounded-full">Chạm để lật thẻ</div>
-                            </div>
-                            <div class="flashcard-back absolute inset-0 rounded-3xl bg-white border-2 border-indigo-200 flex flex-col items-center justify-center p-6 shadow-xl">
-                                <div class="text-2xl font-extrabold text-emerald-700">${w.meaning}</div>
-                                <div class="text-xs text-slate-600 italic mt-2">${w.example}</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="flex justify-center gap-2">
-                        <button onclick="speakEnglish('${w.word}')" class="px-4 py-2 rounded-xl bg-indigo-100 text-indigo-700 text-xs font-bold">🔊 Nghe</button>
-                        <button onclick="fcIdx++; switchQuizMode('flashcard')" class="px-5 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">Từ tiếp theo →</button>
-                    </div>
-                </div>`;
-            } else if (mode === 'listen') {
-                box.innerHTML = `<div class="max-w-md mx-auto p-6 rounded-3xl bg-white border border-slate-200 text-center space-y-4">
-                    <div class="text-sm font-bold text-slate-600">Bấm nghe rồi gõ lại từ tiếng Anh chính xác:</div>
-                    <button onclick="speakEnglish('${w.word}')" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-extrabold text-sm shadow-md">🔊 Nghe từ mẫu</button>
-                    <input type="text" id="listen-quiz-inp" placeholder="Gõ từ bạn nghe được..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm text-center outline-none">
-                    <div class="flex justify-center gap-2">
-                        <button onclick="showToast(document.getElementById('listen-quiz-inp').value.trim().toLowerCase()==='${w.word}'?'✅ Chính xác!':'❌ Đáp án là: ${w.word}')" class="px-5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">Kiểm tra</button>
-                        <button onclick="fcIdx++; switchQuizMode('listen')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Câu tiếp →</button>
-                    </div>
-                </div>`;
-            } else {
-                box.innerHTML = `<div class="max-w-lg mx-auto p-6 rounded-3xl bg-white border border-slate-200 space-y-4">
-                    <div class="text-xs font-bold text-indigo-700 uppercase">Điền từ còn thiếu (Nghĩa: ${w.meaning})</div>
-                    <p class="text-base font-semibold text-slate-800">${w.example.replace(new RegExp(w.word, 'i'), '______')}</p>
-                    <input type="text" id="ctx-quiz-inp" placeholder="Nhập từ..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm outline-none">
-                    <div class="flex gap-2">
-                        <button onclick="showToast(document.getElementById('ctx-quiz-inp').value.trim().toLowerCase()==='${w.word}'?'✅ Chính xác!':'❌ Đáp án là: ${w.word}')" class="px-5 py-2 rounded-xl bg-amber-500 text-white text-xs font-bold">Kiểm tra</button>
-                        <button onclick="fcIdx++; switchQuizMode('context')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Câu tiếp →</button>
-                    </div>
-                </div>`;
+            try {
+                const rec = new SR();
+                rec.lang = preferredAccent || 'en-US';
+                rec.interimResults = false;
+                rec.maxAlternatives = 1;
+                if (res) { res.textContent = '🎙️ Đang nghe... Hãy đọc to từ này'; res.className = 'text-[11px] font-bold text-indigo-600'; }
+                rec.onresult = (e) => {
+                    const said = (e.results[0][0].transcript || '').trim();
+                    const s = new Set(st.spokenWords || []);
+                    s.add(idx);
+                    st.spokenWords = [...s];
+                    if (st.spokenWords.length >= 3) st.speak = true;
+                    saveUnitMissionState(activeMissionUnitId, st);
+                    const matched = said.toLowerCase().includes(word.toLowerCase());
+                    if (res) {
+                        res.textContent = matched ? `✅ Chuẩn! Bạn đọc: "${said}"` : `🔄 Bạn đọc: "${said}" (Thử lại nhé)`;
+                        res.className = `text-[11px] font-bold ${matched ? 'text-emerald-600' : 'text-amber-600'}`;
+                    }
+                };
+                rec.onerror = (err) => {
+                    let msg = 'Không thể kết nối Micro.';
+                    if (err.error === 'not-allowed' || err.error === 'service-not-allowed') msg = 'Micro đang bị chặn! Hãy cấp quyền Mic trên thanh địa chỉ trình duyệt.';
+                    else if (err.error === 'no-speech') msg = 'Chưa nghe thấy giọng nói, hãy bấm lại và đọc to hơn.';
+                    else if (err.error === 'audio-capture') msg = 'Không tìm thấy thiết bị Micro trên máy.';
+                    if (res) { res.textContent = `❌ ${msg}`; res.className = 'text-[11px] font-bold text-rose-500'; }
+                    showToast(msg);
+                };
+                rec.start();
+            } catch (e) {
+                if (res) { res.textContent = '❌ Không khởi động được Micro (cần HTTPS hoặc localhost).'; res.className = 'text-[11px] font-bold text-rose-500'; }
+                showToast('Không khởi động được Micro. Hãy mở file trên Chrome/Edge với HTTPS hoặc localhost.');
             }
         }
 
@@ -2107,44 +2099,44 @@
                     ]
                 },
                 {
-                    id: 'dm_minhanh',
-                    type: 'dm',
-                    name: 'Minh Anh',
-                    avatar: '🎓',
-                    subtitle: 'Khối 12 • Bạn cùng lớp',
-                    unread: 0,
-                    messages: [
-                        { id: 'd1', sender: 'Minh Anh', senderRole: 'student', text: 'Chào bạn! Tối nay rảnh không, tạo mã thách đấu ôn từ vựng nhé?', ts: now - 900000 }
-                    ]
-                }
-            ];
+                    <div class="flex gap-2">
+                        <button onclick="speakEnglish('${w.word}', 'en-US')" class="flex-1 py-2 rounded-xl bg-indigo-100 text-indigo-700 text-xs font-bold">🇺🇸 US</button>
+                        <button onclick="speakEnglish('${w.word}', 'en-GB')" class="flex-1 py-2 rounded-xl bg-purple-100 text-purple-700 text-xs font-bold">🇬🇧 UK</button>
+                        <button onclick="startTabPronunciation('${w.word}', 'tab-speak-res-${w.word}')" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">🎤</button>
+                    </div>
+                    <div id="tab-speak-res-${w.word}" class="text-[11px] font-bold text-slate-400"></div>
+                </div>`).join('');
         }
 
-        function getChatThreads() {
+        function startTabPronunciation(word, resId) {
+            const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+            const res = document.getElementById(resId);
+            if (!SR) {
+                if (res) { res.textContent = '⚠️ Trình duyệt không hỗ trợ Mic (dùng Chrome/Edge)'; res.className = 'text-[11px] font-bold text-amber-600'; }
+                return showToast('Trình duyệt không hỗ trợ nhận diện giọng nói.');
+            }
             try {
-                const raw = localStorage.getItem(CHAT_STORAGE_KEY);
-                if (raw) {
-                    const parsed = JSON.parse(raw);
-                    if (Array.isArray(parsed) && parsed.length) return parsed;
-                }
-            } catch (e) {}
-            const defaults = getDefaultChatThreads();
-            localStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(defaults));
-            return defaults;
-        }
-
-        function saveChatThreads(threads) {
-            localStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(threads));
-            updateChatUnreadBadge();
-        }
-
-        function updateChatUnreadBadge() {
-            const threads = getChatThreads();
-            const total = threads.reduce((sum, t) => sum + (t.unread || 0), 0);
-            const badge = document.getElementById('badge-unread-messages');
-            if (badge) {
-                badge.textContent = total;
-                badge.classList.toggle('hidden', total === 0);
+                const rec = new SR();
+                rec.lang = preferredAccent || 'en-US';
+                if (res) { res.textContent = '🎙️ Đang nghe...'; res.className = 'text-[11px] font-bold text-indigo-600'; }
+                rec.onresult = (e) => {
+                    const said = (e.results[0][0].transcript || '').trim();
+                    const matched = said.toLowerCase().includes(word.toLowerCase());
+                    if (res) {
+                        res.textContent = matched ? `✅ Chuẩn! Bạn đọc: "${said}"` : `🔄 Bạn đọc: "${said}"`;
+                        res.className = `text-[11px] font-bold ${matched ? 'text-emerald-600' : 'text-amber-600'}`;
+                    }
+                };
+                rec.onerror = (err) => {
+                    const msg = (err.error === 'not-allowed' || err.error === 'service-not-allowed')
+                        ? 'Micro bị chặn! Hãy cấp quyền Mic trên trình duyệt.'
+                        : 'Chưa kết nối được Micro (thử đọc to hơn hoặc kiểm tra thiết bị).';
+                    if (res) { res.textContent = `❌ ${msg}`; res.className = 'text-[11px] font-bold text-rose-500'; }
+                    showToast(msg);
+                };
+                rec.start();
+            } catch (e) {
+                if (res) { res.textContent = '❌ Lỗi khởi động Micro (cần HTTPS/localhost).'; res.className = 'text-[11px] font-bold text-rose-500'; }
             }
         }
 
@@ -2359,6 +2351,162 @@
         }
 
         // ============================================================
+        // 12B. HỆ THỐNG KẾT BẠN & DANH BẠ BẠN BÈ
+        // ============================================================
+        const FRIENDS_STORAGE_KEY = 'lumi_friends_v1';
+        const FRIEND_SUGGESTIONS = [
+            { id: 'f_minhanh', name: 'Minh Anh', info: 'Khối 12 • 12A1', avatar: '🌸' },
+            { id: 'f_hoangnam', name: 'Hoàng Nam', info: 'Khối 12 • 12A2', avatar: '🚀' },
+            { id: 'f_khanhlinh', name: 'Khánh Linh', info: 'Khối 11 • 11A3', avatar: '🦋' },
+            { id: 'f_giahuy', name: 'Gia Huy', info: 'Khối 10 • 10A1', avatar: '⚡' },
+            { id: 'f_thuyduong', name: 'Thùy Dương', info: 'Khối 12 • 12A4', avatar: '🎧' }
+        ];
+
+        function getFriendsList() {
+            try {
+                const raw = localStorage.getItem(FRIENDS_STORAGE_KEY);
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveFriendsList(list) {
+            localStorage.setItem(FRIENDS_STORAGE_KEY, JSON.stringify(list));
+            updateFriendsBadge();
+        }
+
+        function updateFriendsBadge() {
+            const count = getFriendsList().length;
+            const b1 = document.getElementById('friends-count-badge');
+            const b2 = document.getElementById('friends-modal-my-count');
+            if (b1) b1.textContent = count;
+            if (b2) b2.textContent = count;
+        }
+
+        function openFriendsModal() {
+            renderFriendsModal();
+            document.getElementById('modal-friends').classList.remove('hidden');
+        }
+
+        function closeFriendsModal() {
+            document.getElementById('modal-friends').classList.add('hidden');
+        }
+
+        function renderFriendsModal() {
+            const friends = getFriendsList();
+            updateFriendsBadge();
+            const myListEl = document.getElementById('friends-my-list');
+            const sugListEl = document.getElementById('friends-suggestions-list');
+
+            if (myListEl) {
+                myListEl.innerHTML = friends.length ? friends.map(f => `
+                    <div class="p-2.5 rounded-xl bg-white border border-slate-200 flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <div class="w-9 h-9 rounded-xl bg-emerald-50 flex items-center justify-center text-lg shrink-0">${f.avatar || '🎓'}</div>
+                            <div class="min-w-0">
+                                <div class="text-xs font-extrabold text-slate-800 truncate">${escapeHtmlText(f.name)}</div>
+                                <div class="text-[10px] font-semibold text-slate-500 truncate">${escapeHtmlText(f.info || 'Bạn học Lumi')}</div>
+                            </div>
+                        </div>
+                        <div class="flex gap-1.5 shrink-0">
+                            <button onclick="messageFriend('${f.id}')" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold">💬 Nhắn tin</button>
+                            <button onclick="removeFriend('${f.id}')" class="px-2 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-[11px] font-bold">✕</button>
+                        </div>
+                    </div>
+                `).join('') : `<div class="p-3 rounded-xl bg-slate-50 border border-dashed border-slate-200 text-center text-xs text-slate-400">Chưa có bạn bè nào. Hãy bấm kết bạn ở gợi ý bên dưới nhé!</div>`;
+            }
+
+            if (sugListEl) {
+                const friendIds = new Set(friends.map(f => f.id));
+                const remaining = FRIEND_SUGGESTIONS.filter(s => !friendIds.has(s.id));
+                sugListEl.innerHTML = remaining.length ? remaining.map(s => `
+                    <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <div class="w-9 h-9 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-lg shrink-0">${s.avatar}</div>
+                            <div class="min-w-0">
+                                <div class="text-xs font-extrabold text-slate-800 truncate">${escapeHtmlText(s.name)}</div>
+                                <div class="text-[10px] font-semibold text-slate-500 truncate">${escapeHtmlText(s.info)}</div>
+                            </div>
+                        </div>
+                        <button onclick="addSuggestedFriend('${s.id}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold shrink-0">➕ Kết bạn</button>
+                    </div>
+                `).join('') : `<div class="text-xs text-emerald-700 font-semibold text-center py-2">🎉 Bạn đã kết bạn với tất cả gợi ý!</div>`;
+            }
+        }
+
+        function addSuggestedFriend(sugId) {
+            const target = FRIEND_SUGGESTIONS.find(s => s.id === sugId);
+            if (!target) return;
+            const friends = getFriendsList();
+            if (friends.some(f => f.id === target.id)) return;
+            friends.unshift({ ...target, addedAt: Date.now() });
+            saveFriendsList(friends);
+            renderFriendsModal();
+            showToast(`🤝 Đã kết bạn với ${target.name}!`);
+        }
+
+        function addCustomFriend() {
+            const nameEl = document.getElementById('add-friend-name');
+            const infoEl = document.getElementById('add-friend-info');
+            const name = nameEl.value.trim();
+            const info = infoEl.value.trim();
+            if (!name) return showToast('Vui lòng nhập tên bạn muốn kết bạn!');
+            const friends = getFriendsList();
+            friends.unshift({
+                id: 'f_' + Date.now(),
+                name,
+                info: info || 'Bạn học Lumi',
+                avatar: '🎓',
+                addedAt: Date.now()
+            });
+            saveFriendsList(friends);
+            nameEl.value = '';
+            infoEl.value = '';
+            renderFriendsModal();
+            showToast(`🤝 Đã thêm ${name} vào danh sách bạn bè!`);
+        }
+
+        function removeFriend(friendId) {
+            const friends = getFriendsList().filter(f => f.id !== friendId);
+            saveFriendsList(friends);
+            renderFriendsModal();
+            showToast('Đã hủy kết bạn.');
+        }
+
+        function messageFriend(friendId) {
+            const friend = getFriendsList().find(f => f.id === friendId);
+            if (!friend) return;
+            const threads = getChatThreads();
+            const dmId = `dm_${friend.id}`;
+            let existing = threads.find(t => t.id === dmId);
+            if (!existing) {
+                existing = {
+                    id: dmId,
+                    type: 'dm',
+                    name: friend.name,
+                    avatar: friend.avatar || '🎓',
+                    subtitle: friend.info || 'Bạn bè',
+                    unread: 0,
+                    messages: [
+                        {
+                            id: 'hi_' + Date.now(),
+                            sender: friend.name,
+                            senderRole: 'student',
+                            text: `Chào ${currentUser.name}! Chúng mình đã kết bạn rồi, cùng học tiếng Anh nhé! 👋`,
+                            ts: Date.now()
+                        }
+                    ]
+                };
+                threads.unshift(existing);
+                saveChatThreads(threads);
+            }
+            activeChatThreadId = dmId;
+            closeFriendsModal();
+            renderChatUI();
+        }
+
+        // ============================================================
         // 13. KHỞI TẠO HỆ THỐNG
         // ============================================================
         window.addEventListener('DOMContentLoaded', () => {
@@ -2366,11 +2514,9 @@
             setPreferredAccent(preferredAccent);
             updateAssignmentBadges();
             updateChatUnreadBadge();
+            updateFriendsBadge();
             injectContextualSearchBars();
             renderUnitMissionsDashboard();
             renderGrammarHub();
             updateVoiceStatusUI();
         });
-    </script>
-</body>
-</html>
