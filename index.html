@@ -93,6 +93,9 @@
         .flashcard-back { transform: rotateY(180deg); }
         .hidden { display: none !important; }
     </style>
+    <!-- Đọc file Word (.docx) & PDF (.pdf) trực tiếp trên trình duyệt -->
+    <script src="https://unpkg.com/mammoth/mammoth.browser.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 </head>
 <body class="antialiased overflow-x-hidden">
     <!-- ================= MÀN HÌNH ĐĂNG NHẬP / ĐĂNG KÝ (AUTH GATE) ================= -->
@@ -754,6 +757,50 @@
                     <div class="flex justify-between items-center mb-4">
                         <h3 class="text-xl font-extrabold text-indigo-800">✨ Tạo / Chỉnh Sửa Bài Tập & Đề Thi</h3>
                         <button onclick="resetExamBuilder()" class="text-xs font-bold text-slate-500 hover:text-rose-600 px-3 py-1.5 rounded-lg bg-slate-100">🔄 Làm mới</button>
+                    </div>
+                                        <!-- HỘP NHẬP ĐỀ TỪ WORD (.DOCX) / PDF (.PDF) + AI GEMINI -->
+                    <div class="mb-5 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-indigo-50/90 via-purple-50/90 to-pink-50/90 border border-indigo-200 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <h4 class="font-extrabold text-indigo-800 text-sm sm:text-base flex items-center gap-1.5">
+                                    <span>🤖</span> Nhập Đề Tự Động Từ Word (.docx) / PDF (.pdf)
+                                </h4>
+                                <p class="text-[11px] sm:text-xs text-slate-600 mt-0.5">
+                                    Hỗ trợ cả 2 chế độ: <b>Miễn phí 100% (tự bóc tách theo mẫu)</b> và <b>AI Gemini (đọc mọi loại đề, đọc hiểu, tự luận)</b>.
+                                </p>
+                            </div>
+                            <span id="ai-import-status-badge" class="px-2.5 py-1 rounded-full bg-white border border-indigo-200 text-indigo-700 text-[10px] font-extrabold">
+                                Sẵn sàng
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+                            <div class="md:col-span-5">
+                                <label class="block text-[11px] font-bold text-slate-600 mb-1">1. Chọn file đề (.docx hoặc .pdf)</label>
+                                <input type="file" id="ai-exam-file-input" accept=".docx,.pdf,.txt"
+                                    class="w-full text-xs bg-white border border-indigo-200 rounded-xl p-1.5 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-indigo-600 file:text-white hover:file:bg-indigo-700 cursor-pointer">
+                            </div>
+                            <div class="md:col-span-4">
+                                <label class="block text-[11px] font-bold text-slate-600 mb-1">2. Gemini API Key (không bắt buộc)</label>
+                                <input type="password" id="ai-gemini-key-input" onchange="saveGeminiApiKey(this.value)" placeholder="Để trống nếu dùng chế độ miễn phí..."
+                                    class="w-full px-3 py-2 rounded-xl border border-indigo-200 bg-white text-xs outline-none focus:ring-2 focus:ring-indigo-400">
+                            </div>
+                            <div class="md:col-span-3 flex flex-col gap-1.5 pt-4 md:pt-5">
+                                <button type="button" onclick="handleImportExamFile()"
+                                    class="w-full py-2 px-3 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-extrabold text-xs shadow-md transition-all">
+                                    ⚡ Bóc Tách &amp; Đưa Vào Đề
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                            <label class="inline-flex items-center gap-1.5 font-semibold text-slate-600 cursor-pointer">
+                                <input type="checkbox" id="ai-import-replace" class="w-3.5 h-3.5 rounded text-indigo-600">
+                                <span>Xóa câu cũ trước khi nạp (mặc định sẽ nối thêm vào cuối)</span>
+                            </label>
+                            <span class="text-slate-500">🔒 API Key chỉ lưu trên trình duyệt máy bạn (localStorage), không đẩy lên GitHub.</span>
+                        </div>
+                        <div id="ai-import-log" class="hidden p-2.5 rounded-xl bg-white/90 border border-indigo-100 text-[11px] text-slate-700"></div>
                     </div>
                     <input type="hidden" id="builder-edit-id" value="">
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
@@ -3682,5 +3729,265 @@ Em cảm ơn cô ạ!`);
       });
     </script>
 
+    <!-- ================= TÍCH HỢP NHẬP ĐỀ WORD / PDF (MIỄN PHÍ + AI GEMINI) ================= -->
+    <script>
+        (function () {
+            const GEMINI_KEY_STORAGE = 'lumi_gemini_api_key_v1';
+
+            if (window.pdfjsLib && pdfjsLib.GlobalWorkerOptions) {
+                pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+            }
+
+            window.addEventListener('DOMContentLoaded', () => {
+                const savedKey = localStorage.getItem(GEMINI_KEY_STORAGE) || '';
+                const inp = document.getElementById('ai-gemini-key-input');
+                if (inp && savedKey) inp.value = savedKey;
+            });
+
+            window.saveGeminiApiKey = function (val) {
+                const clean = String(val || '').trim();
+                if (clean) {
+                    localStorage.setItem(GEMINI_KEY_STORAGE, clean);
+                    if (typeof showToast === 'function') showToast('🔑 Đã lưu Gemini API Key trên trình duyệt này!');
+                } else {
+                    localStorage.removeItem(GEMINI_KEY_STORAGE);
+                }
+            };
+
+            function setImportStatus(text, isError = false) {
+                const badge = document.getElementById('ai-import-status-badge');
+                const log = document.getElementById('ai-import-log');
+                if (badge) {
+                    badge.textContent = text;
+                    badge.className = isError
+                        ? 'px-2.5 py-1 rounded-full bg-rose-100 border border-rose-200 text-rose-700 text-[10px] font-extrabold'
+                        : 'px-2.5 py-1 rounded-full bg-emerald-100 border border-emerald-200 text-emerald-700 text-[10px] font-extrabold';
+                }
+                if (log) {
+                    log.classList.remove('hidden');
+                    log.textContent = text;
+                }
+            }
+
+            async function extractTextFromDocx(file) {
+                if (typeof mammoth === 'undefined') throw new Error('Chưa tải được thư viện đọc Word (mammoth.js).');
+                const arrayBuffer = await file.arrayBuffer();
+                const res = await mammoth.extractRawText({ arrayBuffer });
+                return res.value || '';
+            }
+
+            async function extractTextFromPdf(file) {
+                if (typeof pdfjsLib === 'undefined') throw new Error('Chưa tải được thư viện đọc PDF (pdf.js).');
+                const arrayBuffer = await file.arrayBuffer();
+                const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+                let fullText = '';
+                for (let i = 1; i <= pdf.numPages; i++) {
+                    const page = await pdf.getPage(i);
+                    const content = await page.getTextContent();
+                    const pageText = content.items.map(item => item.str).join(' ');
+                    fullText += pageText + '\n';
+                }
+                return fullText;
+            }
+
+            function parseQuestionsRegex(rawText) {
+                const normalized = String(rawText || '')
+                    .replace(/\r\n/g, '\n')
+                    .replace(/\r/g, '\n')
+                    .replace(/\t/g, ' ')
+                    .replace(/[ ]{2,}/g, ' ');
+
+                const blocks = normalized
+                    .split(/(?=(?:Câu|Question|Bài)\s*\d+\s*[:.)]|^\s*\d+\.\s+)/gmi)
+                    .map(b => b.trim())
+                    .filter(b => b.length > 8);
+
+                const questions = [];
+                blocks.forEach((block, idx) => {
+                    let answer = '';
+                    const ansMatch = block.match(/(?:Đáp án|Answer|Key|Ans)\s*[:=]?\s*([A-D]|True|False|[^\n]+)/i);
+                    if (ansMatch) {
+                        answer = ansMatch[1].trim();
+                    }
+
+                    const body = block.replace(/(?:Đáp án|Answer|Key|Ans)\s*[:=]?\s*[^\n]+/i, '').trim();
+                    const optRegex = /([A-D])[.)]\s*([^A-D\n]+?)(?=(?:[A-D][.)]\s)|$)/g;
+                    const optMatches = [...body.matchAll(optRegex)];
+
+                    if (optMatches.length >= 2) {
+                        const firstOptIdx = body.search(/(?:^|\s)A[.)]\s/);
+                        const prompt = (firstOptIdx > 0 ? body.slice(0, firstOptIdx) : body)
+                            .replace(/^(?:Câu|Question|Bài)\s*\d+\s*[:.)]\s*/i, '')
+                            .replace(/^\d+\.\s*/, '')
+                            .trim();
+
+                        const options = optMatches.slice(0, 4).map(m => `${m[1].toUpperCase()}. ${m[2].trim()}`);
+                        const cleanAns = /^[A-D]$/i.test(answer) ? answer.toUpperCase() : 'A';
+
+                        questions.push({
+                            id: 'q_imp_' + Date.now() + '_' + idx,
+                            type: 'mcq',
+                            points: 1,
+                            prompt: prompt || body,
+                            options,
+                            answer: cleanAns
+                        });
+                    } else if (/True|False|Đúng|Sai/i.test(answer)) {
+                        const prompt = body.replace(/^(?:Câu|Question|Bài)\s*\d+\s*[:.)]\s*/i, '').trim();
+                        questions.push({
+                            id: 'q_imp_' + Date.now() + '_' + idx,
+                            type: 'tf',
+                            points: 1,
+                            prompt,
+                            options: ['True', 'False'],
+                            answer: /True|Đúng/i.test(answer) ? 'True' : 'False'
+                        });
+                    } else if (body.includes('___') || body.includes('...')) {
+                        const prompt = body.replace(/^(?:Câu|Question|Bài)\s*\d+\s*[:.)]\s*/i, '').trim();
+                        questions.push({
+                            id: 'q_imp_' + Date.now() + '_' + idx,
+                            type: 'fill',
+                            points: 1,
+                            prompt,
+                            options: [],
+                            answer: answer || ''
+                        });
+                    } else {
+                        const prompt = body.replace(/^(?:Câu|Question|Bài)\s*\d+\s*[:.)]\s*/i, '').trim();
+                        if (prompt.length >= 10) {
+                            questions.push({
+                                id: 'q_imp_' + Date.now() + '_' + idx,
+                                type: 'essay',
+                                points: 1,
+                                prompt,
+                                options: [],
+                                answer: ''
+                            });
+                        }
+                    }
+                });
+
+                return questions;
+            }
+
+            async function parseQuestionsWithGemini(rawText, apiKey) {
+                const prompt = `Bạn là trợ lý giáo viên tiếng Anh. Hãy đọc nội dung đề thi sau và chuyển thành mảng JSON hợp lệ (chỉ trả JSON thuần, không bọc markdown).
+Mỗi phần tử có dạng:
+{
+  "type": "mcq" | "fill" | "tf" | "essay",
+  "points": 1,
+  "prompt": "Nội dung câu hỏi (bỏ số thứ tự Câu 1:)",
+  "options": ["A. ...", "B. ...", "C. ...", "D. ..."],
+  "answer": "A"
+}
+Nội dung đề thi:
+"""
+${rawText.slice(0, 15000)}
+"""`;
+
+                const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+                const resp = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: prompt }] }],
+                        generationConfig: { temperature: 0.2 }
+                    })
+                });
+
+                if (!resp.ok) {
+                    const errText = await resp.text();
+                    throw new Error('Gemini API lỗi: ' + resp.status + ' ' + errText.slice(0, 120));
+                }
+
+                const data = await resp.json();
+                let outText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+                outText = outText.replace(/```json/gi, '').replace(/```/g, '').trim();
+                const parsed = JSON.parse(outText);
+                if (!Array.isArray(parsed)) throw new Error('AI không trả về danh sách câu hỏi hợp lệ.');
+
+                return parsed.map((q, idx) => ({
+                    id: 'q_ai_' + Date.now() + '_' + idx,
+                    type: ['mcq', 'fill', 'tf', 'order', 'reading', 'essay'].includes(q.type) ? q.type : 'mcq',
+                    points: Number(q.points) || 1,
+                    prompt: String(q.prompt || '').trim(),
+                    options: Array.isArray(q.options) ? q.options : [],
+                    answer: String(q.answer || '').trim()
+                })).filter(q => q.prompt.length > 0);
+            }
+
+            window.handleImportExamFile = async function () {
+                const fileInp = document.getElementById('ai-exam-file-input');
+                const file = fileInp && fileInp.files ? fileInp.files[0] : null;
+                if (!file) {
+                    if (typeof showToast === 'function') showToast('⚠️ Vui lòng chọn file Word (.docx) hoặc PDF (.pdf) trước!');
+                    return;
+                }
+
+                const apiKey = (document.getElementById('ai-gemini-key-input')?.value || localStorage.getItem(GEMINI_KEY_STORAGE) || '').trim();
+                const replaceOld = !!document.getElementById('ai-import-replace')?.checked;
+
+                try {
+                    setImportStatus('⏳ Đang đọc nội dung file ' + file.name + '...');
+                    let rawText = '';
+                    const lowerName = file.name.toLowerCase();
+
+                    if (lowerName.endsWith('.docx')) {
+                        rawText = await extractTextFromDocx(file);
+                    } else if (lowerName.endsWith('.pdf')) {
+                        rawText = await extractTextFromPdf(file);
+                    } else if (lowerName.endsWith('.txt')) {
+                        rawText = await file.text();
+                    } else {
+                        throw new Error('Chỉ hỗ trợ file .docx, .pdf hoặc .txt.');
+                    }
+
+                    if (!rawText || rawText.trim().length < 5) {
+                        throw new Error('Không đọc được chữ trong file (nếu là PDF scan ảnh, hãy thử file PDF có chữ hoặc dùng Word).');
+                    }
+
+                    let parsedQuestions = [];
+                    if (apiKey) {
+                        setImportStatus('🤖 Đang dùng AI Gemini để phân tích đề...');
+                        try {
+                            parsedQuestions = await parseQuestionsWithGemini(rawText, apiKey);
+                        } catch (aiErr) {
+                            console.warn(aiErr);
+                            setImportStatus('⚠️ AI tạm lỗi (' + aiErr.message + '), chuyển sang bóc tách miễn phí...');
+                            parsedQuestions = parseQuestionsRegex(rawText);
+                        }
+                    } else {
+                        setImportStatus('⚡ Đang bóc tách miễn phí (theo mẫu Câu/Question, A. B. C. D.)...');
+                        parsedQuestions = parseQuestionsRegex(rawText);
+                    }
+
+                    if (!parsedQuestions.length) {
+                        throw new Error('Chưa nhận diện được câu hỏi nào. Thử nhập Gemini API Key hoặc định dạng đề theo mẫu "Câu 1: ... A. ... B. ... Đáp án: A".');
+                    }
+
+                    const titleEl = document.getElementById('builder-title');
+                    if (titleEl && !titleEl.value.trim()) {
+                        titleEl.value = file.name.replace(/\.(docx|pdf|txt)$/i, '');
+                    }
+
+                    if (typeof builderQuestions !== 'undefined') {
+                        if (replaceOld) {
+                            builderQuestions = parsedQuestions;
+                        } else {
+                            builderQuestions = builderQuestions.concat(parsedQuestions);
+                        }
+                        if (typeof renderBuilderQuestions === 'function') renderBuilderQuestions();
+                    }
+
+                    const modeLabel = apiKey ? 'AI Gemini' : 'Miễn phí (Regex)';
+                    setImportStatus(`✅ Thành công! Đã nạp ${parsedQuestions.length} câu hỏi (${modeLabel}). Kiểm tra rồi bấm "Lưu & Đăng Bài Ngay"!`);
+                    if (typeof showToast === 'function') showToast(`🎉 Đã nạp ${parsedQuestions.length} câu hỏi từ ${file.name}!`);
+                } catch (err) {
+                    setImportStatus('❌ Lỗi: ' + err.message, true);
+                    if (typeof showToast === 'function') showToast('❌ ' + err.message);
+                }
+            };
+        })();
+    </script>
 </body>
 </html>
