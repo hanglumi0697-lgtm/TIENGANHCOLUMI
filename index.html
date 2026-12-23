@@ -189,7 +189,7 @@
             <!-- Hàng 1: Tiêu đề Shimmer + SVG Minh Họa -->
             <div class="flex flex-col md:flex-row items-center justify-between gap-4">
                 <div class="flex items-center gap-3.5 text-center md:text-left">
-                    <div class="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-blue-600 via-purple-600 to-pink-500 flex items-center justify-center text-white text-2xl font-black shadow-lg shrink-0 animate-float">
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-blue-600 via-purple-600 to-pink-500 flex items-center justify-center text-white text-2xl font-black shadow-lg shrink-0 animate-float">
                         L
                     </div>
                     <div>
@@ -1251,17 +1251,718 @@
         const UNIT_TOPICS_11 = ['A Long and Healthy Life', 'The Generation Gap', 'Cities of the Future', 'ASEAN and Vietnam', 'Global Warming', 'Preserving Our Heritage', 'Education Options', 'Becoming Independent', 'Social Issues', 'The Ecosystem'];
         const UNIT_TOPICS_12 = ['Life Stories We Admire', 'A Multicultural World', 'Green Living', 'Urbanisation', 'The World of Work', 'Artificial Intelligence', 'The World of Mass Media', 'Wildlife Conservation', 'Career Paths', 'Lifelong Learning'];
 
+                const UNIT_WORDS_BY_ID = {
+            // ================= KHỐI 10 (200 từ) =================
+            g10_u1: [
+                { word: 'breadwinner', phonetic: '/ˈbredwɪnər/', meaning: 'trụ cột gia đình', example: 'My father is the main breadwinner in our family.' },
+                { word: 'homemaker', phonetic: '/ˈhəʊmmeɪkər/', meaning: 'người nội trợ', example: 'She is a dedicated homemaker who cares for everyone.' },
+                { word: 'groceries', phonetic: '/ˈɡrəʊsəriz/', meaning: 'thực phẩm và tạp hóa', example: 'I help my mom shop for groceries every weekend.' },
+                { word: 'heavy lifting', phonetic: '/ˌhevi ˈlɪftɪŋ/', meaning: 'mang vác nặng', example: 'Dad usually does the heavy lifting around the house.' },
+                { word: 'laundry', phonetic: '/ˈlɔːndri/', meaning: 'việc giặt giũ', example: 'Doing the laundry is my daily chore.' },
+                { word: 'responsibility', phonetic: '/rɪˌspɒnsəˈbɪləti/', meaning: 'trách nhiệm', example: 'Sharing housework is a shared responsibility.' },
+                { word: 'chore', phonetic: '/tʃɔːr/', meaning: 'việc nhà', example: 'Sweeping the floor is a simple chore.' },
+                { word: 'washing-up', phonetic: '/ˌwɒʃɪŋ ˈʌp/', meaning: 'việc rửa bát', example: 'My brother does the washing-up after dinner.' },
+                { word: 'rubbish', phonetic: '/ˈrʌbɪʃ/', meaning: 'rác thải', example: 'Please put the rubbish out before 8 p.m.' },
+                { word: 'spotlessly', phonetic: '/ˈspɒtləsli/', meaning: 'sạch không tì vết', example: 'She kept the kitchen spotlessly clean.' },
+                { word: 'family bond', phonetic: '/ˈfæməli bɒnd/', meaning: 'sự gắn kết gia đình', example: 'Eating together strengthens the family bond.' },
+                { word: 'life skill', phonetic: '/ˈlaɪf skɪl/', meaning: 'kỹ năng sống', example: 'Cooking is an essential life skill for teens.' },
+                { word: 'gratitude', phonetic: '/ˈɡrætɪtjuːd/', meaning: 'lòng biết ơn', example: 'We should express gratitude to our parents.' },
+                { word: 'character', phonetic: '/ˈkærəktər/', meaning: 'tính cách', example: 'Doing chores helps build good character.' },
+                { word: 'truthful', phonetic: '/ˈtruːθfl/', meaning: 'trung thực', example: 'Parents always teach children to be truthful.' },
+                { word: 'supportive', phonetic: '/səˈpɔːtɪv/', meaning: 'hay ủng hộ', example: 'My family is very supportive of my dream.' },
+                { word: 'manner', phonetic: '/ˈmænər/', meaning: 'cách cư xử', example: 'Good table manners are important at dinner.' },
+                { word: 'routine', phonetic: '/ruːˈtiːn/', meaning: 'thói quen sinh hoạt', example: 'Our morning routine starts at 6 a.m.' },
+                { word: 'divide', phonetic: '/dɪˈvaɪd/', meaning: 'phân chia', example: 'They divide the housework equally.' },
+                { word: 'benefit', phonetic: '/ˈbenɪfɪt/', meaning: 'lợi ích', example: 'Sharing chores brings many benefits to kids.' }
+            ],
+            g10_u2: [
+                { word: 'carbon footprint', phonetic: '/ˌkɑːbən ˈfʊtprɪnt/', meaning: 'dấu chân carbon', example: 'Riding a bike helps reduce your carbon footprint.' },
+                { word: 'sustainable', phonetic: '/səˈsteɪnəbl/', meaning: 'bền vững', example: 'Solar energy is a sustainable source of power.' },
+                { word: 'eco-friendly', phonetic: '/ˌiːkəʊ ˈfrendli/', meaning: 'thân thiện môi trường', example: 'We should use eco-friendly bags instead of plastic.' },
+                { word: 'appliance', phonetic: '/əˈplaɪəns/', meaning: 'thiết bị gia dụng', example: 'Turn off electrical appliances when not in use.' },
+                { word: 'litter', phonetic: '/ˈlɪtər/', meaning: 'xả rác', example: 'Please do not litter in the park.' },
+                { word: 'awareness', phonetic: '/əˈweənəs/', meaning: 'nhận thức', example: 'The campaign raises awareness about recycling.' },
+                { word: 'adopt', phonetic: '/əˈdɒpt/', meaning: 'áp dụng / theo đuổi', example: 'More people adopt a green lifestyle.' },
+                { word: 'cut down on', phonetic: '/kʌt daʊn ɒn/', meaning: 'cắt giảm', example: 'Try to cut down on plastic waste.' },
+                { word: 'energy', phonetic: '/ˈenədʒi/', meaning: 'năng lượng', example: 'Wind is a clean source of energy.' },
+                { word: 'organic', phonetic: '/ɔːˈɡænɪk/', meaning: 'hữu cơ', example: 'My mom prefers buying organic vegetables.' },
+                { word: 'plastic', phonetic: '/ˈplæstɪk/', meaning: 'nhựa', example: 'Single-use plastic harms marine life.' },
+                { word: 'recycle', phonetic: '/ˌriːˈsaɪkl/', meaning: 'tái chế', example: 'We should recycle paper and glass bottles.' },
+                { word: 'reuse', phonetic: '/ˌriːˈjuːz/', meaning: 'tái sử dụng', example: 'Reuse cloth bags when going shopping.' },
+                { word: 'emission', phonetic: '/ɪˈmɪʃn/', meaning: 'khí thải', example: 'Cars produce harmful emissions.' },
+                { word: 'polluted', phonetic: '/pəˈluːtɪd/', meaning: 'bị ô nhiễm', example: 'The river near the factory is heavily polluted.' },
+                { word: 'protect', phonetic: '/prəˈtekt/', meaning: 'bảo vệ', example: 'Everyone must protect the environment.' },
+                { word: 'resource', phonetic: '/rɪˈsɔːs/', meaning: 'tài nguyên', example: 'Water is a precious natural resource.' },
+                { word: 'waste', phonetic: '/weɪst/', meaning: 'rác thải / lãng phí', example: 'Do not waste electricity at home.' },
+                { word: 'refillable', phonetic: '/ˌriːˈfɪləbl/', meaning: 'có thể bơm/đổ lại', example: 'Bring a refillable water bottle to school.' },
+                { word: 'electrical', phonetic: '/ɪˈlektrɪkl/', meaning: 'thuộc về điện', example: 'Unplug electrical devices before sleeping.' }
+            ],
+            g10_u3: [
+                { word: 'perform', phonetic: '/pəˈfɔːm/', meaning: 'biểu diễn', example: 'The band will perform live tonight.' },
+                { word: 'audience', phonetic: '/ˈɔːdiəns/', meaning: 'khán giả', example: 'The audience cheered loudly after the song.' },
+                { word: 'talented', phonetic: '/ˈtæləntɪd/', meaning: 'có tài năng', example: 'She is a very talented young pianist.' },
+                { word: 'instrument', phonetic: '/ˈɪnstrəmənt/', meaning: 'nhạc cụ', example: 'He can play three musical instruments.' },
+                { word: 'judge', phonetic: '/dʒʌdʒ/', meaning: 'giám khảo', example: 'The judges praised her powerful voice.' },
+                { word: 'concert', phonetic: '/ˈkɒnsət/', meaning: 'buổi hòa nhạc', example: 'We bought tickets for the charity concert.' },
+                { word: 'eliminate', phonetic: '/ɪˈlɪmɪneɪt/', meaning: 'loại bỏ', example: 'Two singers were eliminated last week.' },
+                { word: 'single', phonetic: '/ˈsɪŋɡl/', meaning: 'đĩa đơn', example: 'His debut single topped the charts.' },
+                { word: 'upload', phonetic: '/ˌʌpˈləʊd/', meaning: 'tải lên', example: 'She uploaded her cover video online.' },
+                { word: 'viewer', phonetic: '/ˈvjuːər/', meaning: 'người xem', example: 'Millions of viewers watched the final.' },
+                { word: 'praise', phonetic: '/preɪz/', meaning: 'khen ngợi', example: 'Fans praised the band performance.' },
+                { word: 'location', phonetic: '/ləʊˈkeɪʃn/', meaning: 'địa điểm', example: 'The stadium is a great location for the show.' },
+                { word: 'atmosphere', phonetic: '/ˈætməsfɪər/', meaning: 'bầu không khí', example: 'The festival had a lively atmosphere.' },
+                { word: 'stadium', phonetic: '/ˈsteɪdiəm/', meaning: 'sân vận động', example: 'Over 20,000 fans filled the stadium.' },
+                { word: 'trumpet', phonetic: '/ˈtrʌmpɪt/', meaning: 'kèn trumpet', example: 'He plays the trumpet in the school band.' },
+                { word: 'bamboo clapper', phonetic: '/ˌbæmˈbuː klæpər/', meaning: 'phách tre', example: 'Chau van uses traditional bamboo clappers.' },
+                { word: 'moon-shaped lute', phonetic: '/ˈmuːn ʃeɪpt luːt/', meaning: 'đàn nguyệt', example: 'The moon-shaped lute produces sweet sounds.' },
+                { word: 'worship', phonetic: '/ˈwɜːʃɪp/', meaning: 'thờ cúng', example: 'Some folk songs are used for worship.' },
+                { word: 'chanting', phonetic: '/ˈtʃɑːntɪŋ/', meaning: 'ngâm thơ / hát chầu', example: 'Chanting is a key part of traditional art.' },
+                { word: 'competition', phonetic: '/ˌkɒmpəˈtɪʃn/', meaning: 'cuộc thi', example: 'She entered a national singing competition.' }
+            ],
+            g10_u4: [
+                { word: 'volunteer', phonetic: '/ˌvɒlənˈtɪər/', meaning: 'tình nguyện viên', example: 'She works as a volunteer at a local shelter.' },
+                { word: 'donate', phonetic: '/dəʊˈneɪt/', meaning: 'quyên góp', example: 'Many people donate clothes to flood victims.' },
+                { word: 'charity', phonetic: '/ˈtʃærəti/', meaning: 'tổ chức từ thiện', example: 'They raised money for a children charity.' },
+                { word: 'community', phonetic: '/kəˈmjuːnəti/', meaning: 'cộng đồng', example: 'We should help build a better community.' },
+                { word: 'non-profit', phonetic: '/ˌnɒn ˈprɒfɪt/', meaning: 'phi lợi nhuận', example: 'It is a non-profit organization.' },
+                { word: 'grateful', phonetic: '/ˈɡreɪtfl/', meaning: 'biết ơn', example: 'The villagers were grateful for our support.' },
+                { word: 'generous', phonetic: '/ˈdʒenərəs/', meaning: 'hào phóng', example: 'He made a generous donation to the school.' },
+                { word: 'orphanage', phonetic: '/ˈɔːfənɪdʒ/', meaning: 'trại trẻ mồ côi', example: 'We visited an orphanage last Sunday.' },
+                { word: 'remote', phonetic: '/rɪˈməʊt/', meaning: 'vùng sâu vùng xa', example: 'They built a school in a remote village.' },
+                { word: 'benefit', phonetic: '/ˈbenɪfɪt/', meaning: 'giúp ích / lợi ích', example: 'Volunteering benefits both you and others.' },
+                { word: 'boost', phonetic: '/buːst/', meaning: 'thúc đẩy / nâng cao', example: 'Helping others can boost your confidence.' },
+                { word: 'deliver', phonetic: '/dɪˈlɪvər/', meaning: 'giao / chuyển phát', example: 'Volunteers deliver meals to elderly people.' },
+                { word: 'flood', phonetic: '/flʌd/', meaning: 'lũ lụt', example: 'The flood damaged hundreds of houses.' },
+                { word: 'hardship', phonetic: '/ˈhɑːdʃɪp/', meaning: 'khó khăn / gian khổ', example: 'Many families face financial hardship.' },
+                { word: 'life-saving', phonetic: '/ˈlaɪf seɪvɪŋ/', meaning: 'cứu mạng', example: 'Doctors provided life-saving medicine.' },
+                { word: 'practical', phonetic: '/ˈpræktɪkl/', meaning: 'thiết thực', example: 'Warm clothes are practical gifts in winter.' },
+                { word: 'raise money', phonetic: '/reɪz ˈmʌni/', meaning: 'gây quỹ', example: 'We held a fair to raise money for charity.' },
+                { word: 'shelter', phonetic: '/ˈʃeltər/', meaning: 'nơi trú ẩn', example: 'The homeless received food and shelter.' },
+                { word: 'suffering', phonetic: '/ˈsʌfərɪŋ/', meaning: 'sự đau khổ', example: 'Charity aims to reduce human suffering.' },
+                { word: 'essential', phonetic: '/ɪˈsenʃl/', meaning: 'thiết yếu', example: 'Clean water is essential for life.' }
+            ],
+            g10_u5: [
+                { word: 'invention', phonetic: '/ɪnˈvenʃn/', meaning: 'phát minh', example: 'The smartphone is a life-changing invention.' },
+                { word: 'device', phonetic: '/dɪˈvaɪs/', meaning: 'thiết bị', example: 'This device helps you translate languages quickly.' },
+                { word: 'artificial intelligence', phonetic: '/ˌɑːtɪfɪʃl ɪnˈtelɪdʒəns/', meaning: 'trí tuệ nhân tạo', example: 'Artificial intelligence is used in many apps today.' },
+                { word: 'processor', phonetic: '/ˈprəʊsesər/', meaning: 'bộ vi xử lý', example: 'This laptop has a very fast processor.' },
+                { word: 'charge', phonetic: '/tʃɑːdʒ/', meaning: 'sạc pin', example: 'I need to charge my phone before leaving.' },
+                { word: 'valuable', phonetic: '/ˈvæljuəbl/', meaning: 'có giá trị', example: 'The internet is a valuable tool for learning.' },
+                { word: 'application', phonetic: '/ˌæplɪˈkeɪʃn/', meaning: 'ứng dụng', example: 'This mobile application helps learn English.' },
+                { word: 'communicate', phonetic: '/kəˈmjuːnɪkeɪt/', meaning: 'giao tiếp', example: 'We can communicate instantly via video calls.' },
+                { word: 'convenient', phonetic: '/kənˈviːniənt/', meaning: 'tiện lợi', example: 'E-readers are very convenient for travelers.' },
+                { word: 'driverless', phonetic: '/ˈdraɪvələs/', meaning: 'không người lái', example: 'Driverless cars are being tested in cities.' },
+                { word: 'e-reader', phonetic: '/ˈiː riːdər/', meaning: 'máy đọc sách điện tử', example: 'An e-reader can store thousands of books.' },
+                { word: 'experiment', phonetic: '/ɪkˈsperɪmənt/', meaning: 'thí nghiệm', example: 'Students did an experiment in the lab.' },
+                { word: 'hardware', phonetic: '/ˈhɑːdweər/', meaning: 'phần cứng', example: 'The computer hardware needs an upgrade.' },
+                { word: 'software', phonetic: '/ˈsɒftweər/', meaning: 'phần mềm', example: 'Install the latest software update.' },
+                { word: 'laboratory', phonetic: '/ləˈbɒrətri/', meaning: 'phòng thí nghiệm', example: 'Scientists work in a modern laboratory.' },
+                { word: 'memory', phonetic: '/ˈmeməri/', meaning: 'bộ nhớ', example: 'This phone has 256GB of memory.' },
+                { word: 'stain', phonetic: '/steɪn/', meaning: 'vết bẩn', example: 'The smart washer removes tough stains.' },
+                { word: 'suitable', phonetic: '/ˈsuːtəbl/', meaning: 'phù hợp', example: 'This tablet is suitable for online classes.' },
+                { word: 'useful', phonetic: '/ˈjuːsfl/', meaning: 'hữu ích', example: 'Dictionaries are useful for language learners.' },
+                { word: 'button', phonetic: '/ˈbʌtn/', meaning: 'nút bấm', example: 'Press the green button to start.' }
+            ],
+            g10_u6: [
+                { word: 'gender equality', phonetic: '/ˈdʒendər iˈkwɒləti/', meaning: 'bình đẳng giới', example: 'Gender equality is important in every workplace.' },
+                { word: 'opportunity', phonetic: '/ˌɒpəˈtjuːnəti/', meaning: 'cơ hội', example: 'Boys and girls should have equal opportunities.' },
+                { word: 'surgeon', phonetic: '/ˈsɜːdʒən/', meaning: 'bác sĩ phẫu thuật', example: 'She became the first female surgeon at the hospital.' },
+                { word: 'discrimination', phonetic: '/dɪˌskrɪmɪˈneɪʃn/', meaning: 'sự phân biệt đối xử', example: 'We must eliminate gender discrimination.' },
+                { word: 'domestic', phonetic: '/dəˈmestɪk/', meaning: 'trong gia đình', example: 'Men and women should share domestic duties.' },
+                { word: 'career', phonetic: '/kəˈrɪər/', meaning: 'sự nghiệp', example: 'She is pursuing a successful career in law.' },
+                { word: 'equal', phonetic: '/ˈiːkwəl/', meaning: 'bình đẳng', example: 'Women deserve equal pay for equal work.' },
+                { word: 'educate', phonetic: '/ˈedʒukeɪt/', meaning: 'giáo dục', example: 'We must educate both boys and girls.' },
+                { word: 'force', phonetic: '/fɔːs/', meaning: 'ép buộc', example: 'No girl should be forced into early marriage.' },
+                { word: 'kindergarten', phonetic: '/ˈkɪndəɡɑːtn/', meaning: 'trường mẫu giáo', example: 'He works as a kindergarten teacher.' },
+                { word: 'low-paying', phonetic: '/ˌləʊ ˈpeɪɪŋ/', meaning: 'lương thấp', example: 'Women often hold low-paying jobs.' },
+                { word: 'mental', phonetic: '/ˈmentl/', meaning: 'tinh thần', example: 'Exercise improves both physical and mental health.' },
+                { word: 'physical', phonetic: '/ˈfɪzɪkl/', meaning: 'thể chất', example: 'Firefighting requires great physical strength.' },
+                { word: 'pilot', phonetic: '/ˈpaɪlət/', meaning: 'phi công', example: 'More women are becoming airline pilots.' },
+                { word: 'skillful', phonetic: '/ˈskɪlfl/', meaning: 'khéo léo / lành nghề', example: 'She is a skillful mechanic.' },
+                { word: 'treat', phonetic: '/triːt/', meaning: 'đối xử', example: 'Treat everyone with fairness and respect.' },
+                { word: 'uneducated', phonetic: '/ʌnˈedʒukeɪtɪd/', meaning: 'không được học hành', example: 'Fewer children remain uneducated today.' },
+                { word: 'victim', phonetic: '/ˈvɪktɪm/', meaning: 'nạn nhân', example: 'Support services help victims of violence.' },
+                { word: 'violence', phonetic: '/ˈvaɪələns/', meaning: 'bạo lực', example: 'We must stop domestic violence.' },
+                { word: 'parachutist', phonetic: '/ˈpærəʃuːtɪst/', meaning: 'người nhảy dù', example: 'She trained to be a professional parachutist.' }
+            ],
+            g10_u7: [
+                { word: 'cooperation', phonetic: '/kəʊˌɒpəˈreɪʃn/', meaning: 'sự hợp tác', example: 'International cooperation helps solve global issues.' },
+                { word: 'organisation', phonetic: '/ˌɔːɡənaɪˈzeɪʃn/', meaning: 'tổ chức', example: 'The UN is a global organisation.' },
+                { word: 'economic', phonetic: '/ˌiːkəˈnɒmɪk/', meaning: 'thuộc kinh tế', example: 'Trade agreements boost economic growth.' },
+                { word: 'invest', phonetic: '/ɪnˈvest/', meaning: 'đầu tư', example: 'Many countries invest in education in Vietnam.' },
+                { word: 'peacekeeping', phonetic: '/ˈpiːskiːpɪŋ/', meaning: 'gìn giữ hòa bình', example: 'Soldiers join UN peacekeeping missions.' },
+                { word: 'promote', phonetic: '/prəˈməʊt/', meaning: 'thúc đẩy', example: 'The program promotes cultural exchange.' },
+                { word: 'commit', phonetic: '/kəˈmɪt/', meaning: 'cam kết', example: 'Vietnam commits to protecting the climate.' },
+                { word: 'competitive', phonetic: '/kəmˈpetətɪv/', meaning: 'cạnh tranh', example: 'Local goods are becoming more competitive.' },
+                { word: 'disadvantaged', phonetic: '/ˌdɪsədˈvɑːntɪdʒd/', meaning: 'thiệt thòi', example: 'UNICEF supports disadvantaged children.' },
+                { word: 'essential', phonetic: '/ɪˈsenʃl/', meaning: 'cần thiết', example: 'Foreign investment is essential for growth.' },
+                { word: 'expert', phonetic: '/ˈekspɜːt/', meaning: 'chuyên gia', example: 'Health experts visited rural clinics.' },
+                { word: 'field', phonetic: '/fiːld/', meaning: 'lĩnh vực', example: 'They cooperate in the field of science.' },
+                { word: 'harm', phonetic: '/hɑːm/', meaning: 'gây hại', example: 'Pollution can harm the economy.' },
+                { word: 'investor', phonetic: '/ɪnˈvestər/', meaning: 'nhà đầu tư', example: 'Vietnam attracts many foreign investors.' },
+                { word: 'poverty', phonetic: '/ˈpɒvəti/', meaning: 'sự nghèo đói', example: 'The project aims to reduce poverty.' },
+                { word: 'quality', phonetic: '/ˈkwɒləti/', meaning: 'chất lượng', example: 'We need to improve education quality.' },
+                { word: 'regional', phonetic: '/ˈriːdʒənl/', meaning: 'khu vực', example: 'ASEAN is a strong regional body.' },
+                { word: 'relation', phonetic: '/rɪˈleɪʃn/', meaning: 'mối quan hệ', example: 'Vietnam has good relations with many nations.' },
+                { word: 'respect', phonetic: '/rɪˈspekt/', meaning: 'tôn trọng', example: 'Countries must respect each other laws.' },
+                { word: 'welcome', phonetic: '/ˈwelkəm/', meaning: 'chào đón', example: 'We welcome international tourists.' }
+            ],
+            g10_u8: [
+                { word: 'blended learning', phonetic: '/ˌblendɪd ˈlɜːnɪŋ/', meaning: 'học tập kết hợp', example: 'Blended learning mixes online and classroom lessons.' },
+                { word: 'strategy', phonetic: '/ˈstrætədʒi/', meaning: 'chiến lược', example: 'Note-taking is a good study strategy.' },
+                { word: 'face-to-face', phonetic: '/ˌfeɪs tə ˈfeɪs/', meaning: 'trực tiếp', example: 'Students prefer face-to-face discussions.' },
+                { word: 'distraction', phonetic: '/dɪˈstrækʃn/', meaning: 'sự xao nhãng', example: 'Turn off notifications to avoid distractions.' },
+                { word: 'schedule', phonetic: '/ˈʃedjuːl/', meaning: 'lịch trình', example: 'Follow a clear study schedule every week.' },
+                { word: 'upload', phonetic: '/ˌʌpˈləʊd/', meaning: 'tải lên', example: 'Please upload your homework before Friday.' },
+                { word: 'focus', phonetic: '/ˈfəʊkəs/', meaning: 'tập trung', example: 'Find a quiet place to focus on reading.' },
+                { word: 'high-speed', phonetic: '/ˌhaɪ ˈspiːd/', meaning: 'tốc độ cao', example: 'Online classes need high-speed internet.' },
+                { word: 'immediately', phonetic: '/ɪˈmiːdiətli/', meaning: 'ngay lập tức', example: 'The app gives feedback immediately.' },
+                { word: 'install', phonetic: '/ɪnˈstɔːl/', meaning: 'cài đặt', example: 'Install the dictionary app on your phone.' },
+                { word: 'material', phonetic: '/məˈtɪəriəl/', meaning: 'tài liệu học tập', example: 'Teachers share digital materials online.' },
+                { word: 'method', phonetic: '/ˈmeθəd/', meaning: 'phương pháp', example: 'Find a learning method that suits you.' },
+                { word: 'online', phonetic: '/ˌɒnˈlaɪn/', meaning: 'trực tuyến', example: 'We took an online quiz yesterday.' },
+                { word: 'original', phonetic: '/əˈrɪdʒənl/', meaning: 'độc đáo / nguyên bản', example: 'She gave an original presentation.' },
+                { word: 'prepare', phonetic: '/prɪˈpeər/', meaning: 'chuẩn bị', example: 'Always prepare your lesson before class.' },
+                { word: 'resource', phonetic: '/rɪˈsɔːs/', meaning: 'nguồn tài nguyên', example: 'Libraries offer many useful resources.' },
+                { word: 'teamwork', phonetic: '/ˈtiːmwɜːk/', meaning: 'làm việc nhóm', example: 'Projects help develop teamwork skills.' },
+                { word: 'voice', phonetic: '/vɔɪs/', meaning: 'giọng nói', example: 'Record your voice to check pronunciation.' },
+                { word: 'worksheet', phonetic: '/ˈwɜːkʃiːt/', meaning: 'phiếu bài tập', example: 'Complete the grammar worksheet at home.' },
+                { word: 'exchange', phonetic: '/ɪksˈtʃeɪndʒ/', meaning: 'trao đổi', example: 'Students exchange ideas in group work.' }
+            ],
+            g10_u9: [
+                { word: 'biodiversity', phonetic: '/ˌbaɪəʊdaɪˈvɜːsəti/', meaning: 'đa dạng sinh học', example: 'National parks protect biodiversity.' },
+                { word: 'deforestation', phonetic: '/ˌdiːˌfɒrɪˈsteɪʃn/', meaning: 'nạn phá rừng', example: 'Deforestation causes soil erosion and floods.' },
+                { word: 'endangered', phonetic: '/ɪnˈdeɪndʒəd/', meaning: 'có nguy cơ tuyệt chủng', example: 'Pandas are an endangered species.' },
+                { word: 'habitat', phonetic: '/ˈhæbɪtæt/', meaning: 'môi trường sống', example: 'Wetlands are the natural habitat of many birds.' },
+                { word: 'global warming', phonetic: '/ˌɡləʊbl ˈwɔːmɪŋ/', meaning: 'nóng lên toàn cầu', example: 'Global warming is melting polar ice caps.' },
+                { word: 'ecosystem', phonetic: '/ˈiːkəʊsɪstəm/', meaning: 'hệ sinh thái', example: 'Coral reefs are vital marine ecosystems.' },
+                { word: 'climate change', phonetic: '/ˈklaɪmət tʃeɪndʒ/', meaning: 'biến đổi khí hậu', example: 'Climate change affects farmers worldwide.' },
+                { word: 'extreme', phonetic: '/ɪkˈstriːm/', meaning: 'cực đoan', example: 'Extreme weather events are increasing.' },
+                { word: 'heatwave', phonetic: '/ˈhiːtweɪv/', meaning: 'đợt nắng nóng', example: 'The heatwave lasted for two weeks.' },
+                { word: 'illegal', phonetic: '/ɪˈliːɡl/', meaning: 'bất hợp pháp', example: 'Illegal hunting threatens rhinos.' },
+                { word: 'issue', phonetic: '/ˈɪʃuː/', meaning: 'vấn đề', example: 'Plastic pollution is a serious issue.' },
+                { word: 'loss', phonetic: '/lɒs/', meaning: 'sự mất mát', example: 'Habitat loss puts wildlife in danger.' },
+                { word: 'practical', phonetic: '/ˈpræktɪkl/', meaning: 'thực tế', example: 'We need practical solutions for recycling.' },
+                { word: 'respiratory', phonetic: '/rəˈspɪrətri/', meaning: 'thuộc hô hấp', example: 'Air pollution causes respiratory diseases.' },
+                { word: 'sea level', phonetic: '/ˈsiː levl/', meaning: 'mực nước biển', example: 'Rising sea levels threaten coastal cities.' },
+                { word: 'solution', phonetic: '/səˈluːʃn/', meaning: 'giải pháp', example: 'Solar power is a great solution.' },
+                { word: 'substance', phonetic: '/ˈsʌbstəns/', meaning: 'chất', example: 'Factories dump toxic substances into rivers.' },
+                { word: 'trade', phonetic: '/treɪd/', meaning: 'sự buôn bán', example: 'Stop the illegal wildlife trade.' },
+                { word: 'upset', phonetic: '/ʌpˈset/', meaning: 'làm đảo lộn', example: 'Pollution can upset the natural balance.' },
+                { word: 'wildlife', phonetic: '/ˈwaɪldlaɪf/', meaning: 'động vật hoang dã', example: 'We must protect local wildlife.' }
+            ],
+            g10_u10: [
+                { word: 'ecotourism', phonetic: '/ˈiːkəʊtʊərɪzəm/', meaning: 'du lịch sinh thái', example: 'Ecotourism helps protect nature and support locals.' },
+                { word: 'responsible', phonetic: '/rɪˈspɒnsəbl/', meaning: 'có trách nhiệm', example: 'Be a responsible tourist wherever you travel.' },
+                { word: 'craft', phonetic: '/krɑːft/', meaning: 'đồ thủ công', example: 'We bought handmade crafts from local villagers.' },
+                { word: 'impact', phonetic: '/ˈɪmpækt/', meaning: 'tác động', example: 'Mass tourism can have a negative impact on beaches.' },
+                { word: 'preserve', phonetic: '/prɪˈzɜːv/', meaning: 'bảo tồn', example: 'We should preserve ancient forests.' },
+                { word: 'souvenir', phonetic: '/ˌsuːvəˈnɪər/', meaning: 'quà lưu niệm', example: 'She bought a small souvenir from Hoi An.' },
+                { word: 'aware', phonetic: '/əˈweər/', meaning: 'có ý thức / nhận biết', example: 'Tourists should be aware of local customs.' },
+                { word: 'brochure', phonetic: '/ˈbrəʊʃər/', meaning: 'tờ rơi quảng cáo', example: 'Read the travel brochure for tour details.' },
+                { word: 'crowd', phonetic: '/kraʊd/', meaning: 'đám đông', example: 'Avoid big crowds during holidays.' },
+                { word: 'culture', phonetic: '/ˈkʌltʃər/', meaning: 'văn hóa', example: 'Traveling helps you learn about new cultures.' },
+                { word: 'damage', phonetic: '/ˈdæmɪdʒ/', meaning: 'gây thiệt hại', example: 'Do not damage coral reefs while diving.' },
+                { word: 'destination', phonetic: '/ˌdestɪˈneɪʃn/', meaning: 'điểm đến', example: 'Ha Long Bay is a popular destination.' },
+                { word: 'explore', phonetic: '/ɪkˈsplɔːr/', meaning: 'khám phá', example: 'We love to explore hidden caves.' },
+                { word: 'follow', phonetic: '/ˈfɒləʊ/', meaning: 'tuân theo', example: 'Follow the walking paths in the park.' },
+                { word: 'host', phonetic: '/həʊst/', meaning: 'chủ nhà', example: 'Our homestay host cooked delicious food.' },
+                { word: 'local', phonetic: '/ˈləʊkl/', meaning: 'địa phương', example: 'Try local dishes when visiting a new town.' },
+                { word: 'mass tourism', phonetic: '/ˌmæs ˈtʊərɪzəm/', meaning: 'du lịch đại trà', example: 'Mass tourism can harm small islands.' },
+                { word: 'path', phonetic: '/pɑːθ/', meaning: 'lối đi / đường mòn', example: 'Stay on the path to protect rare plants.' },
+                { word: 'profit', phonetic: '/ˈprɒfɪt/', meaning: 'lợi nhuận', example: 'Tourism brings profit to local businesses.' },
+                { word: 'weave', phonetic: '/wiːv/', meaning: 'dệt (vải, rổ)', example: 'Locals weave colorful scarves by hand.' }
+            ],
+            // ================= KHỐI 11 (200 từ) =================
+            g11_u1: [
+                { word: 'balanced diet', phonetic: '/ˌbælənst ˈdaɪət/', meaning: 'chế độ ăn cân bằng', example: 'A balanced diet keeps your body strong.' },
+                { word: 'nutritional', phonetic: '/njuˈtrɪʃənl/', meaning: 'thuộc dinh dưỡng', example: 'Fruits have high nutritional value.' },
+                { word: 'life expectancy', phonetic: '/ˈlaɪf ɪkspektənsi/', meaning: 'tuổi thọ trung bình', example: 'Life expectancy has increased in recent decades.' },
+                { word: 'regularly', phonetic: '/ˈreɡjələli/', meaning: 'thường xuyên', example: 'You should exercise regularly to stay fit.' },
+                { word: 'ingredient', phonetic: '/ɪnˈɡriːdiənt/', meaning: 'nguyên liệu', example: 'Fresh ingredients make the meal healthier.' },
+                { word: 'immune system', phonetic: '/ɪˈmjuːn sɪstəm/', meaning: 'hệ miễn dịch', example: 'Vitamin C supports your immune system.' },
+                { word: 'antibiotic', phonetic: '/ˌæntibaɪˈɒtɪk/', meaning: 'thuốc kháng sinh', example: 'Do not take antibiotics without a prescription.' },
+                { word: 'bacteria', phonetic: '/bækˈtɪəriə/', meaning: 'vi khuẩn', example: 'Washing hands kills harmful bacteria.' },
+                { word: 'virus', phonetic: '/ˈvaɪərəs/', meaning: 'vi-rút', example: 'Flu is caused by a common virus.' },
+                { word: 'infection', phonetic: '/ɪnˈfekʃn/', meaning: 'sự nhiễm trùng', example: 'Clean the wound to prevent infection.' },
+                { word: 'strength', phonetic: '/streŋθ/', meaning: 'sức mạnh', example: 'Lifting weights builds muscle strength.' },
+                { word: 'stamina', phonetic: '/ˈstæmɪnə/', meaning: 'sức bền', example: 'Running improves your stamina.' },
+                { word: 'work out', phonetic: '/wɜːk aʊt/', meaning: 'tập thể dục', example: 'She works out at the gym three times a week.' },
+                { word: 'cut down on', phonetic: '/kʌt daʊn ɒn/', meaning: 'cắt giảm', example: 'Cut down on sugary drinks for better health.' },
+                { word: 'give up', phonetic: '/ɡɪv ʌp/', meaning: 'từ bỏ', example: 'He decided to give up smoking.' },
+                { word: 'suffer from', phonetic: '/ˈsʌfər frɒm/', meaning: 'bị mắc (bệnh)', example: 'Many people suffer from back pain.' },
+                { word: 'disease', phonetic: '/dɪˈziːz/', meaning: 'bệnh tật', example: 'Healthy habits reduce the risk of heart disease.' },
+                { word: 'treatment', phonetic: '/ˈtriːtmənt/', meaning: 'sự điều trị', example: 'The patient responded well to treatment.' },
+                { word: 'examine', phonetic: '/ɪɡˈzæmɪn/', meaning: 'khám bệnh', example: 'The doctor examined his throat carefully.' },
+                { word: 'press-up', phonetic: '/ˈpres ʌp/', meaning: 'động tác chống đẩy', example: 'He does 30 press-ups every morning.' }
+            ],
+            g11_u2: [
+                { word: 'generation gap', phonetic: '/ˌdʒenəˈreɪʃn ɡæp/', meaning: 'khoảng cách thế hệ', example: 'Open communication bridges the generation gap.' },
+                { word: 'conflict', phonetic: '/ˈkɒnflɪkt/', meaning: 'xung đột', example: 'Parents and teens sometimes have conflicts.' },
+                { word: 'traditional', phonetic: '/trəˈdɪʃənl/', meaning: 'truyền thống', example: 'Grandparents often hold traditional views.' },
+                { word: 'independent', phonetic: '/ˌɪndɪˈpendənt/', meaning: 'độc lập', example: 'Teenagers want to become more independent.' },
+                { word: 'respect', phonetic: '/rɪˈspekt/', meaning: 'tôn trọng', example: 'We should respect each other opinions.' },
+                { word: 'curfew', phonetic: '/ˈkɜːfjuː/', meaning: 'giờ giới nghiêm', example: 'My parents set a 9 p.m. curfew on weekdays.' },
+                { word: 'extended family', phonetic: '/ɪkˌstendɪd ˈfæməli/', meaning: 'đại gia đình', example: 'They live in an extended family with grandparents.' },
+                { word: 'nuclear family', phonetic: '/ˌnjuːkliər ˈfæməli/', meaning: 'gia đình hạt nhân', example: 'A nuclear family consists of parents and children.' },
+                { word: 'characteristic', phonetic: '/ˌkærəktəˈrɪstɪk/', meaning: 'đặc điểm', example: 'Patience is a key characteristic of good parents.' },
+                { word: 'experience', phonetic: '/ɪkˈspɪəriəns/', meaning: 'kinh nghiệm', example: 'Elders have valuable life experience.' },
+                { word: 'digital native', phonetic: '/ˌdɪdʒɪtl ˈneɪtɪv/', meaning: 'thế hệ sinh ra thời số', example: 'Gen Z teenagers are digital natives.' },
+                { word: 'curious', phonetic: '/ˈkjʊəriəs/', meaning: 'tò mò', example: 'Young people are curious about new trends.' },
+                { word: 'critical thinker', phonetic: '/ˌkrɪtɪkl ˈθɪŋkər/', meaning: 'người tư duy phản biện', example: 'Schools train students to be critical thinkers.' },
+                { word: 'adapt', phonetic: '/əˈdæpt/', meaning: 'thích nghi', example: 'Youth adapt quickly to new technology.' },
+                { word: 'argue', phonetic: '/ˈɑːɡjuː/', meaning: 'tranh cãi', example: 'Avoid arguing angrily with your siblings.' },
+                { word: 'limit', phonetic: '/ˈlɪmɪt/', meaning: 'giới hạn', example: 'Parents limit screen time on school nights.' },
+                { word: 'permission', phonetic: '/pəˈmɪʃn/', meaning: 'sự cho phép', example: 'Ask for permission before going out late.' },
+                { word: 'common', phonetic: '/ˈkɒmən/', meaning: 'chung / phổ biến', example: 'Respect is a common value in all generations.' },
+                { word: 'value', phonetic: '/ˈvæljuː/', meaning: 'giá trị', example: 'Every generation holds different cultural values.' },
+                { word: 'honest', phonetic: '/ˈɒnɪst/', meaning: 'trung thực', example: 'Always be honest with your family.' }
+            ],
+            g11_u3: [
+                { word: 'skyscraper', phonetic: '/ˈskaɪskreɪpər/', meaning: 'tòa nhà chọc trời', example: 'Future cities will feature green skyscrapers.' },
+                { word: 'infrastructure', phonetic: '/ˈɪnfrəstrʌktʃər/', meaning: 'cơ sở hạ tầng', example: 'The city is upgrading its transport infrastructure.' },
+                { word: 'liveable', phonetic: '/ˈlɪvəbl/', meaning: 'đáng sống', example: 'More parks make a city more liveable.' },
+                { word: 'pedestrian', phonetic: '/pəˈdestriən/', meaning: 'người đi bộ', example: 'There are wide pedestrian zones downtown.' },
+                { word: 'sensor', phonetic: '/ˈsensər/', meaning: 'cảm biến', example: 'Smart streetlights use motion sensors.' },
+                { word: 'urban', phonetic: '/ˈɜːbən/', meaning: 'thuộc đô thị', example: 'Urban areas are growing rapidly.' },
+                { word: 'smart city', phonetic: '/ˈsmɑːt sɪti/', meaning: 'thành phố thông minh', example: 'A smart city uses data to improve life.' },
+                { word: 'cycle path', phonetic: '/ˈsaɪkl pɑːθ/', meaning: 'làn đường xe đạp', example: 'Cycling is safe on dedicated cycle paths.' },
+                { word: 'roof garden', phonetic: '/ˈruːf ɡɑːdn/', meaning: 'vườn trên mái', example: 'Roof gardens help cool down tall buildings.' },
+                { word: 'efficient', phonetic: '/ɪˈfɪʃnt/', meaning: 'hiệu quả', example: 'Electric buses are more energy efficient.' },
+                { word: 'privacy', phonetic: '/ˈprɪvəsi/', meaning: 'sự riêng tư', example: 'Smart cameras raise concerns about privacy.' },
+                { word: 'cybercrime', phonetic: '/ˈsaɪbəkraɪm/', meaning: 'tội phạm mạng', example: 'Strong security prevents cybercrime.' },
+                { word: 'interact', phonetic: '/ˌɪntərˈækt/', meaning: 'tương tác', example: 'Citizens interact with apps to report issues.' },
+                { word: 'operate', phonetic: '/ˈɒpəreɪt/', meaning: 'vận hành', example: 'AI systems operate traffic lights smoothly.' },
+                { word: 'neighbourhood', phonetic: '/ˈneɪbəhʊd/', meaning: 'khu dân cư', example: 'Our neighbourhood is quiet and green.' },
+                { word: 'high-rise', phonetic: '/ˈhaɪ raɪz/', meaning: 'nhà cao tầng', example: 'They live in a modern high-rise apartment.' },
+                { word: 'card reader', phonetic: '/ˈkɑːd riːdər/', meaning: 'máy đọc thẻ', example: 'Tap your bus pass on the card reader.' },
+                { word: 'exhibition', phonetic: '/ˌeksɪˈbɪʃn/', meaning: 'triển lãm', example: 'We visited an exhibition on future cities.' },
+                { word: 'article', phonetic: '/ˈɑːtɪkl/', meaning: 'bài báo', example: 'Read the article about green architecture.' },
+                { word: 'dweller', phonetic: '/ˈdwelər/', meaning: 'cư dân', example: 'City dwellers enjoy many public services.' }
+            ],
+            g11_u4: [
+                { word: 'association', phonetic: '/əˌsəʊsiˈeɪʃn/', meaning: 'hiệp hội', example: 'ASEAN is a regional association in Southeast Asia.' },
+                { word: 'cultural exchange', phonetic: '/ˈkʌltʃərəl ɪksˈtʃeɪndʒ/', meaning: 'giao lưu văn hóa', example: 'Youth programs encourage cultural exchange.' },
+                { word: 'leadership', phonetic: '/ˈliːdəʃɪp/', meaning: 'kỹ năng lãnh đạo', example: 'She showed strong leadership during the project.' },
+                { word: 'participate', phonetic: '/pɑːˈtɪsɪpeɪt/', meaning: 'tham gia', example: 'Students participate in regional competitions.' },
+                { word: 'qualify', phonetic: '/ˈkwɒlɪfaɪ/', meaning: 'đủ điều kiện', example: 'You must qualify to join the scholarship program.' },
+                { word: 'current', phonetic: '/ˈkʌrənt/', meaning: 'hiện tại', example: 'We discussed current issues in the region.' },
+                { word: 'apply for', phonetic: '/əˈplaɪ fɔːr/', meaning: 'nộp đơn xin', example: 'She plans to apply for the ASEAN scholarship.' },
+                { word: 'celebrate', phonetic: '/ˈselɪbreɪt/', meaning: 'tổ chức / kỷ niệm', example: 'We celebrate ASEAN Day every August.' },
+                { word: 'contribution', phonetic: '/ˌkɒntrɪˈbjuːʃn/', meaning: 'sự đóng góp', example: 'Vietnam makes active contributions to ASEAN.' },
+                { word: 'eye-opening', phonetic: '/ˈaɪ əʊpənɪŋ/', meaning: 'mở mang tầm mắt', example: 'The exchange trip was an eye-opening experience.' },
+                { word: 'goal', phonetic: '/ɡəʊl/', meaning: 'mục tiêu', example: 'Peace and stability are the main goals.' },
+                { word: 'live-stream', phonetic: '/ˈlaɪv striːm/', meaning: 'phát trực tiếp', example: 'The opening ceremony was live-streamed online.' },
+                { word: 'politics', phonetic: '/ˈpɒlətɪks/', meaning: 'chính trị', example: 'The summit covers trade and politics.' },
+                { word: 'promote', phonetic: '/prəˈməʊt/', meaning: 'thúc đẩy', example: 'They promote regional tourism.' },
+                { word: 'region', phonetic: '/ˈriːdʒən/', meaning: 'khu vực', example: 'Southeast Asia is a dynamic region.' },
+                { word: 'relations', phonetic: '/rɪˈleɪʃnz/', meaning: 'mối quan hệ', example: 'Diplomatic relations remain strong.' },
+                { word: 'representative', phonetic: '/ˌreprɪˈzentətɪv/', meaning: 'người đại diện', example: 'Each country sent a youth representative.' },
+                { word: 'strengthen', phonetic: '/ˈstreŋθn/', meaning: 'củng cố', example: 'Meetings strengthen friendship between nations.' },
+                { word: 'support', phonetic: '/səˈpɔːt/', meaning: 'ủng hộ / hỗ trợ', example: 'Member states support one another.' },
+                { word: 'theme', phonetic: '/θiːm/', meaning: 'chủ đề', example: 'The theme of this year forum is unity.' }
+            ],
+            g11_u5: [
+                { word: 'greenhouse gas', phonetic: '/ˌɡriːnhaʊs ˈɡæs/', meaning: 'khí nhà kính', example: 'Cars emit large amounts of greenhouse gases.' },
+                { word: 'renewable', phonetic: '/rɪˈnjuːəbl/', meaning: 'tái tạo được', example: 'Wind and solar are renewable energy sources.' },
+                { word: 'emission', phonetic: '/ɪˈmɪʃn/', meaning: 'khí thải', example: 'We need to cut carbon emissions urgently.' },
+                { word: 'fossil fuel', phonetic: '/ˈfɒsl fjuːəl/', meaning: 'nhiên liệu hóa thạch', example: 'Burning fossil fuels harms the climate.' },
+                { word: 'heat-trapping', phonetic: '/ˈhiːt træpɪŋ/', meaning: 'giữ nhiệt', example: 'CO2 is a heat-trapping gas.' },
+                { word: 'drought', phonetic: '/draʊt/', meaning: 'hạn hán', example: 'Long droughts damage crops severely.' },
+                { word: 'atmosphere', phonetic: '/ˈætməsfɪər/', meaning: 'bầu khí quyển', example: 'Carbon builds up in the atmosphere.' },
+                { word: 'balance', phonetic: '/ˈbæləns/', meaning: 'sự cân bằng', example: 'Human activity disrupts the climate balance.' },
+                { word: 'coal', phonetic: '/kəʊl/', meaning: 'than đá', example: 'Many plants still burn coal for electricity.' },
+                { word: 'consequence', phonetic: '/ˈkɒnsɪkwəns/', meaning: 'hậu quả', example: 'Floods are a consequence of global warming.' },
+                { word: 'deforestation', phonetic: '/ˌdiːˌfɒrɪˈsteɪʃn/', meaning: 'nạn phá rừng', example: 'Deforestation reduces the number of trees.' },
+                { word: 'farming', phonetic: '/ˈfɑːmɪŋ/', meaning: 'nông nghiệp', example: 'Livestock farming produces methane.' },
+                { word: 'impact', phonetic: '/ˈɪmpækt/', meaning: 'tác động', example: 'Melting ice has a global impact.' },
+                { word: 'leaflet', phonetic: '/ˈliːflət/', meaning: 'tờ rơi', example: 'They handed out leaflets on green energy.' },
+                { word: 'methane', phonetic: '/ˈmiːθeɪn/', meaning: 'khí mê-tan', example: 'Methane is a potent greenhouse gas.' },
+                { word: 'pollutant', phonetic: '/pəˈluːtənt/', meaning: 'chất gây ô nhiễm', example: 'Factories release toxic pollutants.' },
+                { word: 'release', phonetic: '/rɪˈliːs/', meaning: 'thải ra', example: 'Engines release exhaust fumes.' },
+                { word: 'soot', phonetic: '/sʊt/', meaning: 'bồ hóng / muội than', example: 'Soot contributes to global warming.' },
+                { word: 'temperature', phonetic: '/ˈtemprətʃər/', meaning: 'nhiệt độ', example: 'Global temperatures are rising steadily.' },
+                { word: 'waste', phonetic: '/weɪst/', meaning: 'rác thải', example: 'Reduce food waste to lower emissions.' }
+            ],
+            g11_u6: [
+                { word: 'heritage', phonetic: '/ˈherɪtɪdʒ/', meaning: 'di sản', example: 'Ha Long Bay is a World Natural Heritage site.' },
+                { word: 'monument', phonetic: '/ˈmɒnjumənt/', meaning: 'di tích / tượng đài', example: 'Tourists visited the ancient stone monument.' },
+                { word: 'restore', phonetic: '/rɪˈstɔːr/', meaning: 'trùng tu', example: 'Workers are restoring the old citadel.' },
+                { word: 'folk', phonetic: '/fəʊk/', meaning: 'dân gian', example: 'Quan Ho is a traditional folk singing style.' },
+                { word: 'crowdfunding', phonetic: '/ˈkraʊdfʌndɪŋ/', meaning: 'gây quỹ cộng đồng', example: 'They used crowdfunding to repair the temple.' },
+                { word: 'landscape', phonetic: '/ˈlændskeɪp/', meaning: 'phong cảnh', example: 'Trang An is famous for its stunning landscape.' },
+                { word: 'ancient', phonetic: '/ˈeɪnʃənt/', meaning: 'cổ đại', example: 'Hoi An is an ancient trading town.' },
+                { word: 'appreciate', phonetic: '/əˈpriːʃieɪt/', meaning: 'trân trọng', example: 'Young people should appreciate national heritage.' },
+                { word: 'architecture', phonetic: '/ˈɑːkɪtektʃər/', meaning: 'kiến trúc', example: 'The palace features unique royal architecture.' },
+                { word: 'citadel', phonetic: '/ˈsɪtədəl/', meaning: 'thành lũy / hoàng thành', example: 'The Imperial Citadel of Thang Long is historic.' },
+                { word: 'complex', phonetic: '/ˈkɒmpleks/', meaning: 'quần thể', example: 'Trang An is a scenic landscape complex.' },
+                { word: 'cultural', phonetic: '/ˈkʌltʃərəl/', meaning: 'thuộc văn hóa', example: 'Protect both natural and cultural heritage.' },
+                { word: 'entry', phonetic: '/ˈentri/', meaning: 'bài dự thi', example: 'Her photo entry won first prize.' },
+                { word: 'festive', phonetic: '/ˈfestɪv/', meaning: 'thuộc lễ hội', example: 'The village had a festive atmosphere.' },
+                { word: 'fine', phonetic: '/faɪn/', meaning: 'tiền phạt', example: 'Vandals must pay a heavy fine.' },
+                { word: 'historic', phonetic: '/hɪˈstɒrɪk/', meaning: 'có ý nghĩa lịch sử', example: 'We toured several historic buildings.' },
+                { word: 'imperial', phonetic: '/ɪmˈpɪəriəl/', meaning: 'thuộc hoàng gia', example: 'Hue was the imperial capital of Vietnam.' },
+                { word: 'limestone', phonetic: '/ˈlaɪmstəʊn/', meaning: 'đá vôi', example: 'Limestone mountains surround the river.' },
+                { word: 'preserve', phonetic: '/prɪˈzɜːv/', meaning: 'bảo tồn', example: 'We must preserve folk music for future kids.' },
+                { word: 'trending', phonetic: '/ˈtrendɪŋ/', meaning: 'đang thịnh hành', example: 'Heritage videos are trending on social media.' }
+            ],
+            g11_u7: [
+                { word: 'vocational', phonetic: '/vəʊˈkeɪʃənl/', meaning: 'dạy nghề / hướng nghiệp', example: 'He chose a vocational school to learn mechanics.' },
+                { word: 'apprenticeship', phonetic: '/əˈprentɪʃɪp/', meaning: 'sự học việc', example: 'An apprenticeship provides hands-on experience.' },
+                { word: 'degree', phonetic: '/dɪˈɡriː/', meaning: 'bằng đại học', example: 'She earned a degree in computer science.' },
+                { word: 'qualification', phonetic: '/ˌkwɒlɪfɪˈkeɪʃn/', meaning: 'chứng chỉ / trình độ', example: 'Good qualifications help you find a job.' },
+                { word: 'academic', phonetic: '/ˌækəˈdemɪk/', meaning: 'thuộc học thuật', example: 'He has strong academic results.' },
+                { word: 'graduation', phonetic: '/ˌɡrædʒuˈeɪʃn/', meaning: 'lễ tốt nghiệp', example: 'After graduation, she plans to study abroad.' },
+                { word: 'admission', phonetic: '/ədˈmɪʃn/', meaning: 'sự trúng tuyển / nhập học', example: 'University admission requires high scores.' },
+                { word: 'brochure', phonetic: '/ˈbrəʊʃər/', meaning: 'sách giới thiệu', example: 'Read the college brochure for course info.' },
+                { word: 'career', phonetic: '/kəˈrɪər/', meaning: 'sự nghiệp', example: 'Choose a career that fits your passion.' },
+                { word: 'critical', phonetic: '/ˈkrɪtɪkl/', meaning: 'quan trọng / then chốt', example: 'Internships are critical for job readiness.' },
+                { word: 'doctorate', phonetic: '/ˈdɒktərət/', meaning: 'bằng tiến sĩ', example: 'My uncle holds a doctorate in physics.' },
+                { word: 'entrance exam', phonetic: '/ˈentrəns ɪɡzæm/', meaning: 'kỳ thi tuyển sinh', example: 'Students prepare hard for the entrance exam.' },
+                { word: 'formal', phonetic: '/ˈfɔːml/', meaning: 'chính quy', example: 'Universities provide formal education.' },
+                { word: 'higher education', phonetic: '/ˌhaɪər edʒuˈkeɪʃn/', meaning: 'giáo dục đại học', example: 'Many teens continue to higher education.' },
+                { word: 'institution', phonetic: '/ˌɪnstɪˈtjuːʃn/', meaning: 'cơ sở giáo dục', example: 'Choose a reputable training institution.' },
+                { word: 'manage', phonetic: '/ˈmænɪdʒ/', meaning: 'quản lý', example: 'Learn to manage your study expenses.' },
+                { word: 'master degree', phonetic: '/ˈmɑːstəz dɪɡriː/', meaning: 'bằng thạc sĩ', example: 'She is studying for a master degree.' },
+                { word: 'mechanic', phonetic: '/məˈkænɪk/', meaning: 'thợ sửa máy', example: 'Trained mechanics are always in demand.' },
+                { word: 'professional', phonetic: '/prəˈfeʃənl/', meaning: 'chuyên nghiệp', example: 'He aims to become a professional chef.' },
+                { word: 'school-leaver', phonetic: '/ˈskuːl liːvər/', meaning: 'học sinh mới tốt nghiệp', example: 'School-leavers have many education options.' }
+            ],
+            g11_u8: [
+                { word: 'self-motivated', phonetic: '/ˌself ˈməʊtɪveɪtɪd/', meaning: 'tự tạo động lực', example: 'Successful learners are usually self-motivated.' },
+                { word: 'time management', phonetic: '/ˈtaɪm mænɪdʒmənt/', meaning: 'quản lý thời gian', example: 'Good time management reduces exam stress.' },
+                { word: 'confidence', phonetic: '/ˈkɒnfɪdəns/', meaning: 'sự tự tin', example: 'Living alone builds your confidence.' },
+                { word: 'decision-making', phonetic: '/dɪˈsɪʒn meɪkɪŋ/', meaning: 'kỹ năng ra quyết định', example: 'Parents should teach decision-making skills.' },
+                { word: 'self-study', phonetic: '/ˌself ˈstʌdi/', meaning: 'tự học', example: 'Self-study is essential at university.' },
+                { word: 'reliable', phonetic: '/rɪˈlaɪəbl/', meaning: 'đáng tin cậy', example: 'She is a very reliable friend.' },
+                { word: 'achieve', phonetic: '/əˈtʃiːv/', meaning: 'đạt được', example: 'Work hard to achieve your goals.' },
+                { word: 'carry out', phonetic: '/ˈkæri aʊt/', meaning: 'tiến hành', example: 'He carried out his plan successfully.' },
+                { word: 'combine', phonetic: '/kəmˈbaɪn/', meaning: 'kết hợp', example: 'Combine theory with practical tasks.' },
+                { word: 'come up with', phonetic: '/kʌm ʌp wɪð/', meaning: 'nảy ra (ý tưởng)', example: 'She came up with a clever solution.' },
+                { word: 'get around', phonetic: '/ɡet əˈraʊnd/', meaning: 'di chuyển / đi lại', example: 'I use the bus to get around the city.' },
+                { word: 'get into the habit of', phonetic: '/ɡet ˈɪntuː ðə ˈhæbɪt ɒv/', meaning: 'tạo thói quen', example: 'Get into the habit of reviewing notes daily.' },
+                { word: 'goal', phonetic: '/ɡəʊl/', meaning: 'mục tiêu', example: 'Set clear weekly study goals.' },
+                { word: 'independence', phonetic: '/ˌɪndɪˈpendəns/', meaning: 'sự tự lập', example: 'Independence helps you grow mature.' },
+                { word: 'learner', phonetic: '/ˈlɜːnər/', meaning: 'người học', example: 'Be an active, independent learner.' },
+                { word: 'life skill', phonetic: '/ˈlaɪf skɪl/', meaning: 'kỹ năng sống', example: 'Cooking and budgeting are key life skills.' },
+                { word: 'make use of', phonetic: '/meɪk juːs ɒv/', meaning: 'tận dụng', example: 'Make use of free online libraries.' },
+                { word: 'measure', phonetic: '/ˈmeʒər/', meaning: 'đo lường', example: 'Use tests to measure your progress.' },
+                { word: 'remove', phonetic: '/rɪˈmuːv/', meaning: 'loại bỏ', example: 'Remove distractions from your study desk.' },
+                { word: 'responsibility', phonetic: '/rɪˌspɒnsəˈbɪləti/', meaning: 'trách nhiệm', example: 'Take responsibility for your own actions.' }
+            ],
+            g11_u9: [
+                { word: 'peer pressure', phonetic: '/ˈpɪər preʃər/', meaning: 'áp lực đồng trang lứa', example: 'Teens often struggle with peer pressure.' },
+                { word: 'cyberbullying', phonetic: '/ˈsaɪbəbʊliɪŋ/', meaning: 'bắt nạt trên mạng', example: 'Schools must take action against cyberbullying.' },
+                { word: 'body shaming', phonetic: '/ˈbɒdi ʃeɪmɪŋ/', meaning: 'miệt thị ngoại hình', example: 'Body shaming hurts people mental health.' },
+                { word: 'depression', phonetic: '/dɪˈpreʃn/', meaning: 'trầm cảm', example: 'Lack of sleep and stress can lead to depression.' },
+                { word: 'campaign', phonetic: '/kæmˈpeɪn/', meaning: 'chiến dịch', example: 'We launched a campaign to stop bullying.' },
+                { word: 'sympathy', phonetic: '/ˈsɪmpəθi/', meaning: 'sự cảm thông', example: 'Show sympathy to classmates who are struggling.' },
+                { word: 'alcohol', phonetic: '/ˈælkəhɒl/', meaning: 'rượu bia', example: 'Teens should avoid drinking alcohol.' },
+                { word: 'anxiety', phonetic: '/æŋˈzaɪəti/', meaning: 'sự lo âu', example: 'Deep breathing helps reduce anxiety.' },
+                { word: 'ashamed', phonetic: '/əˈʃeɪmd/', meaning: 'xấu hổ', example: 'Never feel ashamed to ask for help.' },
+                { word: 'awareness', phonetic: '/əˈweənəs/', meaning: 'nhận thức', example: 'Raise awareness about mental health issues.' },
+                { word: 'bully', phonetic: '/ˈbʊli/', meaning: 'kẻ bắt nạt', example: 'Report bullies to a teacher immediately.' },
+                { word: 'crime', phonetic: '/kraɪm/', meaning: 'tội phạm', example: 'Communities work together to prevent crime.' },
+                { word: 'hang out', phonetic: '/hæŋ aʊt/', meaning: 'đi chơi cùng nhau', example: 'I like to hang out with positive friends.' },
+                { word: 'hesitate', phonetic: '/ˈhezɪteɪt/', meaning: 'do dự', example: 'Do not hesitate to talk to a counselor.' },
+                { word: 'lie', phonetic: '/laɪ/', meaning: 'nói dối', example: 'Lying breaks trust between friends.' },
+                { word: 'obey', phonetic: '/əˈbeɪ/', meaning: 'tuân theo', example: 'Always obey school safety rules.' },
+                { word: 'offensive', phonetic: '/əˈfensɪv/', meaning: 'xúc phạm', example: 'Do not post offensive comments online.' },
+                { word: 'overpopulation', phonetic: '/ˌəʊvəpɒpjuˈleɪʃn/', meaning: 'quá tải dân số', example: 'Overpopulation strains public housing.' },
+                { word: 'poverty', phonetic: '/ˈpɒvəti/', meaning: 'sự nghèo đói', example: 'Education helps families escape poverty.' },
+                { word: 'victim', phonetic: '/ˈvɪktɪm/', meaning: 'nạn nhân', example: 'Support victims of cyberbullying kindly.' }
+            ],
+            g11_u10: [
+                { word: 'conservation', phonetic: '/ˌkɒnsəˈveɪʃn/', meaning: 'sự bảo tồn', example: 'Wildlife conservation requires global effort.' },
+                { word: 'wetland', phonetic: '/ˈwetlənd/', meaning: 'vùng đất ngập nước', example: 'Wetlands filter water and host rare birds.' },
+                { word: 'food chain', phonetic: '/ˈfuːd tʃeɪn/', meaning: 'chuỗi thức ăn', example: 'Every species plays a role in the food chain.' },
+                { word: 'flora', phonetic: '/ˈflɔːrə/', meaning: 'hệ thực vật', example: 'The park has diverse flora and fauna.' },
+                { word: 'fauna', phonetic: '/ˈfɔːnə/', meaning: 'hệ động vật', example: 'Scientists study the island unique fauna.' },
+                { word: 'native', phonetic: '/ˈneɪtɪv/', meaning: 'bản địa', example: 'This tree is native to northern Vietnam.' },
+                { word: 'biodiversity', phonetic: '/ˌbaɪəʊdaɪˈvɜːsəti/', meaning: 'đa dạng sinh học', example: 'Tropical forests are rich in biodiversity.' },
+                { word: 'climate change', phonetic: '/ˈklaɪmət tʃeɪndʒ/', meaning: 'biến đổi khí hậu', example: 'Climate change threatens fragile ecosystems.' },
+                { word: 'coral reef', phonetic: '/ˈkɒrəl riːf/', meaning: 'rạn san hô', example: 'Warm oceans bleach coral reefs.' },
+                { word: 'endangered', phonetic: '/ɪnˈdeɪndʒəd/', meaning: 'có nguy cơ tuyệt chủng', example: 'Saola is a rare endangered animal.' },
+                { word: 'forest', phonetic: '/ˈfɒrɪst/', meaning: 'rừng', example: 'Forests produce oxygen and absorb CO2.' },
+                { word: 'habitat', phonetic: '/ˈhæbɪtæt/', meaning: 'môi trường sống', example: 'Protect the natural habitat of tigers.' },
+                { word: 'insect', phonetic: '/ˈɪnsekt/', meaning: 'côn trùng', example: 'Bees are vital insects for pollination.' },
+                { word: 'living thing', phonetic: '/ˈlɪvɪŋ θɪŋ/', meaning: 'sinh vật sống', example: 'All living things depend on water.' },
+                { word: 'mammal', phonetic: '/ˈmæml/', meaning: 'động vật có vú', example: 'Dolphins are intelligent marine mammals.' },
+                { word: 'national park', phonetic: '/ˌnæʃnəl ˈpɑːk/', meaning: 'vườn quốc gia', example: 'Cuc Phuong is Vietnam oldest national park.' },
+                { word: 'natural resource', phonetic: '/ˌnætʃrəl rɪˈsɔːs/', meaning: 'tài nguyên thiên nhiên', example: 'Use natural resources wisely.' },
+                { word: 'overuse', phonetic: '/ˌəʊvəˈjuːz/', meaning: 'lạm dụng', example: 'Avoid the overuse of chemical fertilizers.' },
+                { word: 'species', phonetic: '/ˈspiːʃiːz/', meaning: 'loài', example: 'Hundreds of bird species live here.' },
+                { word: 'tropical', phonetic: '/ˈtrɒpɪkl/', meaning: 'nhiệt đới', example: 'Vietnam has a tropical climate.' }
+            ],
+            // ================= KHỐI 12 (200 từ) =================
+            g12_u1: [
+                { word: 'admire', phonetic: '/ədˈmaɪər/', meaning: 'ngưỡng mộ', example: 'Many students admire great historical leaders.' },
+                { word: 'achievement', phonetic: '/əˈtʃiːvmənt/', meaning: 'thành tựu', example: 'Winning the gold medal was a huge achievement.' },
+                { word: 'biography', phonetic: '/baɪˈɒɡrəfi/', meaning: 'tiểu sử', example: 'I am reading a biography of Steve Jobs.' },
+                { word: 'dedicated', phonetic: '/ˈdedɪkeɪtɪd/', meaning: 'tận tụy', example: 'She is a dedicated doctor who helps the poor.' },
+                { word: 'resilience', phonetic: '/rɪˈzɪliəns/', meaning: 'sự kiên cường', example: 'His resilience helped him overcome failure.' },
+                { word: 'inspire', phonetic: '/ɪnˈspaɪər/', meaning: 'truyền cảm hứng', example: 'Her story continues to inspire young people.' },
+                { word: 'ambitious', phonetic: '/æmˈbɪʃəs/', meaning: 'đầy tham vọng', example: 'She is an ambitious young entrepreneur.' },
+                { word: 'attend', phonetic: '/əˈtend/', meaning: 'tham dự / theo học', example: 'He attended a prestigious medical school.' },
+                { word: 'bond', phonetic: '/bɒnd/', meaning: 'sự gắn bó', example: 'They share a strong bond with their hometown.' },
+                { word: 'cancer', phonetic: '/ˈkænsər/', meaning: 'bệnh ung thư', example: 'She raised funds for cancer research.' },
+                { word: 'carry out', phonetic: '/ˈkæri aʊt/', meaning: 'thực hiện', example: 'Doctors carried out a difficult surgery.' },
+                { word: 'childhood', phonetic: '/ˈtʃaɪldhʊd/', meaning: 'tuổi thơ', example: 'He spent his childhood in the countryside.' },
+                { word: 'devote', phonetic: '/dɪˈvəʊt/', meaning: 'cống hiến', example: 'He devoted his life to helping orphans.' },
+                { word: 'drop out', phonetic: '/drɒp aʊt/', meaning: 'bỏ học', example: 'He dropped out of college to start a company.' },
+                { word: 'genius', phonetic: '/ˈdʒiːniəs/', meaning: 'thiên tài', example: 'Einstein was a scientific genius.' },
+                { word: 'hero', phonetic: '/ˈhɪərəʊ/', meaning: 'anh hùng', example: 'Firefighters are everyday heroes.' },
+                { word: 'impressive', phonetic: '/ɪmˈpresɪv/', meaning: 'ấn tượng', example: 'Her academic record is very impressive.' },
+                { word: 'on cloud nine', phonetic: '/ɒn klaʊd naɪn/', meaning: 'vô cùng hạnh phúc', example: 'He was on cloud nine after winning.' },
+                { word: 'overcome', phonetic: '/ˌəʊvəˈkʌm/', meaning: 'vượt qua', example: 'She overcame many obstacles to succeed.' },
+                { word: 'resistance war', phonetic: '/rɪˈzɪstəns wɔːr/', meaning: 'cuộc kháng chiến', example: 'We honour heroes from the resistance war.' }
+            ],
+            g12_u2: [
+                { word: 'multicultural', phonetic: '/ˌmʌltiˈkʌltʃərəl/', meaning: 'đa văn hóa', example: 'London is a vibrant multicultural city.' },
+                { word: 'diversity', phonetic: '/daɪˈvɜːsəti/', meaning: 'sự đa dạng', example: 'Cultural diversity enriches our society.' },
+                { word: 'heritage', phonetic: '/ˈherɪtɪdʒ/', meaning: 'di sản', example: 'We must preserve our cultural heritage.' },
+                { word: 'tradition', phonetic: '/trəˈdɪʃn/', meaning: 'truyền thống', example: 'Tet is an important Vietnamese tradition.' },
+                { word: 'globalisation', phonetic: '/ˌɡləʊbəlaɪˈzeɪʃn/', meaning: 'toàn cầu hóa', example: 'Globalisation connects people across countries.' },
+                { word: 'custom', phonetic: '/ˈkʌstəm/', meaning: 'phong tục', example: 'It is a local custom to greet elders first.' },
+                { word: 'admire', phonetic: '/ədˈmaɪər/', meaning: 'ngưỡng mộ', example: 'Tourists admire traditional Vietnamese dresses.' },
+                { word: 'anxiety', phonetic: '/æŋˈzaɪəti/', meaning: 'sự lo lắng', example: 'Culture shock can cause mild anxiety.' },
+                { word: 'appreciate', phonetic: '/əˈpriːʃieɪt/', meaning: 'trân trọng', example: 'Appreciate differences among classmates.' },
+                { word: 'captivate', phonetic: '/ˈkæptɪveɪt/', meaning: 'làm say đắm', example: 'The festival captivated thousands of visitors.' },
+                { word: 'celebrate', phonetic: '/ˈselɪbreɪt/', meaning: 'ăn mừng / tổ chức', example: 'People celebrate New Year differently.' },
+                { word: 'connected', phonetic: '/kəˈnektɪd/', meaning: 'kết nối', example: 'The world is more connected than ever.' },
+                { word: 'cuisine', phonetic: '/kwɪˈziːn/', meaning: 'ẩm thực', example: 'Vietnamese cuisine is famous worldwide.' },
+                { word: 'culture shock', phonetic: '/ˈkʌltʃər ʃɒk/', meaning: 'sốc văn hóa', example: 'She experienced culture shock moving abroad.' },
+                { word: 'festivity', phonetic: '/feˈstɪvəti/', meaning: 'không khí lễ hội', example: 'The streets were full of festivity.' },
+                { word: 'identity', phonetic: '/aɪˈdentəti/', meaning: 'bản sắc', example: 'Language is vital to cultural identity.' },
+                { word: 'origin', phonetic: '/ˈɒrɪdʒɪn/', meaning: 'nguồn gốc', example: 'Learn about the origin of Halloween.' },
+                { word: 'popularity', phonetic: '/ˌpɒpjuˈlærəti/', meaning: 'sự phổ biến', example: 'K-pop has gained worldwide popularity.' },
+                { word: 'specialty', phonetic: '/ˈspeʃəlti/', meaning: 'đặc sản', example: 'Pho is a famous Vietnamese specialty.' },
+                { word: 'trend', phonetic: '/trend/', meaning: 'xu hướng', example: 'Fusion food is a growing trend.' }
+            ],
+            g12_u3: [
+                { word: 'compost', phonetic: '/ˈkɒmpɒst/', meaning: 'phân ủ hữu cơ', example: 'We turn kitchen waste into compost.' },
+                { word: 'landfill', phonetic: '/ˈlændfɪl/', meaning: 'bãi rác', example: 'Recycling reduces the waste sent to landfills.' },
+                { word: 'single-use', phonetic: '/ˌsɪŋɡl ˈjuːs/', meaning: 'dùng một lần', example: 'Avoid single-use plastic bottles.' },
+                { word: 'decompose', phonetic: '/ˌdiːkəmˈpəʊz/', meaning: 'phân hủy', example: 'Plastic takes hundreds of years to decompose.' },
+                { word: 'packaging', phonetic: '/ˈpækɪdʒɪŋ/', meaning: 'bao bì', example: 'Choose products with minimal packaging.' },
+                { word: 'contaminated', phonetic: '/kənˈtæmɪneɪtɪd/', meaning: 'bị ô nhiễm', example: 'The river was contaminated by factory waste.' },
+                { word: 'awareness', phonetic: '/əˈweənəs/', meaning: 'nhận thức', example: 'Students raise awareness about green living.' },
+                { word: 'cardboard', phonetic: '/ˈkɑːdbɔːd/', meaning: 'bìa cứng', example: 'Flatten cardboard boxes before recycling.' },
+                { word: 'clean up', phonetic: '/kliːn ʌp/', meaning: 'dọn dẹp', example: 'Volunteers cleaned up the beach.' },
+                { word: 'container', phonetic: '/kənˈteɪnər/', meaning: 'hộp đựng', example: 'Use glass containers for leftover food.' },
+                { word: 'eco-friendly', phonetic: '/ˌiːkəʊ ˈfrendli/', meaning: 'thân thiện môi trường', example: 'Bamboo straws are eco-friendly.' },
+                { word: 'efficient', phonetic: '/ɪˈfɪʃnt/', meaning: 'hiệu quả', example: 'LED bulbs are very energy efficient.' },
+                { word: 'fruit peel', phonetic: '/ˈfruːt piːl/', meaning: 'vỏ trái cây', example: 'Put fruit peels in the compost bin.' },
+                { word: 'layer', phonetic: '/ˈleɪər/', meaning: 'lớp', example: 'A thin layer of oil floated on the water.' },
+                { word: 'leftover', phonetic: '/ˈleftəʊvər/', meaning: 'thức ăn thừa', example: 'Store leftovers properly to avoid waste.' },
+                { word: 'recycling', phonetic: '/ˌriːˈsaɪklɪŋ/', meaning: 'sự tái chế', example: 'Recycling saves natural resources.' },
+                { word: 'release', phonetic: '/rɪˈliːs/', meaning: 'thải ra', example: 'Landfills release harmful methane gas.' },
+                { word: 'reusable', phonetic: '/ˌriːˈjuːzəbl/', meaning: 'tái sử dụng được', example: 'Carry a reusable tote bag.' },
+                { word: 'rinse out', phonetic: '/rɪns aʊt/', meaning: 'tráng sạch', example: 'Rinse out jars before putting them in recycling.' },
+                { word: 'waste', phonetic: '/weɪst/', meaning: 'rác thải / lãng phí', example: 'Zero-waste living is becoming popular.' }
+            ],
+            g12_u4: [
+                { word: 'urbanisation', phonetic: '/ˌɜːbənaɪˈzeɪʃn/', meaning: 'đô thị hóa', example: 'Rapid urbanisation changes the countryside.' },
+                { word: 'afford', phonetic: '/əˈfɔːd/', meaning: 'đủ khả năng chi trả', example: 'Housing is so expensive that few can afford it.' },
+                { word: 'traffic jam', phonetic: '/ˈtræfɪk dʒæm/', meaning: 'tắc đường', example: 'Traffic jams happen daily during rush hour.' },
+                { word: 'resident', phonetic: '/ˈrezɪdənt/', meaning: 'cư dân', example: 'Local residents want cleaner public parks.' },
+                { word: 'high-rise', phonetic: '/ˈhaɪ raɪz/', meaning: 'nhà cao tầng', example: 'Many high-rise apartments are being built.' },
+                { word: 'unemployment', phonetic: '/ˌʌnɪmˈplɔɪmənt/', meaning: 'tình trạng thất nghiệp', example: 'Cities create jobs to reduce unemployment.' },
+                { word: 'colonial', phonetic: '/kəˈləʊniəl/', meaning: 'thuộc địa', example: 'The town still has colonial buildings.' },
+                { word: 'concern', phonetic: '/kənˈsɜːn/', meaning: 'mối lo ngại', example: 'Air quality is a major concern in megacities.' },
+                { word: 'decrease', phonetic: '/dɪˈkriːs/', meaning: 'giảm xuống', example: 'Rural population continues to decrease.' },
+                { word: 'expand', phonetic: '/ɪkˈspænd/', meaning: 'mở rộng', example: 'The city is expanding to the suburbs.' },
+                { word: 'facility', phonetic: '/fəˈsɪləti/', meaning: 'cơ sở vật chất', example: 'Urban areas offer modern healthcare facilities.' },
+                { word: 'housing', phonetic: '/ˈhaʊzɪŋ/', meaning: 'nhà ở', example: 'Affordable housing is needed for workers.' },
+                { word: 'infrastructure', phonetic: '/ˈɪnfrəstrʌktʃər/', meaning: 'cơ sở hạ tầng', example: 'Roads and bridges are key infrastructure.' },
+                { word: 'leisure', phonetic: '/ˈleʒər/', meaning: 'thời gian rảnh / giải trí', example: 'Cities have many leisure centres.' },
+                { word: 'modernise', phonetic: '/ˈmɒdənaɪz/', meaning: 'hiện đại hóa', example: 'They plan to modernise the subway system.' },
+                { word: 'rapidly', phonetic: '/ˈræpɪdli/', meaning: 'nhanh chóng', example: 'The downtown area is developing rapidly.' },
+                { word: 'reliable', phonetic: '/rɪˈlaɪəbl/', meaning: 'đáng tin cậy', example: 'Reliable public transit reduces car use.' },
+                { word: 'rural', phonetic: '/ˈrʊərəl/', meaning: 'nông thôn', example: 'People move from rural to urban areas.' },
+                { word: 'seek', phonetic: '/siːk/', meaning: 'tìm kiếm', example: 'Graduates seek jobs in big cities.' },
+                { word: 'shortage', phonetic: '/ˈʃɔːtɪdʒ/', meaning: 'sự thiếu hụt', example: 'There is a shortage of parking spaces.' }
+            ],
+            g12_u5: [
+                { word: 'challenging', phonetic: '/ˈtʃælɪndʒɪŋ/', meaning: 'đầy thử thách', example: 'Working as a surgeon is very challenging.' },
+                { word: 'rewarding', phonetic: '/rɪˈwɔːdɪŋ/', meaning: 'đáng giá / bổ ích', example: 'Teaching is a deeply rewarding career.' },
+                { word: 'applicant', phonetic: '/ˈæplɪkənt/', meaning: 'ứng viên', example: 'Over 50 applicants applied for the job.' },
+                { word: 'flexible', phonetic: '/ˈfleksəbl/', meaning: 'linh hoạt', example: 'Remote work offers flexible hours.' },
+                { word: 'colleague', phonetic: '/ˈkɒliːɡ/', meaning: 'đồng nghiệp', example: 'My colleagues are friendly and supportive.' },
+                { word: 'bonus', phonetic: '/ˈbəʊnəs/', meaning: 'tiền thưởng', example: 'Employees get a bonus at the end of the year.' },
+                { word: 'accountant', phonetic: '/əˈkaʊntənt/', meaning: 'kế toán viên', example: 'My aunt works as an accountant.' },
+                { word: 'casual', phonetic: '/ˈkæʒuəl/', meaning: 'tạm thời / bán thời gian', example: 'Students often take casual jobs.' },
+                { word: 'client', phonetic: '/ˈklaɪənt/', meaning: 'khách hàng', example: 'She met a new client this morning.' },
+                { word: 'employ', phonetic: '/ɪmˈplɔɪ/', meaning: 'thuê / tuyển dụng', example: 'The company employs 200 engineers.' },
+                { word: 'employee', phonetic: '/ɪmˈplɔɪiː/', meaning: 'nhân viên', example: 'Every employee received safety training.' },
+                { word: 'employer', phonetic: '/ɪmˈplɔɪər/', meaning: 'nhà tuyển dụng', example: 'Employers value teamwork and honesty.' },
+                { word: 'interfere', phonetic: '/ˌɪntəˈfɪər/', meaning: 'can thiệp / ảnh hưởng', example: 'Part-time work should not interfere with study.' },
+                { word: 'nine-to-five', phonetic: '/ˌnaɪn tə ˈfaɪv/', meaning: 'giờ hành chính', example: 'He prefers a stable nine-to-five job.' },
+                { word: 'on-the-job', phonetic: '/ˌɒn ðə ˈdʒɒb/', meaning: 'ngay tại nơi làm việc', example: 'New hires get on-the-job training.' },
+                { word: 'overtime', phonetic: '/ˈəʊvətaɪm/', meaning: 'làm thêm giờ', example: 'They worked overtime to finish the order.' },
+                { word: 'part-time', phonetic: '/ˌpɑːt ˈtaɪm/', meaning: 'bán thời gian', example: 'She has a part-time job at a cafe.' },
+                { word: 'relevant', phonetic: '/ˈreləvənt/', meaning: 'có liên quan', example: 'List only relevant work experience on your CV.' },
+                { word: 'shift', phonetic: '/ʃɪft/', meaning: 'ca làm việc', example: 'Nurses often work night shifts.' },
+                { word: 'vacancy', phonetic: '/ˈveɪkənsi/', meaning: 'vị trí còn trống', example: 'There is a job vacancy in marketing.' }
+            ],
+            g12_u6: [
+                { word: 'virtual reality', phonetic: '/ˌvɜːtʃuəl riˈæləti/', meaning: 'thực tế ảo', example: 'Virtual reality makes history lessons vivid.' },
+                { word: 'chatbot', phonetic: '/ˈtʃætbɒt/', meaning: 'trợ lý trò chuyện AI', example: 'The chatbot answers student questions 24/7.' },
+                { word: 'hands-on', phonetic: '/ˌhændz ˈɒn/', meaning: 'thực hành trực tiếp', example: 'Labs give students hands-on experience.' },
+                { word: 'interact', phonetic: '/ˌɪntərˈækt/', meaning: 'tương tác', example: 'Robots can interact with humans naturally.' },
+                { word: 'personalised', phonetic: '/ˈpɜːsənəlaɪzd/', meaning: 'cá nhân hóa', example: 'AI provides personalised learning paths.' },
+                { word: 'human-like', phonetic: '/ˈhjuːmən laɪk/', meaning: 'giống con người', example: 'The robot has a human-like voice.' },
+                { word: 'activate', phonetic: '/ˈæktɪveɪt/', meaning: 'kích hoạt', example: 'Say the keyword to activate the assistant.' },
+                { word: 'advanced', phonetic: '/ədˈvɑːnst/', meaning: 'tiên tiến', example: 'Modern robots use advanced sensors.' },
+                { word: 'analyse', phonetic: '/ˈænəlaɪz/', meaning: 'phân tích', example: 'AI can analyse huge datasets in seconds.' },
+                { word: 'capable of', phonetic: '/ˈkeɪpəbl ɒv/', meaning: 'có khả năng', example: 'This machine is capable of lifting heavy steel.' },
+                { word: 'digital', phonetic: '/ˈdɪdʒɪtl/', meaning: 'kỹ thuật số', example: 'We live in a digital age.' },
+                { word: 'facial recognition', phonetic: '/ˌfeɪʃl rekəɡˈnɪʃn/', meaning: 'nhận diện khuôn mặt', example: 'Phones use facial recognition to unlock.' },
+                { word: 'function', phonetic: '/ˈfʌŋkʃn/', meaning: 'chức năng', example: 'This app has a voice-search function.' },
+                { word: 'heavy-duty', phonetic: '/ˌhevi ˈdjuːti/', meaning: 'chịu tải nặng', example: 'Factories use heavy-duty robotic arms.' },
+                { word: 'intelligence', phonetic: '/ɪnˈtelɪdʒəns/', meaning: 'trí thông minh', example: 'Artificial intelligence is evolving fast.' },
+                { word: 'platform', phonetic: '/ˈplætfɔːm/', meaning: 'nền tảng', example: 'Online platforms make learning flexible.' },
+                { word: 'portfolio', phonetic: '/pɔːtˈfəʊliəʊ/', meaning: 'hồ sơ năng lực', example: 'Create a digital portfolio of your work.' },
+                { word: 'programmed', phonetic: '/ˈprəʊɡræmd/', meaning: 'được lập trình', example: 'The robot is programmed to greet guests.' },
+                { word: 'upgrade', phonetic: '/ˌʌpˈɡreɪd/', meaning: 'nâng cấp', example: 'Upgrade your software for better security.' },
+                { word: 'voice command', phonetic: '/ˈvɔɪs kəmɑːnd/', meaning: 'lệnh bằng giọng nói', example: 'Control smart lights with voice commands.' }
+            ],
+            g12_u7: [
+                { word: 'mass media', phonetic: '/ˌmæs ˈmiːdiə/', meaning: 'truyền thông đại chúng', example: 'Mass media shapes public opinion.' },
+                { word: 'fact-check', phonetic: '/ˈfækt tʃek/', meaning: 'kiểm chứng thông tin', example: 'Always fact-check news before sharing it.' },
+                { word: 'bias', phonetic: '/ˈbaɪəs/', meaning: 'sự thiên vị', example: 'Good journalists report without bias.' },
+                { word: 'reliable', phonetic: '/rɪˈlaɪəbl/', meaning: 'đáng tin cậy', example: 'Read news from reliable sources.' },
+                { word: 'broadcast', phonetic: '/ˈbrɔːdkɑːst/', meaning: 'phát sóng', example: 'The match was broadcast live nationwide.' },
+                { word: 'spread', phonetic: '/spred/', meaning: 'lan truyền', example: 'Fake news spreads fast on social media.' },
+                { word: 'accessible', phonetic: '/əkˈsesəbl/', meaning: 'dễ tiếp cận', example: 'Online news is accessible to everyone.' },
+                { word: 'account', phonetic: '/əˈkaʊnt/', meaning: 'tài khoản', example: 'Protect your social media account.' },
+                { word: 'alert', phonetic: '/əˈlɜːt/', meaning: 'cảnh báo', example: 'TV stations send weather alerts.' },
+                { word: 'article', phonetic: '/ˈɑːtɪkl/', meaning: 'bài báo', example: 'She wrote an article on cyber safety.' },
+                { word: 'billboard', phonetic: '/ˈbɪlbɔːd/', meaning: 'biển quảng cáo lớn', example: 'Digital billboards light up the highway.' },
+                { word: 'commercial', phonetic: '/kəˈmɜːʃl/', meaning: 'quảng cáo TV/radio', example: 'That TV commercial is very funny.' },
+                { word: 'credible', phonetic: '/ˈkredəbl/', meaning: 'đáng tin', example: 'Check if the website is credible.' },
+                { word: 'digital media', phonetic: '/ˌdɪdʒɪtl ˈmiːdiə/', meaning: 'truyền thông số', example: 'Young people prefer digital media.' },
+                { word: 'fake news', phonetic: '/ˌfeɪk ˈnjuːz/', meaning: 'tin giả', example: 'Learn how to spot fake news online.' },
+                { word: 'guilty', phonetic: '/ˈɡɪlti/', meaning: 'có lỗi', example: 'The site was guilty of spreading rumours.' },
+                { word: 'instant', phonetic: '/ˈɪnstənt/', meaning: 'tức thì', example: 'Messaging apps give instant updates.' },
+                { word: 'loudspeaker', phonetic: '/ˌlaʊdˈspiːkər/', meaning: 'loa phát thanh', example: 'Announcements came over the loudspeaker.' },
+                { word: 'press', phonetic: '/pres/', meaning: 'báo chí', example: 'Freedom of the press is important.' },
+                { word: 'viewer', phonetic: '/ˈvjuːər/', meaning: 'người xem', example: 'The documentary attracted millions of viewers.' }
+            ],
+            g12_u8: [
+                { word: 'extinct', phonetic: '/ɪkˈstɪŋkt/', meaning: 'tuyệt chủng', example: 'Dinosaurs became extinct millions of years ago.' },
+                { word: 'poaching', phonetic: '/ˈpəʊtʃɪŋ/', meaning: 'săn bắt trái phép', example: 'Strict laws help stop elephant poaching.' },
+                { word: 'captivity', phonetic: '/kæpˈtɪvəti/', meaning: 'tình trạng nuôi nhốt', example: 'Some rare animals are bred in captivity.' },
+                { word: 'vulnerable', phonetic: '/ˈvʌlnərəbl/', meaning: 'dễ bị tổn thương', example: 'Sea turtles are vulnerable to plastic pollution.' },
+                { word: 'mammal', phonetic: '/ˈmæml/', meaning: 'động vật có vú', example: 'Whales are the largest mammals on Earth.' },
+                { word: 'sanctuary', phonetic: '/ˈsæŋktʃuəri/', meaning: 'khu bảo tồn', example: 'The sanctuary protects injured wildlife.' },
+                { word: 'ape', phonetic: '/eɪp/', meaning: 'vượn / khỉ không đuôi', example: 'Gibbons are a species of small ape.' },
+                { word: 'breed', phonetic: '/briːd/', meaning: 'sinh sản / nhân giống', example: 'Zoos breed endangered animals carefully.' },
+                { word: 'conserve', phonetic: '/kənˈsɜːv/', meaning: 'bảo tồn', example: 'Conserve wetlands to save waterbirds.' },
+                { word: 'coral', phonetic: '/ˈkɒrəl/', meaning: 'san hô', example: 'Warm water damages coral reefs.' },
+                { word: 'critically', phonetic: '/ˈkrɪtɪkli/', meaning: 'mức độ cực kỳ', example: 'The rhino is critically endangered.' },
+                { word: 'degrade', phonetic: '/dɪˈɡreɪd/', meaning: 'làm suy thoái', example: 'Pollution degrades marine habitats.' },
+                { word: 'enclosure', phonetic: '/ɪnˈkləʊʒər/', meaning: 'khu vực rào kín', example: 'The tiger rests in a large enclosure.' },
+                { word: 'forest clearance', phonetic: '/ˈfɒrɪst klɪərəns/', meaning: 'sự phát quang rừng', example: 'Forest clearance destroys animal homes.' },
+                { word: 'gibbon', phonetic: '/ˈɡɪbən/', meaning: 'vượn', example: 'Gibbons swing smoothly between trees.' },
+                { word: 'habitat loss', phonetic: '/ˈhæbɪtæt lɒs/', meaning: 'mất môi trường sống', example: 'Habitat loss is a top threat to wildlife.' },
+                { word: 'monitor', phonetic: '/ˈmɒnɪtər/', meaning: 'theo dõi / giám sát', example: 'Rangers monitor sea turtle nests.' },
+                { word: 'primate', phonetic: '/ˈpraɪmeɪt/', meaning: 'loài linh trưởng', example: 'Monkeys and apes are primates.' },
+                { word: 'rescue', phonetic: '/ˈreskjuː/', meaning: 'giải cứu', example: 'Teams rescued stranded dolphins.' },
+                { word: 'threaten', phonetic: '/ˈθretn/', meaning: 'đe dọa', example: 'Illegal hunting threatens big cats.' }
+            ],
+            g12_u9: [
+                { word: 'CV (resume)', phonetic: '/ˌsiː ˈviː/', meaning: 'hồ sơ xin việc', example: 'Send your CV to the HR department.' },
+                { word: 'passionate', phonetic: '/ˈpæʃənət/', meaning: 'đam mê', example: 'She is passionate about graphic design.' },
+                { word: 'adapt', phonetic: '/əˈdæpt/', meaning: 'thích nghi', example: 'Workers must adapt to new technologies.' },
+                { word: 'interview', phonetic: '/ˈɪntəvjuː/', meaning: 'buổi phỏng vấn', example: 'Prepare carefully for your job interview.' },
+                { word: 'strength', phonetic: '/streŋθ/', meaning: 'điểm mạnh', example: 'Teamwork is one of my biggest strengths.' },
+                { word: 'specialty', phonetic: '/ˈspeʃəlti/', meaning: 'chuyên môn', example: 'Software testing is his specialty.' },
+                { word: 'automated', phonetic: '/ˈɔːtəmeɪtɪd/', meaning: 'tự động hóa', example: 'Some factory tasks are now automated.' },
+                { word: 'barista', phonetic: '/bəˈriːstə/', meaning: 'nhân viên pha chế', example: 'He works as a barista at a coffee shop.' },
+                { word: 'career path', phonetic: '/kəˈrɪər pɑːθ/', meaning: 'lộ trình nghề nghiệp', example: 'Plan your career path carefully.' },
+                { word: 'character', phonetic: '/ˈkærəktər/', meaning: 'phẩm chất / tính cách', example: 'Employers look for strong character.' },
+                { word: 'deal with', phonetic: '/diːl wɪð/', meaning: 'đối phó / giải quyết', example: 'Stay calm when dealing with complaints.' },
+                { word: 'demand', phonetic: '/dɪˈmɑːnd/', meaning: 'nhu cầu', example: 'There is high demand for IT specialists.' },
+                { word: 'get on with', phonetic: '/ɡet ɒn wɪð/', meaning: 'hòa hợp với', example: 'Try to get on well with your teammates.' },
+                { word: 'in advance', phonetic: '/ɪn ədˈvɑːns/', meaning: 'trước (thời gian)', example: 'Prepare interview answers in advance.' },
+                { word: 'keep up with', phonetic: '/kiːp ʌp wɪð/', meaning: 'bắt kịp', example: 'Keep up with changes in your industry.' },
+                { word: 'obsolete', phonetic: '/ˈɒbsəliːt/', meaning: 'lỗi thời', example: 'Some old skills become obsolete quickly.' },
+                { word: 'passion', phonetic: '/ˈpæʃn/', meaning: 'niềm đam mê', example: 'Follow your passion in your career.' },
+                { word: 'pursue', phonetic: '/pəˈsjuː/', meaning: 'theo đuổi', example: 'She decided to pursue medicine.' },
+                { word: 'soft skill', phonetic: '/ˈsɒft skɪl/', meaning: 'kỹ năng mềm', example: 'Communication is a crucial soft skill.' },
+                { word: 'tutor', phonetic: '/ˈtjuːtər/', meaning: 'gia sư', example: 'She works as an English tutor.' }
+            ],
+            g12_u10: [
+                { word: 'lifelong learning', phonetic: '/ˌlaɪflɒŋ ˈlɜːnɪŋ/', meaning: 'học tập suốt đời', example: 'Lifelong learning keeps your skills sharp.' },
+                { word: 'brush up', phonetic: '/brʌʃ ʌp/', meaning: 'ôn lại / trau dồi', example: 'I need to brush up on my English grammar.' },
+                { word: 'curiosity', phonetic: '/ˌkjʊəriˈɒsəti/', meaning: 'sự ham học hỏi', example: 'Curiosity drives people to discover new things.' },
+                { word: 'broaden', phonetic: '/ˈbrɔːdn/', meaning: 'mở rộng', example: 'Reading books helps broaden your knowledge.' },
+                { word: 'adult education', phonetic: '/ˈædʌlt edʒuˈkeɪʃn/', meaning: 'giáo dục người lớn', example: 'Adult education courses are very popular.' },
+                { word: 'maintain', phonetic: '/meɪnˈteɪn/', meaning: 'duy trì', example: 'Maintain a positive attitude toward learning.' },
+                { word: 'acquire', phonetic: '/əˈkwaɪər/', meaning: 'tiếp thu / đạt được', example: 'You can acquire new skills at any age.' },
+                { word: 'boost', phonetic: '/buːst/', meaning: 'thúc đẩy / nâng cao', example: 'Learning a language boosts memory.' },
+                { word: 'complex', phonetic: '/ˈkɒmpleks/', meaning: 'phức tạp', example: 'Break complex topics into small steps.' },
+                { word: 'determination', phonetic: '/dɪˌtɜːmɪˈneɪʃn/', meaning: 'sự quyết tâm', example: 'Determination is key to self-study.' },
+                { word: 'discipline', phonetic: '/ˈdɪsəplɪn/', meaning: 'tính kỷ luật', example: 'Daily practice requires discipline.' },
+                { word: 'distance learning', phonetic: '/ˈdɪstəns lɜːnɪŋ/', meaning: 'đào tạo từ xa', example: 'Distance learning suits working adults.' },
+                { word: 'expand', phonetic: '/ɪkˈspænd/', meaning: 'mở rộng', example: 'Travel helps expand your horizons.' },
+                { word: 'informed', phonetic: '/ɪnˈfɔːmd/', meaning: 'có hiểu biết / cập nhật', example: 'Read daily to stay informed.' },
+                { word: 'learning community', phonetic: '/ˈlɜːnɪŋ kəˈmjuːnəti/', meaning: 'cộng đồng học tập', example: 'Join a supportive learning community.' },
+                { word: 'night school', phonetic: '/ˈnaɪt skuːl/', meaning: 'lớp học buổi tối', example: 'He attends night school after work.' },
+                { word: 'relevant', phonetic: '/ˈreləvənt/', meaning: 'phù hợp / liên quan', example: 'Keep your skills relevant to the market.' },
+                { word: 'self-directed', phonetic: '/ˌself dəˈrektɪd/', meaning: 'tự định hướng', example: 'Self-directed learning builds independence.' },
+                { word: 'well-rounded', phonetic: '/ˌwel ˈraʊndɪd/', meaning: 'toàn diện', example: 'A well-rounded education covers many skills.' },
+                { word: 'widen', phonetic: '/ˈwaɪdn/', meaning: 'mở mang', example: 'Podcasts help widen your vocabulary.' }
+            ]
+        };
+
+        const UNIT_GRAMMAR_BY_ID = {
+            g10_u1: { title: 'Thì Hiện tại đơn vs. Hiện tại tiếp diễn', rule: 'HTĐ (S + V/Vs/es) diễn tả thói quen, sự thật. HTTD (S + am/is/are + V-ing) diễn tả hành động đang diễn ra lúc nói.', example: 'My mom usually cooks dinner, but today my dad is cooking.' },
+            g10_u2: { title: 'Thì Tương lai (will vs. be going to) & Câu bị động', rule: 'Will: quyết định tức thời / dự đoán. Be going to: kế hoạch có sẵn. Bị động: be + V3/ed.', example: 'More trees are going to be planted in our school.' },
+            g10_u3: { title: 'Câu ghép (Compound sentences) & To-infinitive / Bare infinitive', rule: 'Dùng FANBOYS (for, and, nor, but, or, yet, so) nối 2 mệnh đề độc lập. Sau make/let + O + V(nguyên mẫu).', example: 'She practiced hard, so she won the singing contest.' },
+            g10_u4: { title: 'Thì Quá khứ đơn vs. Quá khứ tiếp diễn (when/while)', rule: 'Hành động đang diễn ra (was/were + V-ing) thì hành động khác xen vào (V2/ed).', example: 'While we were cleaning the park, it started to rain.' },
+            g10_u5: { title: 'Thì Hiện tại hoàn thành & Danh động từ (V-ing) / To-V', rule: 'HTHT (S + have/has + V3/ed) diễn tả kinh nghiệm, kết quả đến hiện tại.', example: 'Scientists have invented many useful devices.' },
+            g10_u6: { title: 'Câu bị động với Động từ khuyết thiếu (Modal verbs)', rule: 'Cấu trúc: S + can/must/should/may + be + V3/ed.', example: 'Women should be given equal job opportunities.' },
+            g10_u7: { title: 'So sánh hơn & So sánh nhất của tính từ', rule: 'Ngắn: -er / the -est. Dài: more ... / the most ...', example: 'Vietnam is becoming more active in global organisations.' },
+            g10_u8: { title: 'Mệnh đề quan hệ xác định & không xác định', rule: 'Who (người), Which (vật), That (người/vật trong MĐ xác định), Whose (sở hữu).', example: 'Blended learning is a method that combines online and class study.' },
+            g10_u9: { title: 'Câu tường thuật (Reported Speech)', rule: 'Lùi thì (HTĐ -> QKĐ, will -> would), đổi đại từ và trạng từ chỉ thời gian/nơi chốn.', example: 'He said that deforestation caused serious floods.' },
+            g10_u10: { title: 'Câu điều kiện loại 1 & loại 2', rule: 'Loại 1 (có thật): If + HTĐ, will + V. Loại 2 (không thật ở HT): If + QKĐ, would + V.', example: 'If tourists were more careful, nature would be cleaner.' },
+            g11_u1: { title: 'Quá khứ đơn vs. Hiện tại hoàn thành', rule: 'QKĐ có mốc thời gian cụ thể (yesterday, in 2020). HTHT không rõ mốc thời gian (since, for, yet).', example: 'She has exercised regularly since last year.' },
+            g11_u2: { title: 'Động từ khuyết thiếu: must, have to, should', rule: 'Must (bắt buộc chủ quan), have to (bắt buộc khách quan), should (lời khuyên).', example: 'You should listen to your parents advice.' },
+            g11_u3: { title: 'Động từ chỉ trạng thái & Động từ nối (Linking verbs)', rule: 'Sau linking verbs (look, seem, feel, become...) dùng tính từ (adj), không dùng trạng từ.', example: 'The new park looks very peaceful and modern.' },
+            g11_u4: { title: 'Danh động từ (Gerunds - V-ing) làm chủ ngữ / tân ngữ', rule: 'Dùng V-ing làm chủ ngữ hoặc sau giới từ (in, on, of, about...).', example: 'Participating in youth programs builds confidence.' },
+            g11_u5: { title: 'Phân từ hiện tại (V-ing) & Phân từ quá khứ (V3/ed)', rule: 'V-ing mang nghĩa chủ động; V3/ed mang nghĩa bị động (rút gọn mệnh đề).', example: 'Burnt in factories, fossil fuels release CO2.' },
+            g11_u6: { title: 'Mệnh đề To-infinitive (Rút gọn MĐQH / chỉ mục đích)', rule: 'Dùng to-V sau the first/second/only/so sánh nhất để rút gọn mệnh đề quan hệ.', example: 'She was the first student to visit the heritage site.' },
+            g11_u7: { title: 'Danh động từ hoàn thành (Having + V3/ed)', rule: 'Nhấn mạnh hành động xảy ra trước một hành động khác trong quá khứ.', example: 'Having finished school, he applied for a vocational course.' },
+            g11_u8: { title: 'Câu chẻ (Cleft sentences)', rule: 'Cấu trúc nhấn mạnh: It is/was + [thành phần nhấn mạnh] + that/who + ...', example: 'It is self-study that helps you succeed at university.' },
+            g11_u9: { title: 'Liên từ chỉ nguyên nhân & tương phản', rule: 'Because/Since + MĐ; Because of/Due to + N/V-ing. Although + MĐ; Despite/In spite of + N/V-ing.', example: 'Despite peer pressure, he stayed focused on his goals.' },
+            g11_u10: { title: 'Danh từ ghép (Compound nouns)', rule: 'Ghép 2 danh từ (hoặc adj + noun) tạo thành khái niệm mới (food chain, wildlife park).', example: 'Wetlands are important for wildlife conservation.' },
+            g12_u1: { title: 'Quá khứ đơn vs. Quá khứ tiếp diễn', rule: 'QKĐ diễn tả sự kiện đã kết thúc. QKTD diễn tả hành động đang diễn ra tại một thời điểm trong quá khứ.', example: 'He was writing his biography when the phone rang.' },
+            g12_u2: { title: 'Mạo từ (a, an, the, zero article)', rule: 'a/an (chưa xác định), the (đã xác định / duy nhất / so sánh nhất), không dùng mạo từ trước danh từ số nhiều nói chung.', example: 'The diversity of cultures makes the world interesting.' },
+            g12_u3: { title: 'Động từ đi kèm giới từ & Mệnh đề quan hệ thay thế cả câu (which)', rule: 'Dùng ", which + V" ở cuối câu để bổ nghĩa cho toàn bộ mệnh đề trước.', example: 'They started recycling at school, which inspired the whole town.' },
+            g12_u4: { title: 'Thì Hiện tại hoàn thành & So sánh kép (The more..., the more...)', rule: 'Cấu trúc: The + so sánh hơn + S + V, the + so sánh hơn + S + V.', example: 'The bigger the city gets, the worse the traffic becomes.' },
+            g12_u5: { title: 'Câu đơn, câu ghép và câu phức', rule: 'Kết hợp liên từ kết hợp (and, but, so) và liên từ phụ thuộc (although, because, when).', example: 'Although the job is challenging, it is very rewarding.' },
+            g12_u6: { title: 'Thể sai khiến chủ động & bị động (Causative form)', rule: 'Chủ động: have + O(người) + V / get + O + to V. Bị động: have/get + O(vật) + V3/ed.', example: 'We had our computer system upgraded by an AI engineer.' },
+            g12_u7: { title: 'Mệnh đề trạng ngữ chỉ cách thức & kết quả', rule: 'Cách thức: as if / as though. Kết quả: so + adj/adv + that / such + (a/an) + adj + N + that.', example: 'The news spread so fast that everyone knew within minutes.' },
+            g12_u8: { title: 'Mệnh đề trạng ngữ chỉ điều kiện & so sánh', rule: 'Condition: if, unless, provided that. Comparison: as ... as, more ... than.', example: 'Unless we stop poaching, many species will become extinct.' },
+            g12_u9: { title: 'Cụm động từ (Phrasal verbs) thông dụng', rule: 'look up to (ngưỡng mộ), put up with (chịu đựng), cut down on (cắt giảm), keep up with (bắt kịp).', example: 'You should keep up with the latest industry trends.' },
+            g12_u10: { title: 'Câu tường thuật với động từ đặc biệt (advise, remind, offer, warn...)', rule: 'S + advised/reminded/warned + O + (not) to V. S + suggested/admitted + V-ing.', example: 'The teacher encouraged us to keep learning for life.' }
+        };
+
         const unitsData = [];
         [10, 11, 12].forEach(grade => {
             const list = grade === 10 ? UNIT_TOPICS_10 : (grade === 11 ? UNIT_TOPICS_11 : UNIT_TOPICS_12);
             list.forEach((topic, i) => {
+                const uid = `g${grade}_u${i + 1}`;
                 unitsData.push({
-                    id: `g${grade}_u${i + 1}`,
+                    id: uid,
                     grade,
                     unitNum: i + 1,
                     topic,
                     title: `Khối ${grade} - Unit ${i + 1}: ${topic}`,
-                    words: SAMPLE_WORDS.map(w => ({ ...w }))
+                    words: (UNIT_WORDS_BY_ID[uid] || SAMPLE_WORDS).map(w => ({ ...w })),
+                    grammar: UNIT_GRAMMAR_BY_ID[uid] || null
                 });
             });
         });
@@ -1928,11 +2629,11 @@
                         return `<label class="flex items-center gap-2 p-3 rounded-xl border border-slate-200 bg-white text-sm"><input type="radio" name="ans_${q.id}" value="${v}" ${ans===v?'checked':''} ${dis}>${o}</label>`;
                     }).join('')}</div>`;
                 } else if (q.type === 'essay') {
-                    inp = `<textarea name="ans_${q.id}" rows="3" ${dis} class="mt-3 w-full p-3 rounded-xl border border-slate-200 text-sm bg-white">${ans}</textarea>`;
+                    inp = `<textarea name="ans_${q.id}" rows="3" ${dis} class="mt-3 w-full p-3 rounded-xl border border-slate-200 text-sm bg-white">${escapeHtmlText(ans)}</textarea>`;
                 } else {
-                    inp = `<input type="text" name="ans_${q.id}" value="${ans}" ${dis} class="mt-3 w-full sm:w-2/3 px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white">`;
+                    inp = `<input type="text" name="ans_${q.id}" value="${escapeHtmlText(ans)}" ${dis} class="mt-3 w-full sm:w-2/3 px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white">`;
                 }
-                return `<div class="p-5 rounded-2xl bg-white border border-slate-200"><div class="flex justify-between mb-2"><span class="px-2 py-0.5 bg-indigo-100 text-indigo-700 rounded text-xs font-bold">Câu ${idx+1} (${q.type.toUpperCase()})</span><span class="text-xs font-bold text-slate-500">${q.points}đ</span></div><p class="font-semibold text-sm">${q.prompt}</p>${inp}</div>`;
+                return `<div class="p-5 rounded-2xl bg-white border border-slate-200"><div class="flex justify-between mb-2"><span class="px-2 py-0.5 bg-indigo-100 text-indigo-700 rounded text-xs font-bold">Câu ${idx+1} (${q.type.toUpperCase()})</span><span class="text-xs font-bold text-slate-500">${q.points}đ</span></div><p class="font-semibold text-sm">${escapeHtmlText(q.prompt)}</p>${inp}</div>`;
             }).join('');
         }
         function closeAssignmentPlayer() { clearInterval(playerTimerInterval); document.getElementById('assignment-player').classList.add('hidden'); document.getElementById('student-assignments-list').classList.remove('hidden'); renderStudentAssignments(); }
@@ -1967,7 +2668,7 @@
         function renderBuilderQuestions() {
             document.getElementById('builder-q-count').textContent = builderQuestions.length;
             document.getElementById('builder-total-points').textContent = builderQuestions.reduce((s, q) => s + (parseFloat(q.points) || 0), 0);
-            document.getElementById('builder-questions-list').innerHTML = builderQuestions.map((q, i) => `<div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2"><div class="flex justify-between"><span class="font-bold text-indigo-700 text-xs">Câu ${i+1} (${q.type.toUpperCase()})</span><button onclick="builderQuestions.splice(${i},1); renderBuilderQuestions()" class="text-rose-500 text-xs font-bold">Xóa</button></div><input type="text" placeholder="Nội dung câu hỏi..." value="${q.prompt}" onchange="builderQuestions[${i}].prompt=this.value" class="w-full px-3 py-2 rounded-xl border text-sm bg-white">${q.type!=='essay'?`<input type="text" placeholder="Đáp án đúng..." value="${q.answer}" onchange="builderQuestions[${i}].answer=this.value" class="w-full sm:w-1/2 px-3 py-1.5 rounded-lg border text-xs bg-emerald-50/50">`:''}</div>`).join('');
+            document.getElementById('builder-questions-list').innerHTML = builderQuestions.map((q, i) => `<div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2"><div class="flex justify-between"><span class="font-bold text-indigo-700 text-xs">Câu ${i+1} (${q.type.toUpperCase()})</span><button onclick="builderQuestions.splice(${i},1); renderBuilderQuestions()" class="text-rose-500 text-xs font-bold">Xóa</button></div><input type="text" placeholder="Nội dung câu hỏi..." value="${escapeHtmlText(q.prompt)}" onchange="builderQuestions[${i}].prompt=this.value" class="w-full px-3 py-2 rounded-xl border text-sm bg-white">${q.type!=='essay'?`<input type="text" placeholder="Đáp án đúng..." value="${escapeHtmlText(q.answer)}" onchange="builderQuestions[${i}].answer=this.value" class="w-full sm:w-1/2 px-3 py-1.5 rounded-lg border text-xs bg-emerald-50/50">`:''}</div>`).join('');
         }
         function saveAndPublishAssignment() {
             const title = document.getElementById('builder-title').value.trim();
@@ -1978,7 +2679,7 @@
         function renderAdminAssignments() {
             const list = document.getElementById('admin-assignments-list'); if (!list) return;
             const q = (document.getElementById('admin-ex-search')?.value || '').trim().toLowerCase();
-            list.innerHTML = assignmentsData.filter(e => !q || `${e.title} ${e.id}`.toLowerCase().includes(q)).map(e => `<div class="flex flex-wrap justify-between items-center gap-3 p-4 rounded-2xl bg-white border border-slate-200"><div><h4 class="font-bold text-sm">${escapeHtmlText(e.title)}</h4><p class="text-xs text-slate-500">Khối ${e.grade} • ${e.questions.length} câu • ${e.duration}p</p></div><div class="flex gap-2"><button onclick="openShareModal('${e.id}')" class="px-3 py-1.5 bg-indigo-100 text-indigo-700 font-bold rounded-xl text-xs">🔗 Chia sẻ Zalo</button><button onclick="assignmentsData=assignmentsData.filter(a=>a.id!=='${e.id}'); saveAssignmentsToStorage(); renderAdminAssignments();" class="px-3 py-1.5 bg-rose-100 text-rose-700 font-bold rounded-xl text-xs">🗑️ Xóa</button></div></div>`).join('');
+            list.innerHTML = assignmentsData.filter(e => !q || `${e.title} ${e.id}`.toLowerCase().includes(q)).map(e => `<div class="flex flex-wrap justify-between items-center gap-3 p-4 rounded-2xl bg-white border border-slate-200"><div><h4 class="font-bold text-sm">${escapeHtmlText(e.title)}</h4><p class="text-xs text-slate-500">Khối ${e.grade} • ${e.questions.length} câu • ${e.duration}p</p></div><div class="flex gap-2"><button onclick="openShareModal('${e.id}')" class="px-3 py-1.5 bg-indigo-100 text-indigo-700 font-bold rounded-xl text-xs">🔗 Chia sẻ Zalo</button><button onclick="deleteAssignmentById('${e.id}')" class="px-3 py-1.5 bg-rose-100 text-rose-700 font-bold rounded-xl text-xs">🗑️ Xóa</button></div></div>`).join('');
         }
         function openShareModal(id) {
             const ex = assignmentsData.find(a => a.id === id); if (!ex) return;
@@ -2011,7 +2712,7 @@
             activeGradingSubId = id;
             document.getElementById('grade-modal-meta').textContent = `${s.studentName} • ${ex.title}`;
             document.getElementById('grade-modal-feedback').value = s.teacherFeedback || '';
-            document.getElementById('grade-modal-body').innerHTML = ex.questions.map((q, i) => `<div class="p-3 rounded-xl bg-slate-50 border text-xs"><b>Câu ${i+1}:</b> ${q.prompt}<br>HS trả lời: <b>${s.answers[q.id] || '(Trống)'}</b></div>`).join('');
+            document.getElementById('grade-modal-body').innerHTML = ex.questions.map((q, i) => `<div class="p-3 rounded-xl bg-slate-50 border text-xs"><b>Câu ${i+1}:</b> ${escapeHtmlText(q.prompt)}<br>HS trả lời: <b>${s.answers[q.id] || '(Trống)'}</b></div>`).join('');
             document.getElementById('grade-modal-final-10').textContent = Number(s.score10).toFixed(1);
             document.getElementById('modal-grade-submission').classList.remove('hidden');
         }
@@ -2024,13 +2725,13 @@
         function renderGradebookMatrix() {
             const thead = document.getElementById('admin-gradebook-thead'), tbody = document.getElementById('admin-gradebook-tbody');
             if (!thead || !tbody) return;
-            thead.innerHTML = `<tr class="bg-slate-100"><th class="p-2 border">Học Sinh</th>${assignmentsData.map(e=>`<th class="p-2 border text-center">${e.title}</th>`).join('')}<th class="p-2 border text-center">TB</th></tr>`;
+            thead.innerHTML = `<tr class="bg-slate-100"><th class="p-2 border">Học Sinh</th>${assignmentsData.map(e=>`<th class="p-2 border text-center">${escapeHtmlText(e.title)}</th>`).join('')}<th class="p-2 border text-center">TB</th></tr>`;
             const emails = [...new Set(submissionsData.map(s => s.studentEmail))];
             tbody.innerHTML = emails.length ? emails.map(em => {
                 const name = submissionsData.find(s => s.studentEmail === em).studentName;
                 let sum = 0, cnt = 0;
                 const cells = assignmentsData.map(e => { const s = submissionsData.find(x => x.assignmentId===e.id && x.studentEmail===em); if (s) { sum += s.score10; cnt++; } return `<td class="p-2 border text-center font-bold">${s?s.score10:'-'}</td>`; }).join('');
-                return `<tr><td class="p-2 border font-bold">${name}</td>${cells}<td class="p-2 border text-center font-extrabold text-indigo-700">${cnt?(sum/cnt).toFixed(1):'-'}</td></tr>`;
+                return `<tr><td class="p-2 border font-bold">${escapeHtmlText(name)}</td>${cells}<td class="p-2 border text-center font-extrabold text-indigo-700">${cnt?(sum/cnt).toFixed(1):'-'}</td></tr>`;
             }).join('') : `<tr><td colspan="${assignmentsData.length+2}" class="p-4 text-center text-slate-400">Chưa có dữ liệu điểm.</td></tr>`;
         }
         function exportGradebookExcel() {
@@ -2050,7 +2751,7 @@
                 const name = subs[0]?.studentName || currentUser.name;
                 if (q && !`${name} ${em}`.toLowerCase().includes(q)) return '';
                 const avg = subs.length ? (subs.reduce((a, b) => a + b.score10, 0) / subs.length).toFixed(1) : '-';
-                return `<tr><td class="p-3 font-bold">${name}</td><td class="p-3 text-xs text-slate-500">${em}</td><td class="p-3 text-center font-bold text-emerald-600">${em===currentUser.email?avgUnit+'%':'-'}</td><td class="p-3 text-center">${subs.length}</td><td class="p-3 text-center font-extrabold text-indigo-700">${avg}</td></tr>`;
+                return `<tr><td class="p-3 font-bold">${escapeHtmlText(name)}</td><td class="p-3 text-xs text-slate-500">${escapeHtmlText(em)}</td><td class="p-3 text-center font-bold text-emerald-600">${em===currentUser.email?avgUnit+'%':'-'}</td><td class="p-3 text-center">${subs.length}</td><td class="p-3 text-center font-extrabold text-indigo-700">${avg}</td></tr>`;
             }).join('');
         }
         function renderLeaderboard() {
@@ -2534,11 +3235,12 @@
         }
 
         function escapeHtmlText(str) {
-            return String(str || '')
+            return String(str ?? '')
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;');
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
         }
 
         function renderChatUI() {
@@ -2914,7 +3616,7 @@
         const LUMI_ADMIN_CONFIG = {
             name: 'Cô Lumi (Admin)',
             email: 'admin@lumi.edu.vn',
-            password: 'LumiAdmin@2026', // Bạn có thể đổi mật khẩu tại đây
+            password: '', // Quản lý trực tiếp trên Firebase Auth
             grade: '12',
             role: 'admin',
             avatar: null
@@ -3246,7 +3948,8 @@ Em cảm ơn cô ạ!`);
         setDoc,
         getDoc,
         collection,
-        onSnapshot
+        onSnapshot,
+        deleteDoc
       } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
       const firebaseConfig = {
@@ -3262,7 +3965,7 @@ Em cảm ơn cô ạ!`);
       const app = initializeApp(firebaseConfig);
       const auth = getAuth(app);
       const db = getFirestore(app);
-      window.LUMI_FB = { auth, db, signOut };
+      window.LUMI_FB = { auth, db, signOut, doc, deleteDoc };
 
       const ADMIN_EMAIL = (typeof LUMI_ADMIN_CONFIG !== 'undefined'
         ? LUMI_ADMIN_CONFIG.email
@@ -3970,7 +4673,21 @@ ${rawText.slice(0, 15000)}
                         titleEl.value = file.name.replace(/\.(docx|pdf|txt)$/i, '');
                     }
 
-                    if (typeof builderQuestions !== 'undefined') {
+                    if (typeof builderSections !== 'undefined' && Array.isArray(builderSections)) {
+                        if (replaceOld || builderSections.length === 0) {
+                            builderSections = [{
+                                id: 'sec_' + Date.now(),
+                                title: 'Phần I: Câu hỏi nhập từ file',
+                                instruction: '',
+                                questions: parsedQuestions
+                            }];
+                        } else {
+                            const lastSec = builderSections[builderSections.length - 1];
+                            if (!Array.isArray(lastSec.questions)) lastSec.questions = [];
+                            lastSec.questions = lastSec.questions.concat(parsedQuestions);
+                        }
+                        if (typeof renderBuilderQuestions === 'function') renderBuilderQuestions();
+                    } else if (typeof builderQuestions !== 'undefined') {
                         if (replaceOld) {
                             builderQuestions = parsedQuestions;
                         } else {
@@ -3989,5 +4706,287 @@ ${rawText.slice(0, 15000)}
             };
         })();
     </script>
+<script>
+
+        // ============================================================
+        // 15. NÂNG CẤP: ĐĂNG BÀI TÁCH BÀI LỚN (SECTIONS) CHỨA CÂU NHỎ
+        //     + HIỂN THỊ CÔNG KHAI ĐỂ HỌC SINH DỄ TÌM KIẾM
+        // ============================================================
+        let builderSections = [];
+
+        function addSectionToBuilder(preset = null) {
+            const idx = builderSections.length + 1;
+            builderSections.push({
+                id: (preset && preset.id) || ('sec_' + Date.now() + '_' + idx),
+                title: (preset && preset.title) || `Bài ${idx}: Đọc hiểu / Ngữ pháp`,
+                instructions: (preset && preset.instructions) || '',
+                passage: (preset && preset.passage) || '',
+                questions: (preset && Array.isArray(preset.questions)) ? preset.questions : []
+            });
+            renderBuilderQuestions();
+        }
+
+        function addQuestionToSection(secIdx) {
+            if (!builderSections[secIdx]) return;
+            const sel = document.getElementById(`sec-qtype-${secIdx}`) || document.getElementById('builder-new-q-type');
+            const type = sel ? sel.value : 'mcq';
+            builderSections[secIdx].questions.push({
+                id: 'q_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+                type,
+                points: 1,
+                prompt: '',
+                options: type === 'tf' ? ['True', 'False'] : ['A. ', 'B. ', 'C. ', 'D. '],
+                answer: type === 'tf' ? 'True' : (type === 'mcq' || type === 'reading' ? 'A' : '')
+            });
+            renderBuilderQuestions();
+        }
+
+        function getFlattenedBuilderQuestions() {
+            const out = [];
+            builderSections.forEach(sec => {
+                (sec.questions || []).forEach(q => {
+                    out.push({ ...q, sectionId: sec.id, sectionTitle: sec.title });
+                });
+            });
+            return out;
+        }
+
+        window.resetExamBuilder = function () {
+            const e = document.getElementById('builder-edit-id');
+            if (e) e.value = '';
+            const t = document.getElementById('builder-title');
+            if (t) t.value = '';
+            const ins = document.getElementById('builder-instructions');
+            if (ins) ins.value = '';
+            builderSections = [];
+            builderQuestions = [];
+            addSectionToBuilder({ title: 'Bài 1: Trắc nghiệm / Từ vựng', instructions: 'Chọn đáp án đúng nhất.' });
+        };
+
+        window.addQuestionToBuilder = function () {
+            if (builderSections.length === 0) addSectionToBuilder({ title: 'Bài 1: Phần câu hỏi' });
+            addQuestionToSection(builderSections.length - 1);
+        };
+
+        window.renderBuilderQuestions = function () {
+            const container = document.getElementById('builder-questions-list');
+            if (!container) return;
+            const flat = getFlattenedBuilderQuestions();
+            builderQuestions = flat;
+            const qCountEl = document.getElementById('builder-q-count');
+            const ptsEl = document.getElementById('builder-total-points');
+            if (qCountEl) qCountEl.textContent = flat.length;
+            if (ptsEl) ptsEl.textContent = flat.reduce((s, q) => s + (parseFloat(q.points) || 0), 0);
+
+            container.innerHTML = `
+                <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
+                    <span class="text-xs font-extrabold text-indigo-800">📑 Đang có ${builderSections.length} Bài lớn (${flat.length} câu nhỏ)</span>
+                    <button type="button" onclick="addSectionToBuilder()" class="px-3.5 py-2 bg-purple-600 hover:bg-purple-700 text-white text-xs font-extrabold rounded-xl shadow-sm">➕ Thêm Bài lớn (Section)</button>
+                </div>
+                ${builderSections.map((sec, si) => `
+                    <div class="p-4 rounded-2xl bg-indigo-50/70 border-2 border-indigo-200 space-y-3 mb-4">
+                        <div class="flex flex-wrap justify-between items-center gap-2">
+                            <input type="text" value="${escapeHtmlText(sec.title)}" onchange="builderSections[${si}].title=this.value" placeholder="Tên Bài lớn (VD: Bài 1 - Đọc hiểu)" class="flex-1 min-w-[200px] px-3 py-2 rounded-xl border border-indigo-300 bg-white text-sm font-extrabold text-indigo-900">
+                            <button type="button" onclick="builderSections.splice(${si},1); renderBuilderQuestions();" class="px-3 py-1.5 bg-rose-100 text-rose-700 rounded-xl text-xs font-bold">🗑️ Xóa Bài lớn</button>
+                        </div>
+                        <input type="text" value="${escapeHtmlText(sec.instructions || '')}" onchange="builderSections[${si}].instructions=this.value" placeholder="Yêu cầu / Hướng dẫn cho Bài lớn này..." class="w-full px-3 py-1.5 rounded-xl border border-indigo-200 bg-white text-xs">
+                        <textarea rows="2" onchange="builderSections[${si}].passage=this.value" placeholder="Ngữ liệu / Đoạn văn chung (nếu là bài đọc hiểu, điền đoạn văn)..." class="w-full px-3 py-2 rounded-xl border border-indigo-200 bg-white text-xs">${escapeHtmlText(sec.passage || '')}</textarea>
+
+                        <div class="space-y-2.5 pl-2 border-l-4 border-indigo-400">
+                            ${(sec.questions || []).map((q, qi) => `
+                                <div class="p-3.5 rounded-xl bg-white border border-slate-200 space-y-2">
+                                    <div class="flex justify-between items-center">
+                                        <span class="font-bold text-indigo-700 text-xs">Câu ${qi + 1} (${String(q.type || 'mcq').toUpperCase()})</span>
+                                        <div class="flex items-center gap-2">
+                                            <input type="number" step="0.5" min="0.5" value="${q.points || 1}" onchange="builderSections[${si}].questions[${qi}].points=parseFloat(this.value)||1; renderBuilderQuestions();" class="w-16 px-2 py-1 border rounded-lg text-xs text-center" title="Điểm">
+                                            <button type="button" onclick="builderSections[${si}].questions.splice(${qi},1); renderBuilderQuestions();" class="text-rose-500 text-xs font-bold">Xóa</button>
+                                        </div>
+                                    </div>
+                                    <input type="text" placeholder="Nội dung câu hỏi nhỏ..." value="${escapeHtmlText(q.prompt || '')}" onchange="builderSections[${si}].questions[${qi}].prompt=this.value" class="w-full px-3 py-2 rounded-xl border text-xs bg-white">
+                                    ${(q.type === 'mcq' || q.type === 'reading') ? `
+                                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                                            ${(q.options || ['A. ','B. ','C. ','D. ']).map((opt, oi) => `
+                                                <input type="text" value="${escapeHtmlText(opt)}" onchange="builderSections[${si}].questions[${qi}].options[${oi}]=this.value" class="px-2.5 py-1 rounded-lg border text-xs bg-slate-50">
+                                            `).join('')}
+                                        </div>
+                                    ` : ''}
+                                    ${q.type !== 'essay' ? `
+                                        <input type="text" placeholder="Đáp án đúng (VD: A, True, heritage)..." value="${escapeHtmlText(q.answer || '')}" onchange="builderSections[${si}].questions[${qi}].answer=this.value" class="w-full sm:w-1/2 px-3 py-1.5 rounded-lg border text-xs bg-emerald-50/60">
+                                    ` : ''}
+                                </div>
+                            `).join('')}
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2 pt-1">
+                            <select id="sec-qtype-${si}" class="px-3 py-1.5 rounded-xl border border-indigo-200 bg-white text-indigo-800 font-semibold text-xs outline-none">
+                                <option value="mcq">1. Trắc nghiệm (MCQ)</option>
+                                <option value="fill">2. Điền từ (Fill-in-blank)</option>
+                                <option value="tf">3. Đúng / Sai (True / False)</option>
+                                <option value="order">4. Sắp xếp câu (Ordering)</option>
+                                <option value="reading">5. Đọc hiểu (Reading)</option>
+                                <option value="essay">6. Tự luận (Writing/Essay)</option>
+                            </select>
+                            <button type="button" onclick="addQuestionToSection(${si})" class="px-3.5 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-xs">➕ Thêm câu nhỏ vào Bài ${si + 1}</button>
+                        </div>
+                    </div>
+                `).join('')}
+            `;
+        };
+
+        window.saveAndPublishAssignment = function () {
+            const title = (document.getElementById('builder-title')?.value || '').trim();
+            const flat = getFlattenedBuilderQuestions();
+            if (!title || !flat.length) return showToast('Vui lòng nhập tiêu đề và ít nhất 1 câu hỏi nhỏ trong Bài lớn!');
+            const ex = {
+                id: 'EX_' + Date.now(),
+                title,
+                grade: document.getElementById('builder-grade')?.value || '12',
+                duration: parseInt(document.getElementById('builder-duration')?.value) || 15,
+                instructions: (document.getElementById('builder-instructions')?.value || '').trim(),
+                isPublic: true,
+                sections: JSON.parse(JSON.stringify(builderSections)),
+                questions: flat,
+                createdAt: new Date().toISOString()
+            };
+            assignmentsData.unshift(ex);
+            saveAssignmentsToStorage();
+            resetExamBuilder();
+            renderAdminAssignments();
+            renderStudentAssignments();
+            showToast('🎉 Đã đăng bài CÔNG KHAI thành công! Học sinh có thể tìm & làm ngay.');
+        };
+
+        window.renderStudentAssignments = function () {
+            const c = document.getElementById('student-assignments-list');
+            if (!c) return;
+            const gF = document.getElementById('filter-ex-grade')?.value || 'all';
+            const sF = document.getElementById('filter-ex-status')?.value || 'all';
+            const q = (document.getElementById('filter-ex-search')?.value || '').trim().toLowerCase();
+            const curEmail = currentUser?.email || 'student@lumi.edu.vn';
+            const list = assignmentsData.filter(ex => {
+                const isPub = ex.isPublic !== false;
+                if (!isPub) return false;
+                const sub = submissionsData.find(s => s.assignmentId === ex.id && s.studentEmail === curEmail);
+                return (gF === 'all' || String(ex.grade) === String(gF))
+                    && (sF === 'all' || (sF === 'done' && sub) || (sF === 'todo' && !sub))
+                    && (!q || `${ex.title} ${ex.id} ${ex.instructions || ''}`.toLowerCase().includes(q));
+            });
+            c.innerHTML = list.length ? list.map(ex => {
+                const sub = submissionsData.find(s => s.assignmentId === ex.id && s.studentEmail === curEmail);
+                const secCount = Array.isArray(ex.sections) && ex.sections.length ? ex.sections.length : 1;
+                const qCount = Array.isArray(ex.questions) ? ex.questions.length : 0;
+                return `<div class="glass-card rounded-3xl p-5 shadow-md border border-white flex flex-col justify-between gap-3">
+                    <div>
+                        <div class="flex flex-wrap justify-between gap-1 mb-2">
+                            <div class="flex gap-1.5">
+                                <span class="px-2 py-0.5 bg-purple-100 text-purple-700 rounded-lg text-xs font-extrabold">Khối ${ex.grade}</span>
+                                <span class="px-2 py-0.5 bg-sky-100 text-sky-700 rounded-lg text-[10px] font-extrabold">🌐 Công khai</span>
+                            </div>
+                            <span class="px-2 py-0.5 rounded-full text-xs font-bold ${sub ? 'bg-emerald-100 text-emerald-700' : 'bg-indigo-100 text-indigo-700'}">${sub ? `✅ ${sub.score10}/10` : '🆕 Chưa làm'}</span>
+                        </div>
+                        <h3 class="font-extrabold text-slate-800">${escapeHtmlText(ex.title)}</h3>
+                        <p class="text-[11px] font-bold text-indigo-600 mt-1">📑 ${secCount} Bài lớn • ${qCount} câu hỏi • ⏱️ ${ex.duration} phút</p>
+                        <p class="text-xs text-slate-500 mt-1">${escapeHtmlText(ex.instructions || '')}</p>
+                    </div>
+                    <button onclick="openAssignmentPlayer('${ex.id}')" class="w-full py-2.5 rounded-xl font-bold text-xs ${sub ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white'}">${sub ? '👀 Xem kết quả & Feedback' : '✍️ Bắt đầu làm bài'}</button>
+                </div>`;
+            }).join('') : `<div class="col-span-full text-center py-10 text-slate-500 bg-white/70 rounded-3xl border border-dashed border-slate-300">Chưa có bài tập công khai phù hợp.</div>`;
+        };
+
+        const _origOpenAssignmentPlayer = window.openAssignmentPlayer;
+        window.openAssignmentPlayer = function (exId) {
+            if (typeof _origOpenAssignmentPlayer === 'function') _origOpenAssignmentPlayer(exId);
+            const ex = assignmentsData.find(a => a.id === exId);
+            if (!ex || !Array.isArray(ex.sections) || !ex.sections.length) return;
+            const qc = document.getElementById('player-questions-container');
+            if (!qc) return;
+            const curEmail = currentUser?.email || 'student@lumi.edu.vn';
+            const sub = submissionsData.find(s => s.assignmentId === ex.id && s.studentEmail === curEmail) || null;
+            const dis = sub ? 'disabled' : '';
+            qc.innerHTML = ex.sections.map((sec, si) => `
+                <div class="p-5 rounded-3xl bg-indigo-50/60 border-2 border-indigo-200 space-y-4">
+                    <div>
+                        <h4 class="text-lg font-extrabold text-indigo-900">${escapeHtmlText(sec.title || `Bài ${si + 1}`)}</h4>
+                        ${sec.instructions ? `<p class="text-xs font-semibold text-indigo-700 mt-0.5">${escapeHtmlText(sec.instructions)}</p>` : ''}
+                        ${sec.passage ? `<div class="mt-3 p-4 rounded-2xl bg-white border border-indigo-100 text-sm leading-relaxed text-slate-700 whitespace-pre-line">${escapeHtmlText(sec.passage)}</div>` : ''}
+                    </div>
+                    <div class="space-y-3">
+                        ${(sec.questions || []).map((q, qi) => {
+                            const ans = sub ? (sub.answers[q.id] || '') : '';
+                            let inp = '';
+                            if (q.type === 'mcq' || q.type === 'tf' || q.type === 'reading') {
+                                const opts = q.type === 'tf' ? ['True', 'False'] : (q.options || ['A', 'B', 'C', 'D']);
+                                inp = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2">${opts.map((o, oi) => {
+                                    const v = q.type === 'tf' ? o : String.fromCharCode(65 + oi);
+                                    return `<label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-white text-sm"><input type="radio" name="ans_${q.id}" value="${v}" ${ans === v ? 'checked' : ''} ${dis}>${escapeHtmlText(o)}</label>`;
+                                }).join('')}</div>`;
+                            } else if (q.type === 'essay') {
+                                inp = `<textarea name="ans_${q.id}" rows="3" ${dis} class="mt-2 w-full p-3 rounded-xl border border-slate-200 text-sm bg-white">${escapeHtmlText(ans)}</textarea>`;
+                            } else {
+                                inp = `<input type="text" name="ans_${q.id}" value="${escapeHtmlText(ans)}" ${dis} class="mt-2 w-full sm:w-2/3 px-3.5 py-2 rounded-xl border border-slate-200 text-sm bg-white">`;
+                            }
+                            return `<div class="p-4 rounded-2xl bg-white border border-slate-200"><div class="flex justify-between mb-1"><span class="px-2 py-0.5 bg-indigo-100 text-indigo-700 rounded text-xs font-bold">Câu ${qi + 1} (${String(q.type || 'mcq').toUpperCase()})</span><span class="text-xs font-bold text-slate-500">${q.points || 1}đ</span></div><p class="font-semibold text-sm">${escapeHtmlText(q.prompt || '')}</p>${inp}</div>`;
+                        }).join('')}
+                    </div>
+                </div>
+            `).join('');
+        };
+
+        window.addEventListener('DOMContentLoaded', () => {
+            if (typeof resetExamBuilder === 'function') {
+                setTimeout(() => {
+                    if (builderSections.length === 0) resetExamBuilder();
+                }, 100);
+            }
+        });
+
+</script>
+
+    <!-- ========================================================= -->
+    <!-- HỆ THỐNG NẠP FILE MỞ RỘNG (PLUGIN / PATCH LOADER)         -->
+    <!-- Lần sau bạn chỉ cần tạo/sửa file custom-overrides.js      -->
+    <!-- cùng thư mục với file HTML mà KHÔNG CẦN sửa index nữa.    -->
+    <!-- ========================================================= -->
+    <script>
+        window.LUMI_EXTENSIONS = [
+            'custom-overrides.js'
+            // Khi có thêm tính năng/bản vá mới, bạn chỉ cần khai báo thêm tại đây
+            // hoặc nạp động từ bên trong custom-overrides.js
+        ];
+
+        (function loadLumiExtensions() {
+            (window.LUMI_EXTENSIONS || []).forEach(function (filePath) {
+                const script = document.createElement('script');
+                script.src = filePath + '?v=' + Date.now(); // Tránh dính cache cũ
+                script.defer = true;
+                script.onerror = function () {
+                    console.info('[Lumi Loader] Bỏ qua file chưa tồn tại:', filePath);
+                };
+                script.onload = function () {
+                    console.info('[Lumi Loader] Đã nạp thành công:', filePath);
+                };
+                document.body.appendChild(script);
+            });
+        })();
+    </script>
+<script>
+        async function deleteAssignmentById(exId) {
+            if (!confirm('Bạn có chắc muốn xóa bài tập này không?')) return;
+            if (typeof assignmentsData !== 'undefined' && Array.isArray(assignmentsData)) {
+                assignmentsData = assignmentsData.filter(a => a.id !== exId);
+            }
+            if (typeof saveAssignmentsToStorage === 'function') {
+                saveAssignmentsToStorage();
+            }
+            if (window.LUMI_FB && window.LUMI_FB.db && window.LUMI_FB.deleteDoc) {
+                try {
+                    await window.LUMI_FB.deleteDoc(window.LUMI_FB.doc(window.LUMI_FB.db, 'assignments', exId));
+                } catch (err) { console.warn('Lỗi xóa trên Firestore:', err); }
+            }
+            if (typeof renderAdminAssignments === 'function') renderAdminAssignments();
+            if (typeof renderStudentAssignments === 'function') renderStudentAssignments();
+            if (typeof showToast === 'function') showToast('🗑️ Đã xóa bài tập!');
+        }
+</script>
 </body>
 </html>
